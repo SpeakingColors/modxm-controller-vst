@@ -193,7 +193,7 @@ public:
     // Bytes from the synth. Returns false for an address this model does not know.
     bool write(uint32_t a4, const uint8_t* data, size_t n)
     {
-        const uint32_t a = a4 >> 7; const size_t off = a4 & 127; const int bi = blockAt(a); if (bi < 0) return false; const auto& B = d->blocks[size_t(bi)];
+        const uint32_t a = a4 >> 7; const size_t off = a4 & 127; const int bi = blockAt(a); if (bi < 0) return false; if (isFile(a)) { if (n < 8) return true; mem.erase(a); add(mem, a4, data, n); return true; } const auto& B = d->blocks[size_t(bi)];
         if (off == 0 && int(n) >= std::max(1, B.size)) { mem[a].assign(data, data + n); return true; }   // a whole block
         auto& b = block(a, bi); if (b.size() < off + n) return false; std::copy(data, data + n, b.begin() + long(off)); return true;
     }
@@ -205,7 +205,7 @@ public:
     // Every address known to the model, for finding what an incoming message is about
     int blockAt(uint32_t a) const { build(); const auto it = index().find(a); return it == index().end() ? -1 : it->second; }
     // Whole performance as a dump, header and footer pointing at "to" (0x0400xxxx style low three bytes: kind, number)
-    std::vector<Bytes> dump(int dev, int b, int c, int e) const { std::vector<Bytes> o; o.push_back(bulk(dev, addr4(kHeader, b, c, e), {})); for (auto& m : mem) if (isPerf(m.first)) o.push_back(bulk(dev, m.first << 7, m.second)); o.push_back(bulk(dev, addr4(kFooter, b, c, e), {})); return o; }
+    std::vector<Bytes> dump(int dev, int b, int c, int e) const { std::vector<Bytes> o; o.push_back(bulk(dev, addr4(kHeader, b, c, e), {})); for (auto& m : mem) if (isFile(m.first)) { for (auto& p : pieces(m.second)) o.push_back(bulk(dev, m.first << 7 | uint32_t(p.first), p.second)); } else if (isPerf(m.first)) o.push_back(bulk(dev, m.first << 7, m.second)); o.push_back(bulk(dev, addr4(kFooter, b, c, e), {})); return o; }
     // One part of this performance as a dump for part "to" of the edit buffer
     std::vector<Bytes> partDump(int dev, int from, int to) const
     {
@@ -213,6 +213,11 @@ public:
         for (auto& m : mem) if (partOf(m.first) == from) o.push_back(bulk(dev, ((m.first & ~(15u << 14)) | uint32_t(to) << 14) << 7, m.second));
         o.push_back(bulk(dev, addr4(kFooter, 4, 1, to), {})); return o;
     }
+    // The Smart Morph files have no printed size and may come in several messages with one address: every piece is kept as it came,
+    // framed as length (3 bytes), last address byte, data.
+    static bool isFile(uint32_t a) { return a == addr4(0, 6, 0, 0x10) || a == addr4(0, 6, 0, 0x11) || a == addr4(0, 6, 0, 0x20) || a == addr4(0, 6, 0, 0x21); }
+    static void add(std::map<uint32_t, Bytes>& to, uint32_t a4, const uint8_t* data, size_t n) { const uint32_t a = a4 >> 7; if (!isFile(a)) { to[a] = Bytes(data, data + n); return; } auto& b = to[a]; if (b.size() + n > (1u << 20)) return; b.push_back(uint8_t(n >> 14 & 127)); b.push_back(uint8_t(n >> 7 & 127)); b.push_back(uint8_t(n & 127)); b.push_back(uint8_t(a4 & 127)); b.insert(b.end(), data, data + n); }
+    static std::vector<std::pair<int, Bytes>> pieces(const Bytes& b) { std::vector<std::pair<int, Bytes>> o; size_t i = 0; while (i + 4 <= b.size()) { const size_t n = size_t(b[i]) << 14 | size_t(b[i + 1]) << 7 | b[i + 2]; if (i + 4 + n > b.size()) break; o.push_back({ b[i + 3], Bytes(b.begin() + long(i + 4), b.begin() + long(i + 4 + n)) }); i += 4 + n; } return o; }
     static int partOf(uint32_t a) { const int hi = int(a >> 14); return hi >= 0x10 && hi < 0x80 && (hi >> 4) != 5 && (hi >> 4) != 6 ? hi & 15 : -1; }
     static bool isPerf(uint32_t a) { const int hi = int(a >> 14); return hi == 6 || partOf(a) >= 0 || a == 127u; }   // 00 00 7F is the format version that belongs to a performance dump
     void copyPart(const Perf& src, int from, int to)

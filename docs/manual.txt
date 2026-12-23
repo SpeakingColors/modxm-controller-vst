@@ -33,9 +33,17 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 - Knob Auto: a step sequencer that moves the Super Knob.
 - Scenes: a scene only recalls what is switched on under Memory.
 
+# User curves and tunings
+- The gear, "User curves": the 32 curves of the synth. Drag the eight points, or start from a ready shape. Linear or Step, with a name.
+- To use one: Control Assign, Bank "User", then pick it. "Edit" on the small graph opens it.
+- The gear, "User tuning": eight tunings with names.
+- Both live in the synth and are shared by all sounds. Changes go there at once; store them on the synth to keep them after power off.
+- "Save" writes them to one file. Drop the file on the window to send it back.
+
 # Smart Morph
 - Blend parts: put two to four sounds of the same engine on parts 9 to 12, then drag the dot. Part 1 becomes a live mix of them. "Fill 9 to 12 from part 1" gives you a start.
-- Super Knob path: the route the Super Knob takes over a map that was learned on the synth itself. The map travels with the sound.
+- Super Knob path: the route the Super Knob takes over a map that was learned on the synth itself. If the sound has one, you see its picture.
+- Learning happens on the synth. Its MIDI dump holds the picture and the learning data, but owners report that the finished map itself is left out. So keep morph sounds stored by the synth itself (or in its own .Y2U file); a copy stored from here may need a new Learn.
 
 # Sounds and banks
 - Library (or the magnifier): all presets, the five user banks, and the sounds you saved here. Filter by type, search by name, star your favourites.
@@ -53,4 +61,4 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 # Honest status
 - The addresses, ranges and names come from Yamaha's public Data List. The logic is tested against a simulated synth made from that list (also one that loses, damages and delays its answers), in pluginval, and in the real window.
 - It has not been tried on a real MODX M yet. Expect surprises, keep a backup, and report what does not work.
-- Not possible: samples of your own (the synth does not take them over MIDI), user curves, and learning a new Smart Morph map from the plugin.
+- The synth has no published MIDI messages for loading your own samples or arpeggios, or for starting Learn. Do these on the synth: samples and MIDI files from a USB stick, own arpeggios with User Arp in its MIDI recorder, Learn on its Smart Morph page. Sounds that use them can be edited here as usual.

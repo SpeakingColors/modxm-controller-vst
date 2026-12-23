@@ -86,7 +86,10 @@ public:
         else if (c == "store") store(a, b); else if (c == "save") saveBytes(info("name"), flat(now_.dump(device, 4, 0, 0))); else if (c == "savepart") saveBytes(now_.str("pname", { uint8_t(a) }) + " (part)", flat(now_.partDump(device, a, 0)));
         else if (c == "savebank") { Bytes o; int n = 0; for (auto& e : lib) if (e.first >> 8 == a + 1) { append(o, rehead(e.second, 1, a, e.first & 127)); ++n; } if (n) saveBytes("User bank " + std::to_string(a + 1), o); else say("Read this bank from the synth first", true); }
         else if (c == "writebank") { if (!online) say("The synth is not connected", true); else if (fileBank.empty()) say("Open a bank file first", true); else { std::vector<int> at; for (auto& e : fileBank) at.push_back(e.first); writeBank = a; writing = 1; backup = -1; startBank(a, at); } }
-        else if (c == "readsystem") { for (const char* k : { "sys", "seq", "tmp", "rem" }) ask(k, {}); for (int i = 0; i < 8; ++i) ask("mtune", { 0, uint8_t(i) }); if (!online) say("The synth is not connected", true); }
+        else if (c == "readsystem") { for (const char* k : { "sys", "seq", "tmp", "rem" }) ask(k, {}); for (int i = 0; i < 8; ++i) { ask("mtune", { 0, uint8_t(i) }); ask("mtname", { 0, uint8_t(i) }); } if (!online) say("The synth is not connected", true); }
+        else if (c == "readcurve") { if (a < 0) { for (int i = 0; i < 32; ++i) { ask("curve", { 0, uint8_t(i) }); ask("cvname", { 0, uint8_t(i) }); } say(online ? "Reading the 32 user curves" : "The synth is not connected", !online); } else if (a < 32) { ask("curve", { 0, uint8_t(a) }); ask("cvname", { 0, uint8_t(a) }); } }
+        else if (c == "curvename") { if (a >= 0 && a < 32) text("cvname", { 0, uint8_t(a) }, 20, s); } else if (c == "tunename") { if (a >= 0 && a < 8) text("mtname", { 0, uint8_t(a) }, 20, s); }
+        else if (c == "curveshape") curveShape(a, b); else if (c == "curvecopy") curveCopy(a, b); else if (c == "saveown") saveOwn();
         else if (c == "readlive") { liveBank = a; ask4(addr4(kHeader, 7, 0x10 | a, b)); } else if (c == "liveset") ask4(addr4(kHeader, 7, 0x10 | liveBank, 0)); else if (c == "sendlive") sendLive(a, b); else if (c == "livepagename") text("lspage", { uint8_t(a) }, 20, s); else if (c == "livename") text("lsname", { uint8_t(a), 0, 0, uint8_t(b) }, 20, s); else if (c == "liveadd") liveAdd(a, b); else if (c == "liveplay") livePlay(a, b);
         else if (c == "fxtype") { fxRef.param = a; fxRef.i.p = uint8_t(b); fxAt = clock + 180; }
         else if (c == "device") device = a; else if (c == "temposync") { tempoSync = !tempoSync; sentTempo = 0; } else if (c == "toggle:follow") follow = !follow; else if (c == "toggle:autoread") autoread = !autoread; else if (c == "toggle:notes") notes = !notes; else if (c == "toggle:mpe") { mpe = !mpe; if (mpe && mpeCount < 2) { mpe = false; say("Right click a part first, then \"MPE: spread this part\"", true); } }
@@ -108,7 +111,7 @@ public:
         }
         if (k.kind == Msg::Bulk && job.skip) { if (hi == kFooter) job.skip = false; return; }
         if (k.kind == Msg::Bulk && hi == kFooter) { if (job.open) finish(true); return; }
-        if (k.kind == Msg::Bulk) { if (job.open) { job.got[uint32_t(lo3)] = Bytes(k.data, k.data + k.n); job.deadline = clock + 2500; } else now_.write(k.addr, k.data, k.n); return; }
+        if (k.kind == Msg::Bulk) { if (job.open) { Perf::add(job.got, k.addr, k.data, k.n); job.deadline = clock + 2500; } else now_.write(k.addr, k.data, k.n); return; }
         if (chk.stage && checkValue(k)) return;
         // one value: ignore the echo of something that is being moved here right now
         Ref r = locate(k.addr); if (!r.ok()) return; const auto it = stamp.find(key(r)); if (it != stamp.end() && clock - it->second < 900) return; const auto& p = now_.par(r.param); if (int(k.n) < p.size) return; const int v = p.size == 1 ? k.data[0] : k.data[0] << 7 | k.data[1];
@@ -133,9 +136,9 @@ public:
     {
         std::vector<Mem> all; Mem cur; std::vector<uint32_t> heads; uint32_t head = 0; bool in = false; const bool smf = raw.size() > 4 && raw[0] == 'M' && raw[1] == 'T' && raw[2] == 'h';
         for (size_t i = 0; i < raw.size(); ++i) { if (raw[i] != 0xF0) continue; Bytes m { 0xF0 }; size_t j = i + 1; if (smf) { while (j < raw.size() && raw[j] >= 128) ++j; ++j; } while (j < raw.size() && raw[j] < 128 && m.size() < 20000) m.push_back(raw[j++]); if (j >= raw.size() || raw[j] != 0xF7) continue; m.push_back(0xF7); i = j; const Msg k = parse(m.data(), m.size()); if (k.kind != Msg::Bulk || !k.ok) continue; const int h = int(k.addr >> 21);
-            if (h == kHeader) { cur.clear(); head = k.addr; in = true; } else if (h == kFooter) { if (!cur.empty()) { all.push_back(cur); heads.push_back(head); } cur.clear(); in = false; } else cur[k.addr >> 7] = Bytes(k.data, k.data + k.n); }
+            if (h == kHeader) { cur.clear(); head = k.addr; in = true; } else if (h == kFooter) { if (!cur.empty()) { all.push_back(cur); heads.push_back(head); } cur.clear(); in = false; } else Perf::add(cur, k.addr, k.data, k.n); }
         (void) in; if (all.empty() && !cur.empty()) { all.push_back(cur); heads.push_back(0); }
-        if (all.empty()) return 0; if (open && all.size() == 1) { Perf t(d); t.mem = all[0]; int parts = 0; for (int p = 0; p < 16; ++p) parts += t.engine(p) != Engine::None; const bool whole = t.mem.count(d.blocks[size_t(d.blockByKey.at("com1"))].addr({})) > 0; if (whole) { load(all[0]); say("Loaded " + name); } else if (parts) { int to = 0; while (to < 15 && now_.engine(to) != Engine::None) ++to; int from = 0; while (t.engine(from) == Engine::None) ++from; edit([&] { now_.copyPart(t, from, to); }, to, true); say("Loaded " + name + " into part " + std::to_string(to + 1)); } return 1; }
+        if (all.empty()) return open && loadOwn(raw) ? 1 : 0; if (open && all.size() == 1) { Perf t(d); t.mem = all[0]; int parts = 0; for (int p = 0; p < 16; ++p) parts += t.engine(p) != Engine::None; const bool whole = t.mem.count(d.blocks[size_t(d.blockByKey.at("com1"))].addr({})) > 0; if (whole) { load(all[0]); say("Loaded " + name); } else if (parts) { int to = 0; while (to < 15 && now_.engine(to) != Engine::None) ++to; int from = 0; while (t.engine(from) == Engine::None) ++from; edit([&] { now_.copyPart(t, from, to); }, to, true); say("Loaded " + name + " into part " + std::to_string(to + 1)); } return 1; }
         for (size_t i = 0; i < all.size(); ++i) { int b = bank, n = no; const int h1 = int(heads[i] >> 14 & 127), h2 = int(heads[i] >> 7 & 127), h3 = int(heads[i] & 127); if (bank == 100 && h1 == 1 && h2 < 5 && all.size() > 1) { fileBank[int(h3)] = all[i]; continue; } if (n < 0) { n = 0; while (lib.count(b << 8 | n)) ++n; } lib[b << 8 | n] = all[i]; }
         if (!fileBank.empty() && open) say("Bank file read: " + std::to_string(fileBank.size()) + " sounds. Pick the bank to write in Transfer."); if (refresh) relist(); return int(all.size());
     }
@@ -158,6 +161,25 @@ public:
 private:
     struct Step { std::vector<std::pair<Ref, std::pair<int, int>>> v; std::shared_ptr<Mem> a, b; };
     struct Job { enum { None, Read, Bank, Verify, Part, Old, Check, Sure }; int kind = 0, bank = 0, no = 0, part = 0, from = 0, tries = 0; bool open = false, broken = false, skip = false, hadPrev = false; uint32_t head = 0, want = 0; double deadline = 0, sent = 0; Mem got, prev; } job;
+    // ---- user curves and tunings: they live in the synth, not in a sound ----
+    static bool isOwn(const std::string& k) { return k == "curve" || k == "cvname" || k == "mtune" || k == "mtname"; }
+    void putOwn(const char* k, int off, int u, int v) { Ref r; r.param = d.find(k, off); r.i.u = uint8_t(u); if (!r.ok()) return; now_.set(r, now_.par(r.param).clamp(v)); sendParam(r); }
+    void curveShape(int n, int kind)
+    {
+        if (n < 0 || n > 31) return; static const int y[][8] = { { 0, 146, 292, 438, 584, 730, 876, 1023 }, { 1023, 877, 731, 585, 439, 293, 147, 0 }, { 0, 21, 84, 188, 334, 522, 752, 1023 }, { 0, 271, 501, 689, 835, 939, 1002, 1023 }, { 0, 58, 209, 402, 621, 814, 965, 1023 }, { 0, 341, 682, 1023, 1023, 682, 341, 0 }, { 0, 146, 292, 438, 584, 730, 876, 1023 }, { 0, 1023, 0, 1023, 0, 1023, 0, 1023 } };
+        if (kind < 0 || kind > 7) return; const bool step = kind > 5; for (int i = 0; i < 8; ++i) { putOwn("curve", 2 * i, n, step ? 128 * i : i == 7 ? 1023 : 146 * i); putOwn("curve", 16 + 2 * i, n, y[kind][i]); } putOwn("curve", 32, n, step);
+    }
+    void curveCopy(int from, int to) { if (from < 0 || from > 31 || to < 0 || to > 31 || from == to) return; for (int id : d.blocks[size_t(d.blockByKey.at("curve"))].params) { Ref r; r.param = id; r.i.u = uint8_t(from); putOwn("curve", now_.par(id).off, to, now_.get(r)); } text("cvname", { 0, uint8_t(to) }, 20, now_.str("cvname", { 0, uint8_t(from) })); say("Curve " + std::to_string(from + 1) + " copied to " + std::to_string(to + 1)); }
+    void saveOwn()   // plain single value messages: this window reads them back, and any SysEx tool can send them
+    {
+        Bytes o; int n = 0; for (auto& m : now_.mem) { const int bi = now_.blockAt(m.first); if (bi < 0 || !isOwn(d.blocks[size_t(bi)].key)) continue; Ref r; idxOf(bi, m.first, r.i); ++n; for (int id : d.blocks[size_t(bi)].params) { r.param = id; const auto b = now_.changeFor(device, r); o.insert(o.end(), b.begin(), b.end()); } }
+        if (!n) { say("Read the curves and tunings from the synth first", true); return; } saveBytes("User curves and tunings", o);
+    }
+    int loadOwn(const Bytes& raw)
+    {
+        int n = 0; for (size_t i = 0; i < raw.size(); ++i) { if (raw[i] != 0xF0) continue; size_t j = i + 1; while (j < raw.size() && raw[j] < 128) ++j; if (j >= raw.size() || raw[j] != 0xF7) continue; const Msg k = parse(&raw[i], j + 1 - i); i = j; if (k.kind != Msg::Change || !k.ok) continue; const Ref r = locate(k.addr); if (!r.ok()) continue; const auto& p = now_.par(r.param); if (!isOwn(d.blocks[size_t(p.block)].key) || int(k.n) != p.size) continue; const int v = p.size == 1 ? k.data[0] : k.data[0] << 7 | k.data[1]; if (p.clamp(v) != v) continue; now_.set(r, v); sendParam(r); ++n; }
+        if (n) { sending = out.size(); say("User curves and tunings loaded and sent"); } return n;
+    }
     void sendParam(const Ref& r) { out.push(messageFor(r, now_.get(r)), key(r), cpuGap); if (mpe && r.i.p == mpeBase && d.blocks[size_t(now_.par(r.param).block)].perPart()) for (int i = 1; i < mpeCount; ++i) { Ref q = r; q.i.p = uint8_t(mpeBase + i); now_.set(q, now_.get(r)); out.push(messageFor(q, now_.get(r)), key(q), cpuGap); } }
     void push(Step s) { edited = 1; undone.clear(); done.push_back(std::move(s)); if (done.size() > 200) done.pop_front(); }
     void back(std::deque<Step>& from, std::deque<Step>& to, bool undo)
@@ -180,7 +202,7 @@ private:
     {
         const auto& t = d.blocks[size_t(bi)].t; const int by[3] = { int(a >> 14 & 127), int(a >> 7 & 127), int(a & 127) }; for (int k = 0; k < 3; ++k) { const char h = t[k][0], g = t[k][1]; if ((h == g && h >= 'a' && !std::isxdigit(h)) || (h == 'e' && g == 'e') || (h == 'b' && g == 'b')) { x.u = uint8_t(by[k]); continue; } const auto nib = [&](char c, int v) { if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'F')) return; if (c == 'p') x.p = uint8_t(v); else if (c == 'L') x.l = uint8_t(v); else if (c == 'm' || c == 'c' || c == 's') x.m = uint8_t(v); else x.u = uint8_t(v); }; nib(h, by[k] >> 4); nib(g, by[k] & 15); }
     }
-    void text(const char* k, Idx i, int n, std::string s) { s.resize(size_t(n), ' '); for (int j = 0; j < n; ++j) { Ref r; r.param = d.find(k, j); if (!r.ok()) return; r.i = i; int ch = (unsigned char) s[size_t(j)]; if (ch < 32 || ch > 126) ch = 32; if (now_.get(r) != ch || !now_.known(r)) { now_.set(r, ch); if (grouping || std::string(k).compare(0, 2, "ls") == 0) sendParam(r); } } }
+    void text(const char* k, Idx i, int n, std::string s) { s.resize(size_t(n), ' '); const std::string kk = k; const bool own = kk.compare(0, 2, "ls") == 0 || kk == "cvname" || kk == "mtname"; Ref r0; r0.param = d.find(k, 0); r0.i = i; const bool was = r0.ok() && now_.known(r0); for (int j = 0; j < n; ++j) { Ref r; r.param = d.find(k, j); if (!r.ok()) return; r.i = i; int ch = (unsigned char) s[size_t(j)]; if (ch < 32 || ch > 126) ch = 32; if (now_.get(r) != ch || !was) { now_.set(r, ch); if (grouping || own) sendParam(r); } } }
     void erase(int p) { for (auto it = now_.mem.begin(); it != now_.mem.end();) if (Perf::partOf(it->first) == p) it = now_.mem.erase(it); else ++it; }
     void init(int p, Engine e)
     {
@@ -316,7 +338,7 @@ private:
         line(what + ": " + (j.got.empty() ? "no answer" : std::to_string(j.got.size()) + " blocks, " + std::to_string(bytes) + " bytes, " + std::to_string(int(clock - j.sent)) + " ms" + (whole ? "" : ", NO END MESSAGE") + (j.broken ? ", DAMAGED PIECES" : "") + (lacking(j.got) ? ", fewer blocks than expected" : "")));
         if (chk.stage == 2)
         {
-            for (auto& b : j.got) { const int bi = now_.blockAt(b.first); if (bi < 0) line("  unknown block " + hex(b.first) + ", " + std::to_string(b.second.size()) + " bytes"); else if (int(b.second.size()) != d.blocks[size_t(bi)].size) line("  size of " + d.blocks[size_t(bi)].key + " at " + hex(b.first) + ": " + std::to_string(b.second.size()) + " bytes, expected " + std::to_string(d.blocks[size_t(bi)].size)); }
+            for (auto& b : j.got) { const int bi = now_.blockAt(b.first); if (Perf::isFile(b.first)) { const auto v = Perf::pieces(b.second); std::string t = "  Smart Morph file " + hex(b.first) + ": " + std::to_string(v.size()) + " messages, starts"; for (auto& q : v) { t += " [" + std::to_string(q.second.size()) + "]"; char z[4]; for (size_t i = 0; i < 40 && i < q.second.size(); ++i) { std::snprintf(z, sizeof z, " %02X", q.second[i]); t += z; } } line(t); } else if (bi < 0) line("  unknown block " + hex(b.first) + ", " + std::to_string(b.second.size()) + " bytes"); else if (int(b.second.size()) != d.blocks[size_t(bi)].size) line("  size of " + d.blocks[size_t(bi)].key + " at " + hex(b.first) + ": " + std::to_string(b.second.size()) + " bytes, expected " + std::to_string(d.blocks[size_t(bi)].size)); }
             Perf t(d); t.mem = j.got; for (int p = 0; p < 16; ++p) { const Engine e = t.engine(p); if (e == Engine::None) continue; int miss = 0; std::string l; for (uint32_t a : expects(e)) if (!j.got.count(a | uint32_t(p) << 14)) { if (++miss <= 6) l += " " + hex(a | uint32_t(p) << 14) + ","; } line("  part " + std::to_string(p + 1) + ": " + engineName(e) + (miss ? ", not sent:" + l + " " + std::to_string(miss) + " in all" : ", complete")); }
             chk.first = j.got; if (j.got.empty()) { endCheck(); return; } chk.stage = 3; start(Job::Check, addr4(kHeader, 4, 0, 0), 5000); return;
         }
@@ -372,7 +394,7 @@ public:
         }
         if (m.size() == 6 && m[1] == 0x7E && m[3] == 6) { answers.push_back({ 0xF0, 0x7E, 0x7F, 0x06, 0x02, 0x43, 0x00, 0x41, 0x6E, 0x06, 0, 0, 0, 0, 0xF7 }); return; }
         const Msg k = parse(m.data(), m.size()); if (!k.ok || k.dev != device) { ++bad; return; } if (k.kind == Msg::Change) { if (!buf.write(k.addr, k.data, k.n)) ++bad; return; } if (k.kind != Msg::Bulk || !receiveBulk) return;
-        const int h = int(k.addr >> 21); if (h == kHeader) { in.clear(); head = k.addr; open = true; } else if (h == kFooter) { if ((k.addr & 0x1FFFFF) != (head & 0x1FFFFF) || !open) { ++bad; return; } open = false; const int a = int(head >> 14 & 127), b = int(head >> 7 & 127), c = int(head & 127); if (a == 1) user[b << 7 | c] = in; else if (a == 4 && b == 0) { Perf::Mem_t keep; for (auto& q : buf.mem) if (!Perf::isPerf(q.first)) keep.insert(q); for (auto& q : in) keep[q.first] = q.second; buf.mem = keep; } else if (a == 4 && b == 1) { Perf t(d); t.mem = in; buf.copyPart(t, c, c); } else for (auto& q : in) buf.mem[q.first] = q.second; } else if (open) { if (buf.blockAt(uint32_t(k.addr >> 7)) < 0) ++bad; in[k.addr >> 7] = Bytes(k.data, k.data + k.n); } else ++bad;
+        const int h = int(k.addr >> 21); if (h == kHeader) { in.clear(); head = k.addr; open = true; } else if (h == kFooter) { if ((k.addr & 0x1FFFFF) != (head & 0x1FFFFF) || !open) { ++bad; return; } open = false; const int a = int(head >> 14 & 127), b = int(head >> 7 & 127), c = int(head & 127); if (a == 1) user[b << 7 | c] = in; else if (a == 4 && b == 0) { Perf::Mem_t keep; for (auto& q : buf.mem) if (!Perf::isPerf(q.first)) keep.insert(q); for (auto& q : in) keep[q.first] = q.second; buf.mem = keep; } else if (a == 4 && b == 1) { Perf t(d); t.mem = in; buf.copyPart(t, c, c); } else for (auto& q : in) buf.mem[q.first] = q.second; } else if (open) { if (buf.blockAt(uint32_t(k.addr >> 7)) < 0) ++bad; Perf::add(in, k.addr, k.data, k.n); } else ++bad;
     }
 private:
     void give(const Perf::Mem_t& m, int a, int b, int c) { Perf t(d); t.mem = m; for (auto& x : t.dump(device, a, b, c)) answers.push_back(x); }

@@ -142,7 +142,7 @@ mtname	19	1	32	126	0	32	Micro Tuning Table Name 20	A
 smv	0	2	0	127	-	1	Soundmondo Format Version Major	I	
 smv	2	2	0	127	-	2	Soundmondo Format Version Minor	I	
 smv	4	2	0	127	-	0	Soundmondo Format Version Bugfix	I	
-cvname	0	1	32	126	0	50	Curve Name 1	A	
+cvname	0	1	32	126	0	32	Curve Name 1	A	
 cvname	1	1	32	126	0	32	Curve Name 2	A	
 cvname	2	1	32	126	0	32	Curve Name 3	A	
 cvname	3	1	32	126	0	32	Curve Name 4	A	
@@ -700,13 +700,13 @@ skseq	72	2	0	3	-	0	Super Knob Motion Seq Step 14 Type	E:A|B|Reverse A|Reverse B
 skseq	74	2	0	3	-	0	Super Knob Motion Seq Step 15 Type	E:A|B|Reverse A|Reverse B	
 skseq	76	2	0	3	-	0	Super Knob Motion Seq Step 16 Type	E:A|B|Reverse A|Reverse B	
 skseq	78	2	0	25	-	0	Super Knob Motion Seq Step Curve A Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-skseq	80	2	0	31	-	0	Super Knob Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+skseq	80	2	0	31	-	0	Super Knob Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 skseq	82	2	0	127	-	5	Super Knob Motion Seq Step Curve A Parameter 1	N:0:1:	
 skseq	84	2	0	127	-	0	Super Knob Motion Seq Step Curve A Parameter 2	N:0:1:	
 skseq	86	2	0	1	-	1	Super Knob Motion Seq Step Curve A Shape Control SW1	E:Off|On	
 skseq	88	2	0	1	-	0	Super Knob Motion Seq Step Curve A Shape Control SW2	E:Off|On	
 skseq	90	2	0	25	-	0	Super Knob Motion Seq Step Curve B Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-skseq	92	2	0	31	-	0	Super Knob Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+skseq	92	2	0	31	-	0	Super Knob Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 skseq	94	2	0	127	-	5	Super Knob Motion Seq Step Curve B Parameter 1	N:0:1:	
 skseq	96	2	0	127	-	0	Super Knob Motion Seq Step Curve B Parameter 2	N:0:1:	
 skseq	98	2	0	1	-	1	Super Knob Motion Seq Step Curve B Shape Control SW1	E:Off|On	
@@ -772,7 +772,7 @@ cbox	0	2	0	1	-	0	Controller Set Switch	E:Off|On
 cbox	2	2	8	39	-	8	Controller Set Source	D:src	
 cbox	4	2	1	374	-	1	Controller Set Destination	D:box	
 cbox	6	2	0	25	-	0	Controller Set Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-cbox	8	2	0	31	-	0	Controller Set Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+cbox	8	2	0	31	-	0	Controller Set Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 cbox	10	2	0	127	-	5	Controller Set Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset
 cbox	12	2	0	127	-	0	Controller Set Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset
 cbox	14	2	0	1	-	0	Controller Set Polarity	E:Unipolar|Bipolar	
@@ -831,13 +831,13 @@ adseq	72	2	0	3	-	0	AD Part Motion Seq Step 14 Type	E:A|B|Reverse A|Reverse B
 adseq	74	2	0	3	-	0	AD Part Motion Seq Step 15 Type	E:A|B|Reverse A|Reverse B	
 adseq	76	2	0	3	-	0	AD Part Motion Seq Step 16 Type	E:A|B|Reverse A|Reverse B	
 adseq	78	2	0	25	-	0	AD Part Motion Seq Step Curve A Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-adseq	80	2	0	31	-	0	AD Part Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+adseq	80	2	0	31	-	0	AD Part Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 adseq	82	2	0	127	-	5	AD Part Motion Seq Step Curve A Parameter 1	N:0:1:	
 adseq	84	2	0	127	-	0	AD Part Motion Seq Step Curve A Parameter 2	N:0:1:	
 adseq	86	2	0	1	-	1	AD Part Motion Seq Step Curve A Shape Control SW1	E:Off|On	
 adseq	88	2	0	1	-	0	AD Part Motion Seq Step Curve A Shape Control SW2	E:Off|On	
 adseq	90	2	0	25	-	0	AD Part Motion Seq Step Curve B Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-adseq	92	2	0	31	-	0	AD Part Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+adseq	92	2	0	31	-	0	AD Part Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 adseq	94	2	0	127	-	5	AD Part Motion Seq Step Curve B Parameter 1	N:0:1:	
 adseq	96	2	0	127	-	0	AD Part Motion Seq Step Curve B Parameter 2	N:0:1:	
 adseq	98	2	0	1	-	1	AD Part Motion Seq Step Curve B Shape Control SW1	E:Off|On	
@@ -1177,7 +1177,7 @@ zone	24	2	0	127	-	0	MIDI Program Number	N:1:1:
 kbox	0	2	0	1	-	0	Key Controller Set 1 Switch	E:Off|On	
 kbox	2	2	1	58	-	1	Key Controller Set 1 Destination	D:key	
 kbox	4	2	0	25	-	0	Key Controller Set 1 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-kbox	6	2	0	31	-	0	Key Controller Set 1 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	6	2	0	31	-	0	Key Controller Set 1 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 kbox	8	2	0	127	-	5	Key Controller Set 1 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	10	2	0	127	-	0	Key Controller Set 1 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	12	2	0	1	-	0	Key Controller Set 1 Polarity	E:Unipolar|Bipolar	
@@ -1185,7 +1185,7 @@ kbox	14	2	0	255	-	192	Key Controller Set 1 Ratio	N:-128:1:
 kbox	16	2	0	1	-	0	Key Controller Set 2 Switch	E:Off|On	
 kbox	18	2	1	58	-	1	Key Controller Set 2 Destination	D:key	
 kbox	20	2	0	25	-	0	Key Controller Set 2 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-kbox	22	2	0	31	-	0	Key Controller Set 2 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	22	2	0	31	-	0	Key Controller Set 2 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 kbox	24	2	0	127	-	5	Key Controller Set 2 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	26	2	0	127	-	0	Key Controller Set 2 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	28	2	0	1	-	0	Key Controller Set 2 Polarity	E:Unipolar|Bipolar	
@@ -1193,7 +1193,7 @@ kbox	30	2	0	255	-	192	Key Controller Set 2 Ratio	N:-128:1:
 kbox	32	2	0	1	-	0	Key Controller Set 3 Switch	E:Off|On	
 kbox	34	2	1	58	-	1	Key Controller Set 3 Destination	D:key	
 kbox	36	2	0	25	-	0	Key Controller Set 3 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-kbox	38	2	0	31	-	0	Key Controller Set 3 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	38	2	0	31	-	0	Key Controller Set 3 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 kbox	40	2	0	127	-	5	Key Controller Set 3 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	42	2	0	127	-	0	Key Controller Set 3 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	44	2	0	1	-	0	Key Controller Set 3 Polarity	E:Unipolar|Bipolar	
@@ -1201,7 +1201,7 @@ kbox	46	2	0	255	-	192	Key Controller Set 3 Ratio	N:-128:1:
 kbox	48	2	0	1	-	0	Key Controller Set 4 Switch	E:Off|On	
 kbox	50	2	1	58	-	1	Key Controller Set 4 Destination	D:key	
 kbox	52	2	0	25	-	0	Key Controller Set 4 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-kbox	54	2	0	31	-	0	Key Controller Set 4 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	54	2	0	31	-	0	Key Controller Set 4 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 kbox	56	2	0	127	-	5	Key Controller Set 4 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	58	2	0	127	-	0	Key Controller Set 4 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 kbox	60	2	0	1	-	0	Key Controller Set 4 Polarity	E:Unipolar|Bipolar	
@@ -1266,7 +1266,7 @@ pbox	0	2	0	1	-	0	Controller Set Switch	E:Off|On
 pbox	2	2	0	39	-	1	Controller Set Source	D:src	
 pbox	4	2	1	413	-	1	Controller Set Destination	D:box	
 pbox	6	2	0	25	-	0	Controller Set Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-pbox	8	2	0	31	-	0	Controller Set Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+pbox	8	2	0	31	-	0	Controller Set Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 pbox	10	2	0	127	-	5	Controller Set Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 pbox	12	2	0	127	-	0	Controller Set Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
 pbox	14	2	0	1	-	0	Controller Set Polarity	E:Unipolar|Bipolar	
@@ -1325,13 +1325,13 @@ lseq	72	2	0	3	-	0	Lane Motion Seq Step 14 Type	E:A|B|Reverse A|Reverse B
 lseq	74	2	0	3	-	0	Lane Motion Seq Step 15 Type	E:A|B|Reverse A|Reverse B	
 lseq	76	2	0	3	-	0	Lane Motion Seq Step 16 Type	E:A|B|Reverse A|Reverse B	
 lseq	78	2	0	25	-	0	Lane Motion Seq Step Curve A Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-lseq	80	2	0	31	-	0	Lane Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+lseq	80	2	0	31	-	0	Lane Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 lseq	82	2	0	127	-	5	Lane Motion Seq Step Curve A Parameter 1	N:0:1:	
 lseq	84	2	0	127	-	0	Lane Motion Seq Step Curve A Parameter 2	N:0:1:	
 lseq	86	2	0	1	-	1	Lane Motion Seq Step Curve A Shape Control SW1	E:Off|On	
 lseq	88	2	0	1	-	0	Lane Motion Seq Step Curve A Shape Control SW2	E:Off|On	
 lseq	90	2	0	25	-	0	Lane Motion Seq Step Curve B Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
-lseq	92	2	0	31	-	0	Lane Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+lseq	92	2	0	31	-	0	Lane Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|Harmonic|Steps|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
 lseq	94	2	0	127	-	5	Lane Motion Seq Step Curve B Parameter 1	N:0:1:	
 lseq	96	2	0	127	-	0	Lane Motion Seq Step Curve B Parameter 2	N:0:1:	
 lseq	98	2	0	1	-	1	Lane Motion Seq Step Curve B Shape Control SW1	E:Off|On	

@@ -5,6 +5,7 @@
 #include <memory>
 #include <set>
 #include "Sheet.h"
+#include "../Picture.h"
 namespace mx
 {
 namespace c
@@ -73,6 +74,7 @@ public:
     {
         if (!r.ok()) return "-"; const auto& p = d.params[size_t(r.param)];
         if (p.fmt == "X") { if (p.off == 0) { const auto* t = d.fxType(v, fxSlot(d.blocks[size_t(p.block)].key)); return t ? t->name : "Type " + std::to_string(v); } const auto* t = fxOf(r); if (p.off == 2) return t && v > 0 && size_t(v) <= t->presets.size() ? t->presets[size_t(v - 1)] : t && v == 0 && !t->presets.empty() ? t->presets[0] : "---"; if (const auto* q = fxPar(r)) return d.text(q->fmt, v, q->lo, q->hi); return std::to_string(v); }
+        if (const int bk = curveBank(r); bk > 0) { if (bk > 1) return "Curve " + std::to_string(v + 1); const auto n = host.perf().str("cvname", { 0, uint8_t(v) }); return std::to_string(v + 1) + ": " + (n.empty() ? "User" : n); }
         if (p.fmt == "F:sub") { Ref m = r; m.param = r.param - 1; return d.subCategory(host.perf().get(m), v); }
         if (p.fmt == "N:-200:3.125:%") { char b[16]; std::snprintf(b, sizeof b, "%+.0f%%", (v - 64) * 3.125); return v == 64 ? "0%" : b; }
         return d.text(p.fmt, v, p.lo, p.hi);
@@ -90,8 +92,10 @@ public:
     static char fxSlot(const std::string& k) { return k == "rev" ? 'R' : k == "var" ? 'V' : k == "insa" ? 'A' : k == "insb" ? 'B' : k == "rot" ? 'O' : k == "mfx" ? 'M' : 'D'; }
     const FxType* fxOf(const Ref& r) const { Ref t = r; t.param = d.blocks[size_t(d.params[size_t(r.param)].block)].params[0]; return d.fxType(host.perf().get(t), fxSlot(d.blocks[size_t(d.params[size_t(r.param)].block)].key)); }
     const FxParam* fxPar(const Ref& r) const { const auto* t = fxOf(r); if (!t) return nullptr; const int n = d.params[size_t(r.param)].off / 2 - 1; for (auto& p : t->params) if (p.no == n) return &p; return nullptr; }
+    // A curve type names a preset, one of the 32 user curves, or a curve of a library, depending on the bank next to it: 0, 1, 2 and up. -1: not a curve type
+    int curveBank(const Ref& r) const { if (!r.ok()) return -1; const auto& p = d.params[size_t(r.param)]; if (p.fmt.compare(0, 10, "E:Standard") != 0) return -1; Ref b = r; b.param = d.find(d.blocks[size_t(p.block)].key, p.off - 2); return b.ok() ? host.perf().get(b) : 0; }
     int lo(const Ref& r) const { const auto& p = d.params[size_t(r.param)]; if (p.fmt == "X" && p.off > 2) if (const auto* q = fxPar(r)) return q->lo; return p.lo; }
-    int hi(const Ref& r) const { const auto& p = d.params[size_t(r.param)]; if (p.fmt == "X" && p.off > 2) if (const auto* q = fxPar(r)) return q->hi; if (p.fmt == "F:flt") return 18; return p.hi; }
+    int hi(const Ref& r) const { const auto& p = d.params[size_t(r.param)]; if (p.fmt == "X" && p.off > 2) if (const auto* q = fxPar(r)) return q->hi; if (p.fmt == "F:flt") return 18; if (const int b = curveBank(r); b == 0) return 19; else if (b > 1) return 23; return p.hi; }
     int def(const Ref& r) const { return std::clamp(d.params[size_t(r.param)].def, lo(r), hi(r)); }
     float norm(const Ref& r) const { const int a = lo(r), b = hi(r); return b > a ? std::clamp(float(host.perf().get(r) - a) / float(b - a), 0.0f, 1.0f) : 0; }
     const Data& d; Host& host;

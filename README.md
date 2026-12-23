@@ -12,7 +12,7 @@ Edit, play, automate and store everything in a Yamaha MODX M from your DAW, on L
 
 ## What it does
 - **Instrument plugin** (VST3, CLAP) and standalone app. It opens the synth's USB MIDI and USB sound by itself, so it works in DAWs that block SysEx, Ableton Live included
-- **Every parameter** of AWM2, Drum, FM-X and AN-X parts, effects, EQs, Motion Sequencer, arpeggios, control assign, scenes, Super Knob, Knob Auto, Live Set and system settings. A test checks that all 1645 can be reached
+- **Every parameter** of AWM2, Drum, FM-X and AN-X parts, effects, EQs, Motion Sequencer, arpeggios, control assign, scenes, Super Knob, Knob Auto, Live Set, user curves, user tunings and system settings. A test checks that all 1661 can be reached
 - **Both ways**: turn a knob on the synth and the window follows
 - **Sounds**: preset and user bank browser, favourites, single parts, files, bank backup, store with a read-back check, undo, compare
 - **Automation** of everything (588 fixed lanes, 128 free ones), learn for any MIDI controller, total recall with the project

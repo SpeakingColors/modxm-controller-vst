@@ -1,5 +1,11 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.2: user curves and tunings**
+- Draw the synth's 32 user curves by hand (gear, "User curves"), with ready shapes, names, copy, and a file to save them in. The eight user tunings have names too.
+- Control Assign and Motion Sequencer show your own curves by name and shape. The preset curves Harmonic and Steps now have their names.
+- Smart Morph shows the picture of a map that was learned on the synth. A map that comes in several messages is kept whole.
+- A name that was not read from the synth before is now replaced completely.
+
 **New in 0.3.1: safer with a real synth**
 - "Check the synth" (click the status at the top): reads everything, compares, changes nothing, writes a report.
 - Before it stores, it saves a copy of the old sound. Afterwards every block is compared, also for whole banks.
@@ -7,7 +13,7 @@
 - Fixed a crash when renaming a knob with a double click.
 
 - **Instrument plugin** (VST3 and CLAP) plus a standalone app. It opens the synth's USB MIDI and USB sound by itself, so it also works in DAWs that block SysEx, such as Ableton Live
-- **Everything can be edited**: all 1645 parameters of AWM2, Drum, FM-X and AN-X parts, 104 effect types, EQs, envelopes, Motion Sequencer, arpeggios, control assign, scenes, Super Knob, Knob Auto, Live Set, system settings
+- **Everything can be edited**: all 1661 parameters of AWM2, Drum, FM-X and AN-X parts, 104 effect types, EQs, envelopes, Motion Sequencer, arpeggios, control assign, scenes, Super Knob, Knob Auto, Live Set, system settings
 - **Both ways**: what you turn on the synth moves in the window, and the other way round
 - **Sounds**: browse and search all presets and user banks, load a single part, favourites, read and back up banks, store with a read-back check, files, undo and compare
 - **Automation**: 588 fixed lanes, and 128 free ones for any other control (right click, "Automate this in the DAW"). "Learn" links a knob of any MIDI controller

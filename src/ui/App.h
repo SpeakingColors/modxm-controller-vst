@@ -64,7 +64,7 @@ private:
     }
     void header()
     {
-        g->fill({ 0, 0, W, 54 }, c::rail); g->line(0, 54, W, 54, 0xFF22242A); g->picture(2, { 26, 8, 38, 38 }); button({ 20, 4, 50, 46 }, "About, manual and support", [this] { openDrawer(9); });
+        g->fill({ 0, 0, W, 54 }, c::rail); g->line(0, 54, W, 54, 0xFF22242A); g->picture(2, { 25, 7.5f, 41, 39 }); button({ 20, 4, 50, 46 }, "About, manual and support", [this] { openDrawer(9); });
         const Rect n { 94, 9, 380, 36 }; g->fill(n, 0xFF1D1F24, 4); const bool fav = host.num("fav") > 0; star(114, 27, 9, fav ? 0xFFF7A928 : c::faint); button({ 98, 9, 32, 36 }, "Favourite", [this] { host.cmd("fav"); }); const auto nm = host.info("name"); g->text(nm.empty() ? "No sound read yet" : nm, { 132, 9, 290, 36 }, nm.empty() ? c::faint : c::text, 21, Al::L, 1); if (host.num("edited") > 0) g->circle(136 + std::min(286.0f, g->width(nm, 21, 1)), 18, 3, c::orange);
         auto& h = zone({ 132, 9, 290, 36 }, "The sound now on the synth. Click to browse, double click to rename."); h.press = [this](float, float) { openDrawer(1); }; h.dbl = [this, nm] { drawer = 0; type({ 130, 12, 290, 30 }, nm, [this](const std::string& s) { host.cmd("rename", 0, 0, s); }); };
         for (int k = 0; k < 2; ++k) { const Rect q { 444, k ? 28.f : 11.f, 26, 16 }; const Col col = hover(q) ? c::text : c::dim; const float cy = q.cy(); g->path(k ? std::vector<Pt> { { 451, cy - 3 }, { 463, cy - 3 }, { 457, cy + 4 } } : std::vector<Pt> { { 451, cy + 3 }, { 463, cy + 3 }, { 457, cy - 4 } }, col, 0, true); button(q, k ? "Next sound" : "Previous sound", [this, k] { host.cmd("step", k ? 1 : -1); }); }

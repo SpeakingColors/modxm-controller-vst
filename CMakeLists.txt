@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(ModxMController VERSION 0.3.2 LANGUAGES C CXX)
+project(ModxMController VERSION 0.3.3 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -21,7 +21,7 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/third_party/JUCE/CMakeLists.txt)
     FetchContent_MakeAvailable(clap_juce)
 
     file(GLOB MODXM_DATA ${CMAKE_SOURCE_DIR}/data/*.tsv ${CMAKE_SOURCE_DIR}/assets/fonts/*.ttf ${CMAKE_SOURCE_DIR}/assets/wood/*.jpg)
-    juce_add_binary_data(ModxMControllerData SOURCES ${MODXM_DATA} assets/icon.svg)
+    juce_add_binary_data(ModxMControllerData SOURCES ${MODXM_DATA} assets/cat-head.svg)
     set_target_properties(ModxMControllerData PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
     juce_add_plugin(ModxMController

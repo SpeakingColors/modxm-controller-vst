@@ -36,3 +36,5 @@ Built from Yamaha's public MODX M Data List and tested against a simulated synth
 AGPL-3.0-or-later, see [LICENSE](LICENSE). Fonts: Roboto Condensed, OFL.
 
 Not affiliated with or endorsed by any hardware maker named here. All trademarks belong to their owners.
+
+The cat head is the branding of Studio 87 and is not covered by the code's licence, see [LOGO.md](LOGO.md).

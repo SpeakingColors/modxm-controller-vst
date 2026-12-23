@@ -1,5 +1,7 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.3:** the new cat head, in the window and as the icon.
+
 **New in 0.3.2: user curves and tunings**
 - Draw the synth's 32 user curves by hand (gear, "User curves"), with ready shapes, names, copy, and a file to save them in. The eight user tunings have names too.
 - Control Assign and Motion Sequencer show your own curves by name and shape. The preset curves Harmonic and Steps now have their names.

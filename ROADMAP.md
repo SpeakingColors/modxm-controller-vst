@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Now
-- [ ] Try v0.3.2 on a real MODX M: "Check the synth" first, then reading, every engine, store, banks, Live Set, USB sound
+- [ ] Try v0.3.3 on a real MODX M: "Check the synth" first, then reading, every engine, store, banks, Live Set, USB sound
 - [ ] Try it in Ableton Live, Bitwig, Reaper and Studio One, on Windows, Linux and macOS
 
 ## Later

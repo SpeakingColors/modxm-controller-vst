@@ -1,5 +1,11 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.1: safer with a real synth**
+- "Check the synth" (click the status at the top): reads everything, compares, changes nothing, writes a report.
+- Before it stores, it saves a copy of the old sound. Afterwards every block is compared, also for whole banks.
+- Lost, damaged or late answers are noticed and asked again, and can no longer end up as your sound or in the wrong place of a bank.
+- Fixed a crash when renaming a knob with a double click.
+
 - **Instrument plugin** (VST3 and CLAP) plus a standalone app. It opens the synth's USB MIDI and USB sound by itself, so it also works in DAWs that block SysEx, such as Ableton Live
 - **Everything can be edited**: all 1645 parameters of AWM2, Drum, FM-X and AN-X parts, 104 effect types, EQs, envelopes, Motion Sequencer, arpeggios, control assign, scenes, Super Knob, Knob Auto, Live Set, system settings
 - **Both ways**: what you turn on the synth moves in the window, and the other way round

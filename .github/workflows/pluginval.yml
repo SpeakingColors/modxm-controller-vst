@@ -22,7 +22,7 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build --parallel 4
       - name: The real plugin and window against a pretend synth
-        run: xvfb-run -a "$(find build -name plugin_test -type f | head -1)"
+        run: MX_TEST=1 xvfb-run -a "$(find build -name plugin_test -type f | head -1)"
       - name: Run pluginval
         timeout-minutes: 20
         shell: bash

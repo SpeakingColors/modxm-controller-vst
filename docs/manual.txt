@@ -6,6 +6,7 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 - Close Yamaha's Expanded Softsynth Plugin and MODX Connect. In your DAW's MIDI settings, switch every MODX M port off. On Windows a port belongs to one program at a time.
 - Load MODX M Controller as an instrument. It finds the synth by itself: the dot at the top turns green and the sound on the synth appears in the window.
 - Play the track: notes, bend and controllers go to the synth. Its USB sound comes back into the same track.
+- Click the status at the top, then "Check the synth...". It only reads: the sound twice, then every value one by one, and writes a report (about a minute). If anything is different there, send us that file.
 - Click the status at the top for ports, USB sound and options. If nothing answers, that drawer lists what to check.
 - Before the first store, use Transfer (the two arrows), "Back up everything".
 
@@ -39,7 +40,8 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 # Sounds and banks
 - Library (or the magnifier): all presets, the five user banks, and the sounds you saved here. Filter by type, search by name, star your favourites.
 - Read a user bank once and its sounds stay in your library, also without the synth.
-- Store writes the sound into a user place, asks first, then reads it back to be sure.
+- Store asks first, saves a copy of the old sound in the folder "Safety copies", writes, then reads it back and compares. The same goes for writing a whole bank file.
+- Answers with lost or damaged pieces are asked again. If they stay damaged, your sound here is left as it was.
 - Files are plain SysEx (.syx). Drop one on the window to open it.
 
 # In the DAW
@@ -49,6 +51,6 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 - MPE: the synth has no MPE of its own. Right click a part, "MPE: spread this part over 8 parts". Each note then plays its own copy, with its own bend and pressure. The synth bends 24 semitones at most.
 
 # Honest status
-- The addresses, ranges and names come from Yamaha's public Data List. The logic is tested against a simulated synth made from that list, in pluginval, and in the real window.
+- The addresses, ranges and names come from Yamaha's public Data List. The logic is tested against a simulated synth made from that list (also one that loses, damages and delays its answers), in pluginval, and in the real window.
 - It has not been tried on a real MODX M yet. Expect surprises, keep a backup, and report what does not work.
 - Not possible: samples of your own (the synth does not take them over MIDI), user curves, and learning a new Smart Morph map from the plugin.

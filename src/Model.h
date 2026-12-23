@@ -3,6 +3,7 @@
 #pragma once
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -147,13 +148,17 @@ constexpr uint8_t kModel = 0x0D;
 inline uint8_t check(const uint8_t* d, size_t n) { unsigned s = 0; for (size_t i = 0; i < n; ++i) s += d[i]; return uint8_t((128 - (s & 127)) & 127); }
 inline Bytes request(int dev, uint32_t a3, int off, bool bulk) { return { 0xF0, 0x43, uint8_t((bulk ? 0x20 : 0x30) | (dev & 15)), 0x7F, 0x1C, kModel, uint8_t(a3 >> 14 & 127), uint8_t(a3 >> 7 & 127), uint8_t(a3 & 127), uint8_t(off & 127), 0xF7 }; }
 inline Bytes change(int dev, uint32_t a3, int off, const uint8_t* d, int n) { Bytes m { 0xF0, 0x43, uint8_t(0x10 | (dev & 15)), 0x7F, 0x1C, kModel, uint8_t(a3 >> 14 & 127), uint8_t(a3 >> 7 & 127), uint8_t(a3 & 127), uint8_t(off & 127) }; m.insert(m.end(), d, d + n); m.push_back(0xF7); return m; }
+// The byte count of a bulk message. Yamaha's list does not say what it counts. A real Montage answers with "00 04" for a header without data,
+// so model and address are in it: here 1 + 4 bytes. When the synth answers, its own way is taken over. 0.3.2 and older wrote files that count the data only.
+struct Count { static constexpr int usual = 5; std::atomic<int> extra { usual }; };
+inline Count& counting() { static Count c; return c; }
 inline Bytes bulk(int dev, uint32_t a4, const Bytes& data)   // a4: all four address bytes
 {
-    const size_t n = data.size(); Bytes m { 0xF0, 0x43, uint8_t(dev & 15), 0x7F, 0x1C, uint8_t(n >> 7 & 127), uint8_t(n & 127), kModel, uint8_t(a4 >> 21 & 127), uint8_t(a4 >> 14 & 127), uint8_t(a4 >> 7 & 127), uint8_t(a4 & 127) };
+    const size_t n = data.size() + size_t(counting().extra.load()); Bytes m { 0xF0, 0x43, uint8_t(dev & 15), 0x7F, 0x1C, uint8_t(n >> 7 & 127), uint8_t(n & 127), kModel, uint8_t(a4 >> 21 & 127), uint8_t(a4 >> 14 & 127), uint8_t(a4 >> 7 & 127), uint8_t(a4 & 127) };
     m.insert(m.end(), data.begin(), data.end()); m.push_back(check(m.data() + 7, m.size() - 7)); m.push_back(0xF7); return m;
 }
 inline Bytes identityRequest() { return { 0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7 }; }
-struct Msg { enum Kind { Other, Change, Bulk, Identity } kind = Other; int dev = 0; uint32_t addr = 0; const uint8_t* data = nullptr; size_t n = 0; bool ok = false; int model = 0; };   // addr: four 7 bit bytes
+struct Msg { enum Kind { Other, Change, Bulk, Identity } kind = Other; int dev = 0; uint32_t addr = 0; const uint8_t* data = nullptr; size_t n = 0; bool ok = false; int model = 0, extra = 0; };   // addr: four 7 bit bytes
 inline Msg parse(const uint8_t* m, size_t n)
 {
     Msg r; if (n < 6 || m[0] != 0xF0 || m[n - 1] != 0xF7) return r; for (size_t i = 1; i + 1 < n; ++i) if (m[i] > 127) return r;
@@ -161,7 +166,7 @@ inline Msg parse(const uint8_t* m, size_t n)
     if (n < 11 || m[1] != 0x43 || m[3] != 0x7F || m[4] != 0x1C) return r; r.dev = m[2] & 15; const int k = m[2] >> 4;
     const auto ad = [&](size_t a) { return uint32_t(m[a]) << 21 | uint32_t(m[a + 1]) << 14 | uint32_t(m[a + 2]) << 7 | m[a + 3]; };
     if (k == 1 && m[5] == kModel && n > 11) { r.kind = Msg::Change; r.addr = ad(6); r.data = m + 10; r.n = n - 11; r.ok = true; }
-    else if (k == 0 && n >= 14 && m[7] == kModel) { r.kind = Msg::Bulk; r.addr = ad(8); r.data = m + 12; r.n = n - 14; r.ok = check(m + 7, n - 9) == m[n - 2] && (size_t(m[5]) << 7 | m[6]) == r.n; }
+    else if (k == 0 && n >= 14 && m[7] == kModel) { r.kind = Msg::Bulk; r.addr = ad(8); r.data = m + 12; r.n = n - 14; r.extra = (m[5] << 7 | m[6]) - int(r.n & 0x3FFF); r.ok = check(m + 7, n - 9) == m[n - 2] && (r.extra == 0 || r.extra == 4 || r.extra == 5); }
     return r;
 }
 inline uint32_t addr4(int a, int b, int c, int d) { return uint32_t(a) << 21 | uint32_t(b) << 14 | uint32_t(c) << 7 | uint32_t(d); }

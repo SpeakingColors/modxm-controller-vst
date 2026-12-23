@@ -74,7 +74,7 @@ private:
         const bool sync = host.num("temposync") > 0; g->fill({ 872, 11, 118, 32 }, 0xFF1D1F24, 4); g->text(sync ? "DAW" : "PERF", { 878, 11, 40, 32 }, sync ? c::cyan : c::dim, 12, Al::L, 2); const Ref tp = R("com2", "Tempo"); g->circle(926, 33, 3, c::text); g->line(928.5f, 33, 928.5f, 19, c::text, 1.4f); g->text(sync ? host.info("tempo") : valueText(tp), { 936, 11, 48, 32 }, c::text, 17, Al::C, 2); if (!sync) bind({ 922, 11, 66, 32 }, tp); button({ 872, 11, 48, 32 }, "Tempo from the DAW or from the performance", [this] { host.cmd("temposync"); });
         scope({ 1002, 11, 96, 32 }); button({ 1002, 11, 96, 32 }, "Sound of the synth. Click for the output page.", [this] { go(7); });
         const bool on = host.num("online") > 0; const auto st = host.info("status"); g->circle(1116, 27, 4.5f, on ? c::green : host.num("online") < 0 ? c::red : c::orange); g->text(st, { 1126, 11, 150, 32 }, on ? c::dim : c::orange, 12.5f, Al::L); button({ 1106, 9, 172, 36 }, "Connection to the synth. Click for ports and options.", [this] { openDrawer(drawer == 11 ? 0 : 11); });
-        g->text("MODX M", { 1282, 11, 84, 32 }, c::text, 17, Al::R, 2); const Rect z { 1376, 13, 54, 28 }; g->frame(z, hover(z) ? c::dim : c::edge, 1, 14); g->text(host.info("zoom"), z, c::dim, 12.5f); button(z, "Window size. Click for 100 %.", [this] { host.cmd("zoom"); });
+        g->text("MODX M", { 1282, 11, 84, 32 }, c::text, 17, Al::R, 2); const Rect z { 1376, 13, 54, 28 }; g->frame(z, hover(z) ? c::dim : c::edge, 1, 14); g->text(host.info("zoom"), z, c::dim, 12.5f); button(z, "Window size: choose one, or make the size you have now your default.", [this] { zoomMenu(); });
     }
     void star(float x, float y, float r, Col col) { std::vector<Pt> p; for (int i = 0; i < 10; ++i) { const float a = 0.62832f * float(i), q = i % 2 ? r * 0.42f : r; p.push_back({ x + std::sin(a) * q, y - std::cos(a) * q }); } g->path(p, col, 0, true); }
     void scope(const Rect& r)
@@ -97,6 +97,12 @@ private:
         const Ref sc = R("com2", "Scene Select"); for (int i = 0; i < 8; ++i) { const Rect q { 914 + 65.f * float(i), 63, 60, 38 }; const bool on = get(sc) == i; if (on) g->grad(q, 0xFF1B5FC0, 0xFF3FA0F5, false, 4); else g->fill(q, hover(q) ? 0xFF33363E : 0xFF26282E, 4); g->text("Scene " + S(i + 1), q, on ? c::text : c::dim, 12.5f, Al::C, 2); auto& h = zone(q, "Scene " + S(i + 1) + ". Right click to edit it."); h.press = [this, sc, i](float, float) { put(sc, i); }; h.right = [this, i] { v.scene = i; go(3); }; }
     }
     void mini(const Rect& r, const Ref& f, const char* n, Col col) { g->text(n, { r.x, r.y, r.w, 12 }, c::dim, 11.5f); arcKnob(r.cx(), r.y + 29, 14, f, col); g->fill({ r.cx() - 11, r.y + 23, 22, 12 }, 0); g->circle(r.cx(), r.y + 29, 10.2f, 0xFF17181C); g->text(valueText(f), { r.cx() - 13, r.y + 22, 26, 14 }, c::text, 11.5f, Al::C, 2); bind(r, f); }
+    void zoomMenu()
+    {
+        const auto now = host.info("zoom"), mine = host.info("zoomdefault"); Item h; h.s = "Window size"; h.head = true; std::vector<Item> v { h };
+        for (int p : { 75, 90, 100, 110, 125, 150, 175, 200 }) v.push_back({ S(p) + " %", [this, p] { host.cmd("zoom", p); }, now == S(p) + "%" });
+        v.push_back({ "Back to my default (" + mine + ")", [this] { host.cmd("zoom", 0); } }); v.push_back({ "Make " + now + " my default size", [this] { host.cmd("zoomdefault"); }, now == mine }); open(std::move(v), 1300, 44);
+    }
     void big(const Rect& r, const char* a, const char* b, const Ref& f) { const bool on = get(f) != 0; if (on) g->grad(r, 0xFF1B7F55, 0xFF2AA06B, false, 4); else g->fill(r, hover(r) ? 0xFF33363E : 0xFF26282E, 4); g->text(a, { r.x, r.cy() - 14, r.w, 14 }, on ? c::text : c::dim, 12.5f, Al::C, 2); g->text(b, { r.x, r.cy(), r.w, 14 }, on ? c::text : c::dim, 12.5f, Al::C, 2); auto& h = zone(r, tipOf(f)); h.press = [this, f](float, float) { put(f, get(f) ? 0 : 1); }; h.right = [this, f] { valueMenu(f); }; }
 
     // ---- home ----

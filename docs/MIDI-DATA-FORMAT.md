@@ -71,7 +71,7 @@ All Yamaha messages: `F0 43 <type|device> 7F 1C 0D <data> F7`. Group ID `7F 1C`,
 | Identity request | `F0 7E 0n 06 01 F7` (receives as omni) |
 | Identity reply | `F0 7E 7F 06 02 43 00 41 dd dd mm 00 00 7F F7` |
 
-- `bc bc`: byte count, two 7-bit bytes. Addresses are four 7-bit bytes.
+- `bc bc`: byte count, two 7-bit bytes. It counts model ID, address and data (data + 5 on the MODX M). The Data List does not say so; a real Montage answers a header without data with `00 04` (model + three address bytes), see arachsys.github.io/montage. The plugin takes over the way the synth itself counts. Addresses are four 7-bit bytes.
 - Checksum: the 7-bit value that makes the low 7 bits of (model ID + address + data + checksum) equal 0.
 - Multi-byte parameters send as many data bytes as the parameter needs.
 - Identity reply device family: MODX M6 `6E 06`, M7 `6F 06`, M8 `70 06`. `mm` is the version: (version minus 1.0) times 10.

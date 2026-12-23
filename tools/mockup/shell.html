@@ -10,13 +10,13 @@ const W=1508,H=870,CK=34,C=document.getElementById('c'),PIC=[],SRC=["@WL@","@WR@
 SRC.forEach((s,i)=>{PIC[i]=new Image();PIC[i].src=s});
 function col(c){c>>>=0;return memo[c]||(memo[c]='rgba('+(c>>16&255)+','+(c>>8&255)+','+(c&255)+','+((c>>>24)/255).toFixed(3)+')')}
 function font(z,b){const k=z*8+b;return fonts[k]||(fonts[k]=(b==2?700:b==1?500:400)+' '+z+'px RC,sans-serif')}
-function size(z){Z=Math.max(.3,Math.min(3,z));const r=devicePixelRatio||1;C.width=Math.round(W*Z*r);C.height=Math.round(H*Z*r);C.style.width=W*Z+'px';C.style.height=H*Z+'px';if(ok)paint()}
+let D=100;function size(z){Z=Math.max(.3,Math.min(3,z));const r=devicePixelRatio||1;C.width=Math.round(W*Z*r);C.height=Math.round(H*Z*r);C.style.width=W*Z+'px';C.style.height=H*Z+'px';if(ok)paint()}
 function fit(){size(Math.min(innerWidth/W,innerHeight/H,1.6))}
 function paint(){const s=C.width/W;X.setTransform(s,0,0,s,0,0);for(const [i,x] of [[0,0],[1,W-CK]])if(PIC[i].complete)X.drawImage(PIC[i],x,0,CK,H);X.translate(CK,0);Module._m_draw()}
 function ready(){ok=true;document.getElementById('l').remove();document.fonts.ready.then(()=>{fit();loop()})}
 function loop(t){if(!document.hidden&&Module._m_tick(performance.now()))paint();requestAnimationFrame(loop)}
 const at=e=>{const r=C.getBoundingClientRect();return[(e.clientX-r.left)/Z-CK,(e.clientY-r.top)/Z]};let n=0,lt=0,lx=0,ly=0;
-C.addEventListener('pointerdown',e=>{if(!ok)return;C.focus();C.setPointerCapture(e.pointerId);const[x,y]=at(e),q=performance.now();n=q-lt<350&&Math.hypot(x-lx,y-ly)<6?n+1:1;lt=q;lx=x;ly=y;if((x<0||x>W-2*CK)&&n>1){size(1);return}Module._m_mouse(0,x,y,e.shiftKey,e.ctrlKey||e.metaKey,e.button==2,n);paint()});
+C.addEventListener('pointerdown',e=>{if(!ok)return;C.focus();C.setPointerCapture(e.pointerId);const[x,y]=at(e),q=performance.now();n=q-lt<350&&Math.hypot(x-lx,y-ly)<6?n+1:1;lt=q;lx=x;ly=y;if((x<0||x>W-2*CK)&&n>1){size(D/100);return}Module._m_mouse(0,x,y,e.shiftKey,e.ctrlKey||e.metaKey,e.button==2,n);paint()});
 C.addEventListener('pointermove',e=>{if(!ok)return;const[x,y]=at(e);Module._m_mouse(1,x,y,e.shiftKey,e.ctrlKey,0,0)});
 for(const k of['pointerup','pointercancel'])C.addEventListener(k,()=>ok&&Module._m_mouse(2,0,0,0,0,0,0));C.addEventListener('contextmenu',e=>e.preventDefault());
 C.addEventListener('wheel',e=>{if(!ok)return;e.preventDefault();const[x,y]=at(e);Module._m_wheel(x,y,-e.deltaY)},{passive:false});

@@ -11,6 +11,7 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 - Before the first store, use Transfer (the two arrows), "Back up everything".
 
 # Working with controls
+- Window size: drag any edge or corner, or click the % at the top right. "Make this my default size" there is used by every new window, and by a double click on the wood.
 - Drag up and down. Shift is fine. The wheel steps. Double click types a value. Ctrl click goes back to the default.
 - Right click: type, default, automate this in the DAW, learn a MIDI controller, and on menus the full list.
 - Envelopes, EQs and filters: drag the round points. On an EQ point the wheel changes the width.

@@ -18,8 +18,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libasound2-dev libx11-dev libxinerama-dev libxext-dev libxrandr-dev libxcursor-dev libxcomposite-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev xvfb unzip
+          git clone --depth 1 --branch 8.0.16-security https://github.com/juce-framework/JUCE.git third_party/JUCE
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build --parallel 4
+      - name: The real plugin and window against a pretend synth
+        run: xvfb-run -a "$(find build -name plugin_test -type f | head -1)"
       - name: Run pluginval
         timeout-minutes: 20
         shell: bash
@@ -30,9 +33,9 @@ jobs:
           set +e; rc=0
           while IFS= read -r v; do
             echo "Testing $v"
-            xvfb-run -a ./pluginval --strictness-level 5 --validate-in-process --timeout-ms 120000 --verbose "$v" 2>&1 | tee -a pv.log
+            xvfb-run -a ./pluginval --strictness-level 8 --validate-in-process --timeout-ms 120000 --verbose "$v" 2>&1 | tee -a pv.log
             code=${PIPESTATUS[0]}; echo "pluginval exit code: $code"; [ "$code" -eq 0 ] || rc=1
-          done < <(find build -type d -name "*.vst3")
+          done < <(dirname "$(find build -type d -name Contents -path "*.vst3/Contents" | head -1)")
           (grep -iE "fail|error|assert|crash" pv.log | head -n 8; tail -n 6 pv.log) | while IFS= read -r l; do echo "::notice::${l:0:300}"; done
           exit $rc
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

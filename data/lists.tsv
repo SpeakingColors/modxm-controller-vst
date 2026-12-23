@@ -1,0 +1,620 @@
+src	0	Pitch Bend	PitchBend
+src	1	Modulation Wheel	ModWheel
+src	2	After Touch	AfterTouch
+src	3	Foot Controller 1	FootCtrl 1
+src	4	Foot Controller 2	FootCtrl 2
+src	5	Foot Switch	FootSwitch
+src	6	Ribbon Controller	Ribbon
+src	7	Breath Controller	Breath
+src	8	Assignable Knob 1	AsgnKnob 1
+src	9	Assignable Knob 2	AsgnKnob 2
+src	10	Assignable Knob 3	AsgnKnob 3
+src	11	Assignable Knob 4	AsgnKnob 4
+src	12	Assignable Knob 5	AsgnKnob 5
+src	13	Assignable Knob 6	AsgnKnob 6
+src	14	Assignable Knob 7	AsgnKnob 7
+src	15	Assignable Knob 8	AsgnKnob 8
+src	16	Assignable Switch 1	AsgnSw 1
+src	17	Assignable Switch 2	AsgnSw 2
+src	18	Motion Seq 1	MotionSeq 1
+src	19	Motion Seq 2	MotionSeq 2
+src	20	Motion Seq 3	MotionSeq 3
+src	21	Motion Seq 4	MotionSeq 4
+src	22	Envelope Follower 1	EnvFollow 1
+src	23	Envelope Follower 2	EnvFollow 2
+src	24	Envelope Follower 3	EnvFollow 3
+src	25	Envelope Follower 4	EnvFollow 4
+src	26	Envelope Follower 5	EnvFollow 5
+src	27	Envelope Follower 6	EnvFollow 6
+src	28	Envelope Follower 7	EnvFollow 7
+src	29	Envelope Follower 8	EnvFollow 8
+src	30	Envelope Follower 9	EnvFollow 9
+src	31	Envelope Follower 10	EnvFollow 10
+src	32	Envelope Follower 11	EnvFollow 11
+src	33	Envelope Follower 12	EnvFollow 12
+src	34	Envelope Follower 13	EnvFollow 13
+src	35	Envelope Follower 14	EnvFollow 14
+src	36	Envelope Follower 15	EnvFollow 15
+src	37	Envelope Follower 16	EnvFollow 16
+src	38	Envelope Follower A/D	EnvFollowAD
+src	39	Envelope Follower Master	EnvFollowMst
+src	40	reserved	reserved
+src	41	reserved	reserved
+box	0	Off	Off
+box	1	Insertion Effect A Parameter 1	InsA Param 1
+box	2	Insertion Effect A Parameter 2	InsA Param 2
+box	3	Insertion Effect A Parameter 3	InsA Param 3
+box	4	Insertion Effect A Parameter 4	InsA Param 4
+box	5	Insertion Effect A Parameter 5	InsA Param 5
+box	6	Insertion Effect A Parameter 6	InsA Param 6
+box	7	Insertion Effect A Parameter 7	InsA Param 7
+box	8	Insertion Effect A Parameter 8	InsA Param 8
+box	9	Insertion Effect A Parameter 9	InsA Param 9
+box	10	Insertion Effect A Parameter 10	InsA Param 10
+box	11	Insertion Effect A Parameter 11	InsA Param 11
+box	12	Insertion Effect A Parameter 12	InsA Param 12
+box	13	Insertion Effect A Parameter 13	InsA Param 13
+box	14	Insertion Effect A Parameter 14	InsA Param 14
+box	15	Insertion Effect A Parameter 15	InsA Param 15
+box	16	Insertion Effect A Parameter 16	InsA Param 16
+box	17	Insertion Effect A Parameter 17	InsA Param 17
+box	18	Insertion Effect A Parameter 18	InsA Param 18
+box	19	Insertion Effect A Parameter 19	InsA Param 19
+box	20	Insertion Effect A Parameter 20	InsA Param 20
+box	21	Insertion Effect A Parameter 21	InsA Param 21
+box	22	Insertion Effect A Parameter 22	InsA Param 22
+box	23	Insertion Effect A Parameter 23	InsA Param 23
+box	24	Insertion Effect A Parameter 24	InsA Param 24
+box	25	Insertion Effect B Parameter 1	InsB Param 1
+box	26	Insertion Effect B Parameter 2	InsB Param 2
+box	27	Insertion Effect B Parameter 3	InsB Param 3
+box	28	Insertion Effect B Parameter 4	InsB Param 4
+box	29	Insertion Effect B Parameter 5	InsB Param 5
+box	30	Insertion Effect B Parameter 6	InsB Param 6
+box	31	Insertion Effect B Parameter 7	InsB Param 7
+box	32	Insertion Effect B Parameter 8	InsB Param 8
+box	33	Insertion Effect B Parameter 9	InsB Param 9
+box	34	Insertion Effect B Parameter 10	InsB Param 10
+box	35	Insertion Effect B Parameter 11	InsB Param 11
+box	36	Insertion Effect B Parameter 12	InsB Param 12
+box	37	Insertion Effect B Parameter 13	InsB Param 13
+box	38	Insertion Effect B Parameter 14	InsB Param 14
+box	39	Insertion Effect B Parameter 15	InsB Param 15
+box	40	Insertion Effect B Parameter 16	InsB Param 16
+box	41	Insertion Effect B Parameter 17	InsB Param 17
+box	42	Insertion Effect B Parameter 18	InsB Param 18
+box	43	Insertion Effect B Parameter 19	InsB Param 19
+box	44	Insertion Effect B Parameter 20	InsB Param 20
+box	45	Insertion Effect B Parameter 21	InsB Param 21
+box	46	Insertion Effect B Parameter 22	InsB Param 22
+box	47	Insertion Effect B Parameter 23	InsB Param 23
+box	48	Insertion Effect B Parameter 24	InsB Param 24
+box	49	(reserved)	(reserved)
+box	50	Part Reverb Send	Rev Send
+box	51	Part Variation Send	Var Send
+box	52	Part Portamento Time	Porta Time
+box	53	Part Mono/Poly	Mono/Poly
+box	54	Pitch	Pitch
+box	55	Part Volume	Volume
+box	56	Part LFO Speed	P.LFO Speed
+box	57	Part LFO Destination 1 Depth	P.LFO Depth 1
+box	58	Part LFO Destination 2 Depth	P.LFO Depth 2
+box	59	Part LFO Destination 3 Depth	P.LFO Depth 3
+box	60	Element Level	Elem Level
+box	61	Element Pan	Elem Pan
+box	62	Element Key On Delay Time	Elem Delay
+box	63	Element LFO Speed	E.LFO Speed
+box	64	Element LFO PMD	E.LFO PMD
+box	65	Element LFO AMD	E.LFO AMD
+box	66	Element LFO FMD	E.LFO FMD
+box	67	Element Coarse Tune	Coarse
+box	68	Element Fine Tune	Fine
+box	69	Element PEG Depth	PEG Depth
+box	70	Element PEG Hold Time	PEG Hold
+box	71	Element PEG Attack Time	PEG Attack
+box	72	Element PEG Decay 1 Time	PEG Decay 1
+box	73	Element PEG Decay 2 Time	PEG Decay 2
+box	74	Element PEG Release Time	PEG Release
+box	75	Element AEG Attack Time	AEG Attack
+box	76	Element AEG Decay 1 Time	AEG Decay 1
+box	77	Element AEG Decay 2 Time	AEG Decay 2
+box	78	Element AEG Release Time	AEG Release
+box	79	Element FEG Depth	FEG Depth
+box	80	Element FEG Hold Time	FEG Hold
+box	81	Element FEG Attack Time	FEG Attack
+box	82	Element FEG Decay 1 Time	FEG Decay 1
+box	83	Element FEG Decay 2 Time	FEG Decay 2
+box	84	Element FEG Release Time	FEG Release
+box	85	Element Cutoff Frequency	Cutoff
+box	86	Element Resonance	Resonance
+box	87	Element HPF Cutoff Frequency	HPF Cutoff
+box	88	FM-X Pan	FM-X Pan
+box	89	LFO Speed	LFO2 Speed
+box	90	LFO PMD	LFO2 PMD
+box	91	LFO AMD	LFO2 AMD
+box	92	LFO FMD	LFO2 FMD
+box	93	PEG Attack Time	PEG Attack
+box	94	PEG Release Time	PEG Release
+box	95	AEG Attack Time	AEG Attack
+box	96	AEG Decay 1&2 Time	AEG Decay 1&2
+box	97	AEG Release Time	AEG Release
+box	98	FEG Depth	FEG Depth
+box	99	FEG Attack Time	FEG Attack
+box	100	FEG Decay 1&2 Time	FEG Decay 1&2
+box	101	FEG Release Time	FEG Release
+box	102	Filter Cutoff Frequency	Cutoff
+box	103	Filter Resonance	Resonance
+box	104	Feedback	Feedback
+box	105	OP1-8 Frequency	OP Freq
+box	106	OP1-8 Output Level	OP Level
+box	107	OP1-8 Spectral Form	OP Spectral
+box	108	OP1-8 Spectral Skirt	OP Skirt
+box	109	OP1-8 Spectral Resonance	OP Resonance
+box	110	OP1-8 Detune	OP Detune
+box	111	OP1-8 EG Level Offset	OP AEG Offset
+box	112	OP1-8 EG Time1	OP AEG Attack
+box	113	OP1-8 EG Time2	OP AEG Decay1
+box	114	OP1-8 EG Time3	OP AEG Decay2
+box	115	OP1-8 EG Time4	OP AEG Release
+box	116	OP1-8 Pitch EG Attack Time	OP PEG Attack
+box	117	OP1-8 Pitch EG Decay Time	OP PEG Decay
+box	118	AN-X Pan	AN-X Pan
+box	119	LFO Speed (Common)	LFO Speed
+box	120	Pitch EG Attack Time	PEG Attack
+box	121	Pitch EG Release Time	PEG Release
+box	122	Oscillator1-3 Wave	OSC Wave
+box	123	Oscillator1-3 Frequency	OSC Freq
+box	124	Oscillator1-3 Pitch LFO Depth	OSC Pitch LFO
+box	125	Oscillator1-3 Pulse Width	OSC Pulse Width
+box	126	Oscillator1-3 Pulse Width EG Depth	OSC PW EG
+box	127	Oscillator1-3 Pulse Width LFO Depth	OSC PW LFO
+box	128	Oscillator1-3 Self Sync Pitch	OSC Sync Pitch
+box	129	Oscillator1-3 Self Sync EG Depth	OSC Sync EG
+box	130	Oscillator1-3 Self Sync LFO Depth	OSC Sync LFO
+box	131	Oscillator1-3 Wave Shaper	OSC Shaper
+box	132	Oscillator1-3 Wave Shaper EG Depth	OSC Shaper EG
+box	133	Oscillator1-3 Wave Shaper LFO Depth	OSC Shaper LFO
+box	134	Oscillator1-2 FM Level	OSC FM
+box	135	Oscillator1-2 Ring Level	OSC Ring
+box	136	Oscillator1-3 Out Level	OSC Output
+box	137	Noise Oscillator Tone	Noise Tone
+box	138	Noise Oscillator Out Level	Noise Output
+box	139	Filter Cutoff EG Attack Time	FEG Attack
+box	140	Filter Cutoff EG Decay Time	FEG Decay
+box	141	Filter Cutoff EG Release Time	FEG Release
+box	142	Filter1-2 Cutoff	Cutoff
+box	143	Filter1-2 Cutoff EG Depth	Cutoff EG
+box	144	Filter1-2 Cutoff LFO Depth	Cutoff LFO
+box	145	Filter1-2 Resonance	Resonance
+box	146	Filter1-2 Saturator Drive	Drive
+box	147	Amplitude EG Attack Time	AEG Attack
+box	148	Amplitude EG Decay Time	AEG Decay
+box	149	Amplitude EG Release Time	AEG Release
+box	150	Amplitude Level LFO Depth	Amp LFO
+box	151	Reverb Effect Parameter 1	Rev Param 1
+box	152	Reverb Effect Parameter 2	Rev Param 2
+box	153	Reverb Effect Parameter 3	Rev Param 3
+box	154	Reverb Effect Parameter 4	Rev Param 4
+box	155	Reverb Effect Parameter 5	Rev Param 5
+box	156	Reverb Effect Parameter 6	Rev Param 6
+box	157	Reverb Effect Parameter 7	Rev Param 7
+box	158	Reverb Effect Parameter 8	Rev Param 8
+box	159	Reverb Effect Parameter 9	Rev Param 9
+box	160	Reverb Effect Parameter 10	Rev Param 10
+box	161	Reverb Effect Parameter 11	Rev Param 11
+box	162	Reverb Effect Parameter 12	Rev Param 12
+box	163	Reverb Effect Parameter 13	Rev Param 13
+box	164	Reverb Effect Parameter 14	Rev Param 14
+box	165	Reverb Effect Parameter 15	Rev Param 15
+box	166	Reverb Effect Parameter 16	Rev Param 16
+box	167	Reverb Effect Parameter 17	Rev Param 17
+box	168	Reverb Effect Parameter 18	Rev Param 18
+box	169	Reverb Effect Parameter 19	Rev Param 19
+box	170	Reverb Effect Parameter 20	Rev Param 20
+box	171	Reverb Effect Parameter 21	Rev Param 21
+box	172	Reverb Effect Parameter 22	Rev Param 22
+box	173	Reverb Effect Parameter 23	Rev Param 23
+box	174	Reverb Effect Parameter 24	Rev Param 24
+box	175	Variation Effect Parameter 1	Var Param 1
+box	176	Variation Effect Parameter 2	Var Param 2
+box	177	Variation Effect Parameter 3	Var Param 3
+box	178	Variation Effect Parameter 4	Var Param 4
+box	179	Variation Effect Parameter 5	Var Param 5
+box	180	Variation Effect Parameter 6	Var Param 6
+box	181	Variation Effect Parameter 7	Var Param 7
+box	182	Variation Effect Parameter 8	Var Param 8
+box	183	Variation Effect Parameter 9	Var Param 9
+box	184	Variation Effect Parameter 10	Var Param 10
+box	185	Variation Effect Parameter 11	Var Param 11
+box	186	Variation Effect Parameter 12	Var Param 12
+box	187	Variation Effect Parameter 13	Var Param 13
+box	188	Variation Effect Parameter 14	Var Param 14
+box	189	Variation Effect Parameter 15	Var Param 15
+box	190	Variation Effect Parameter 16	Var Param 16
+box	191	Variation Effect Parameter 17	Var Param 17
+box	192	Variation Effect Parameter 18	Var Param 18
+box	193	Variation Effect Parameter 19	Var Param 19
+box	194	Variation Effect Parameter 20	Var Param 20
+box	195	Variation Effect Parameter 21	Var Param 21
+box	196	Variation Effect Parameter 22	Var Param 22
+box	197	Variation Effect Parameter 23	Var Param 23
+box	198	Variation Effect Parameter 24	Var Param 24
+box	199	Master Effect Parameter 1	Mfx Param 1
+box	200	Master Effect Parameter 2	Mfx Param 2
+box	201	Master Effect Parameter 3	Mfx Param 3
+box	202	Master Effect Parameter 4	Mfx Param 4
+box	203	Master Effect Parameter 5	Mfx Param 5
+box	204	Master Effect Parameter 6	Mfx Param 6
+box	205	Master Effect Parameter 7	Mfx Param 7
+box	206	Master Effect Parameter 8	Mfx Param 8
+box	207	Master Effect Parameter 9	Mfx Param 9
+box	208	Master Effect Parameter 10	Mfx Param 10
+box	209	Master Effect Parameter 11	Mfx Param 11
+box	210	Master Effect Parameter 12	Mfx Param 12
+box	211	Master Effect Parameter 13	Mfx Param 13
+box	212	Master Effect Parameter 14	Mfx Param 14
+box	213	Master Effect Parameter 15	Mfx Param 15
+box	214	Master Effect Parameter 16	Mfx Param 16
+box	215	Master Effect Parameter 17	Mfx Param 17
+box	216	Master Effect Parameter 18	Mfx Param 18
+box	217	Master Effect Parameter 19	Mfx Param 19
+box	218	Master Effect Parameter 20	Mfx Param 20
+box	219	Master Effect Parameter 21	Mfx Param 21
+box	220	Master Effect Parameter 22	Mfx Param 22
+box	221	Master Effect Parameter 23	Mfx Param 23
+box	222	Master Effect Parameter 24	Mfx Param 24
+box	223	Part Volume	AD Volume
+box	224	Part Reverb Send	AD Rev Send
+box	225	Part Variation Send	AD Var Send
+box	226	Part 1 Assignable Knob 1	Part 1 Assign 1
+box	227	Part 1 Assignable Knob 2	Part 1 Assign 2
+box	228	Part 1 Assignable Knob 3	Part 1 Assign 3
+box	229	Part 1 Assignable Knob 4	Part 1 Assign 4
+box	230	Part 1 Assignable Knob 5	Part 1 Assign 5
+box	231	Part 1 Assignable Knob 6	Part 1 Assign 6
+box	232	Part 1 Assignable Knob 7	Part 1 Assign 7
+box	233	Part 1 Assignable Knob 8	Part 1 Assign 8
+box	234	Part 2 Assignable Knob 1	Part 2 Assign 1
+box	235	Part 2 Assignable Knob 2	Part 2 Assign 2
+box	236	Part 2 Assignable Knob 3	Part 2 Assign 3
+box	237	Part 2 Assignable Knob 4	Part 2 Assign 4
+box	238	Part 2 Assignable Knob 5	Part 2 Assign 5
+box	239	Part 2 Assignable Knob 6	Part 2 Assign 6
+box	240	Part 2 Assignable Knob 7	Part 2 Assign 7
+box	241	Part 2 Assignable Knob 8	Part 2 Assign 8
+box	242	Part 3 Assignable Knob 1	Part 3 Assign 1
+box	243	Part 3 Assignable Knob 2	Part 3 Assign 2
+box	244	Part 3 Assignable Knob 3	Part 3 Assign 3
+box	245	Part 3 Assignable Knob 4	Part 3 Assign 4
+box	246	Part 3 Assignable Knob 5	Part 3 Assign 5
+box	247	Part 3 Assignable Knob 6	Part 3 Assign 6
+box	248	Part 3 Assignable Knob 7	Part 3 Assign 7
+box	249	Part 3 Assignable Knob 8	Part 3 Assign 8
+box	250	Part 4 Assignable Knob 1	Part 4 Assign 1
+box	251	Part 4 Assignable Knob 2	Part 4 Assign 2
+box	252	Part 4 Assignable Knob 3	Part 4 Assign 3
+box	253	Part 4 Assignable Knob 4	Part 4 Assign 4
+box	254	Part 4 Assignable Knob 5	Part 4 Assign 5
+box	255	Part 4 Assignable Knob 6	Part 4 Assign 6
+box	256	Part 4 Assignable Knob 7	Part 4 Assign 7
+box	257	Part 4 Assignable Knob 8	Part 4 Assign 8
+box	258	Part 5 Assignable Knob 1	Part 5 Assign 1
+box	259	Part 5 Assignable Knob 2	Part 5 Assign 2
+box	260	Part 5 Assignable Knob 3	Part 5 Assign 3
+box	261	Part 5 Assignable Knob 4	Part 5 Assign 4
+box	262	Part 5 Assignable Knob 5	Part 5 Assign 5
+box	263	Part 5 Assignable Knob 6	Part 5 Assign 6
+box	264	Part 5 Assignable Knob 7	Part 5 Assign 7
+box	265	Part 5 Assignable Knob 8	Part 5 Assign 8
+box	266	Part 6 Assignable Knob 1	Part 6 Assign 1
+box	267	Part 6 Assignable Knob 2	Part 6 Assign 2
+box	268	Part 6 Assignable Knob 3	Part 6 Assign 3
+box	269	Part 6 Assignable Knob 4	Part 6 Assign 4
+box	270	Part 6 Assignable Knob 5	Part 6 Assign 5
+box	271	Part 6 Assignable Knob 6	Part 6 Assign 6
+box	272	Part 6 Assignable Knob 7	Part 6 Assign 7
+box	273	Part 6 Assignable Knob 8	Part 6 Assign 8
+box	274	Part 7 Assignable Knob 1	Part 7 Assign 1
+box	275	Part 7 Assignable Knob 2	Part 7 Assign 2
+box	276	Part 7 Assignable Knob 3	Part 7 Assign 3
+box	277	Part 7 Assignable Knob 4	Part 7 Assign 4
+box	278	Part 7 Assignable Knob 5	Part 7 Assign 5
+box	279	Part 7 Assignable Knob 6	Part 7 Assign 6
+box	280	Part 7 Assignable Knob 7	Part 7 Assign 7
+box	281	Part 7 Assignable Knob 8	Part 7 Assign 8
+box	282	Part 8 Assignable Knob 1	Part 8 Assign 1
+box	283	Part 8 Assignable Knob 2	Part 8 Assign 2
+box	284	Part 8 Assignable Knob 3	Part 8 Assign 3
+box	285	Part 8 Assignable Knob 4	Part 8 Assign 4
+box	286	Part 8 Assignable Knob 5	Part 8 Assign 5
+box	287	Part 8 Assignable Knob 6	Part 8 Assign 6
+box	288	Part 8 Assignable Knob 7	Part 8 Assign 7
+box	289	Part 8 Assignable Knob 8	Part 8 Assign 8
+box	290	Part 9 Assignable Knob 1	Part 9 Assign 1
+box	291	Part 9 Assignable Knob 2	Part 9 Assign 2
+box	292	Part 9 Assignable Knob 3	Part 9 Assign 3
+box	293	Part 9 Assignable Knob 4	Part 9 Assign 4
+box	294	Part 9 Assignable Knob 5	Part 9 Assign 5
+box	295	Part 9 Assignable Knob 6	Part 9 Assign 6
+box	296	Part 9 Assignable Knob 7	Part 9 Assign 7
+box	297	Part 9 Assignable Knob 8	Part 9 Assign 8
+box	298	Part 10 Assignable Knob 1	Part 10 Assign 1
+box	299	Part 10 Assignable Knob 2	Part 10 Assign 2
+box	300	Part 10 Assignable Knob 3	Part 10 Assign 3
+box	301	Part 10 Assignable Knob 4	Part 10 Assign 4
+box	302	Part 10 Assignable Knob 5	Part 10 Assign 5
+box	303	Part 10 Assignable Knob 6	Part 10 Assign 6
+box	304	Part 10 Assignable Knob 7	Part 10 Assign 7
+box	305	Part 10 Assignable Knob 8	Part 10 Assign 8
+box	306	Part 11 Assignable Knob 1	Part 11 Assign 1
+box	307	Part 11 Assignable Knob 2	Part 11 Assign 2
+box	308	Part 11 Assignable Knob 3	Part 11 Assign 3
+box	309	Part 11 Assignable Knob 4	Part 11 Assign 4
+box	310	Part 11 Assignable Knob 5	Part 11 Assign 5
+box	311	Part 11 Assignable Knob 6	Part 11 Assign 6
+box	312	Part 11 Assignable Knob 7	Part 11 Assign 7
+box	313	Part 11 Assignable Knob 8	Part 11 Assign 8
+box	314	Part 12 Assignable Knob 1	Part 12 Assign 1
+box	315	Part 12 Assignable Knob 2	Part 12 Assign 2
+box	316	Part 12 Assignable Knob 3	Part 12 Assign 3
+box	317	Part 12 Assignable Knob 4	Part 12 Assign 4
+box	318	Part 12 Assignable Knob 5	Part 12 Assign 5
+box	319	Part 12 Assignable Knob 6	Part 12 Assign 6
+box	320	Part 12 Assignable Knob 7	Part 12 Assign 7
+box	321	Part 12 Assignable Knob 8	Part 12 Assign 8
+box	322	Part 13 Assignable Knob 1	Part 13 Assign 1
+box	323	Part 13 Assignable Knob 2	Part 13 Assign 2
+box	324	Part 13 Assignable Knob 3	Part 13 Assign 3
+box	325	Part 13 Assignable Knob 4	Part 13 Assign 4
+box	326	Part 13 Assignable Knob 5	Part 13 Assign 5
+box	327	Part 13 Assignable Knob 6	Part 13 Assign 6
+box	328	Part 13 Assignable Knob 7	Part 13 Assign 7
+box	329	Part 13 Assignable Knob 8	Part 13 Assign 8
+box	330	Part 14 Assignable Knob 1	Part 14 Assign 1
+box	331	Part 14 Assignable Knob 2	Part 14 Assign 2
+box	332	Part 14 Assignable Knob 3	Part 14 Assign 3
+box	333	Part 14 Assignable Knob 4	Part 14 Assign 4
+box	334	Part 14 Assignable Knob 5	Part 14 Assign 5
+box	335	Part 14 Assignable Knob 6	Part 14 Assign 6
+box	336	Part 14 Assignable Knob 7	Part 14 Assign 7
+box	337	Part 14 Assignable Knob 8	Part 14 Assign 8
+box	338	Part 15 Assignable Knob 1	Part 15 Assign 1
+box	339	Part 15 Assignable Knob 2	Part 15 Assign 2
+box	340	Part 15 Assignable Knob 3	Part 15 Assign 3
+box	341	Part 15 Assignable Knob 4	Part 15 Assign 4
+box	342	Part 15 Assignable Knob 5	Part 15 Assign 5
+box	343	Part 15 Assignable Knob 6	Part 15 Assign 6
+box	344	Part 15 Assignable Knob 7	Part 15 Assign 7
+box	345	Part 15 Assignable Knob 8	Part 15 Assign 8
+box	346	Part 16 Assignable Knob 1	Part 16 Assign 1
+box	347	Part 16 Assignable Knob 2	Part 16 Assign 2
+box	348	Part 16 Assignable Knob 3	Part 16 Assign 3
+box	349	Part 16 Assignable Knob 4	Part 16 Assign 4
+box	350	Part 16 Assignable Knob 5	Part 16 Assign 5
+box	351	Part 16 Assignable Knob 6	Part 16 Assign 6
+box	352	Part 16 Assignable Knob 7	Part 16 Assign 7
+box	353	Part 16 Assignable Knob 8	Part 16 Assign 8
+box	354	Performance Volume	Volume
+box	355	Performance Pan	Perf Pan
+box	356	Part Pan	Part Pan
+box	357	Portamento Time	Porta Time
+box	358	Variation Return	Var Return
+box	359	Reverb Return	Rev Return
+box	360	Tempo	Tempo
+box	361	Arp Gate Time	Arp Gate Time
+box	362	Arp Velocity	Arp Vel
+box	363	Arp Quantize Value	Arp Qntz Value
+box	364	Arp Quantize Strength	Arp Qntz Str
+box	365	Arp Octave Shift	Arp Oct Shift
+box	366	Arp Octave Range	Arp Oct Range
+box	367	Arp / Motion Seq Swing	Swing
+box	368	Arp Unit Multiply	Unit Multiply
+box	369	Motion Seq Amplitude	MS Amp
+box	370	Motion Seq Shape	MS Shape
+box	371	Motion Seq Smooth	MS Smooth
+box	372	Motion Seq Random	MS Random
+box	373	Motion Seq Grid	MS Grid
+box	374	Motion Seq Length	MS Length
+box	375	Unison Detune	U Detune
+box	376	Unison Spread	U Spread
+box	377	VCM Rotary Parameter 1	Rtr Param 1
+box	378	VCM Rotary Parameter 2	Rtr Param 2
+box	379	VCM Rotary Parameter 3	Rtr Param 3
+box	380	VCM Rotary Parameter 4	Rtr Param 4
+box	381	VCM Rotary Parameter 5	Rtr Param 5
+box	382	VCM Rotary Parameter 6	Rtr Param 6
+box	383	VCM Rotary Parameter 7	Rtr Param 7
+box	384	VCM Rotary Parameter 8	Rtr Param 8
+box	385	VCM Rotary Parameter 9	Rtr Param 9
+box	386	VCM Rotary Parameter 10	Rtr Param 10
+box	387	VCM Rotary Parameter 11	Rtr Param 11
+box	388	VCM Rotary Parameter 12	Rtr Param 12
+box	389	VCM Rotary Parameter 13	Rtr Param 13
+box	390	VCM Rotary Parameter 14	Rtr Param 14
+box	391	VCM Rotary Parameter 15	Rtr Param 15
+box	392	VCM Rotary Parameter 16	Rtr Param 16
+box	393	VCM Rotary Parameter 17	Rtr Param 17
+box	394	VCM Rotary Parameter 18	Rtr Param 18
+box	395	VCM Rotary Parameter 19	Rtr Param 19
+box	396	VCM Rotary Parameter 20	Rtr Param 20
+box	397	VCM Rotary Parameter 21	Rtr Param 21
+box	398	VCM Rotary Parameter 22	Rtr Param 22
+box	399	VCM Rotary Parameter 23	Rtr Param 23
+box	400	VCM Rotary Parameter 24	Rtr Param 24
+box	401	LFO Speed Pitch	LFO Spd Pitch
+box	402	LFO Speed OSC	LFO Spd OSC
+box	403	LFO Speed Modifier	LFO Spd Mod
+box	404	LFO Speed Filter	LFO Spd Filter
+box	405	LFO Speed Amplitude	LFO Spd Amp
+box	406	Modifier Wave Folder	Wave Folder
+box	407	Modifier Wave Folder EG Depth	Folder EG
+box	408	Modifier Wave Folder LFO Depth	Folder LFO
+box	409	Modifier Wave Folder Texture	Folder Texture
+box	410	Modifier Wave Folder Type	Folder Type
+box	411	Modifier EG Attack Time	M.EG Attack
+box	412	Modifier EG Decay Time	M.EG Decay
+box	413	Modifier EG Release Time	M.EG Release
+lfo	0	Insertion Effect A Parameter 1	InsA Param 1
+lfo	1	Insertion Effect A Parameter 2	InsA Param 2
+lfo	2	Insertion Effect A Parameter 3	InsA Param 3
+lfo	3	Insertion Effect A Parameter 4	InsA Param 4
+lfo	4	Insertion Effect A Parameter 5	InsA Param 5
+lfo	5	Insertion Effect A Parameter 6	InsA Param 6
+lfo	6	Insertion Effect A Parameter 7	InsA Param 7
+lfo	7	Insertion Effect A Parameter 8	InsA Param 8
+lfo	8	Insertion Effect A Parameter 9	InsA Param 9
+lfo	9	Insertion Effect A Parameter 10	InsA Param 10
+lfo	10	Insertion Effect A Parameter 11	InsA Param 11
+lfo	11	Insertion Effect A Parameter 12	InsA Param 12
+lfo	12	Insertion Effect A Parameter 13	InsA Param 13
+lfo	13	Insertion Effect A Parameter 14	InsA Param 14
+lfo	14	Insertion Effect A Parameter 15	InsA Param 15
+lfo	15	Insertion Effect A Parameter 16	InsA Param 16
+lfo	16	Insertion Effect A Parameter 17	InsA Param 17
+lfo	17	Insertion Effect A Parameter 18	InsA Param 18
+lfo	18	Insertion Effect A Parameter 19	InsA Param 19
+lfo	19	Insertion Effect A Parameter 20	InsA Param 20
+lfo	20	Insertion Effect A Parameter 21	InsA Param 21
+lfo	21	Insertion Effect A Parameter 22	InsA Param 22
+lfo	22	Insertion Effect A Parameter 23	InsA Param 23
+lfo	23	Insertion Effect A Parameter 24	InsA Param 24
+lfo	24	reserved	reserved
+lfo	25	reserved	reserved
+lfo	26	reserved	reserved
+lfo	27	reserved	reserved
+lfo	28	reserved	reserved
+lfo	29	reserved	reserved
+lfo	30	reserved	reserved
+lfo	31	reserved	reserved
+lfo	32	Insertion Effect B Parameter 1	InsB Param 1
+lfo	33	Insertion Effect B Parameter 2	InsB Param 2
+lfo	34	Insertion Effect B Parameter 3	InsB Param 3
+lfo	35	Insertion Effect B Parameter 4	InsB Param 4
+lfo	36	Insertion Effect B Parameter 5	InsB Param 5
+lfo	37	Insertion Effect B Parameter 6	InsB Param 6
+lfo	38	Insertion Effect B Parameter 7	InsB Param 7
+lfo	39	Insertion Effect B Parameter 8	InsB Param 8
+lfo	40	Insertion Effect B Parameter 9	InsB Param 9
+lfo	41	Insertion Effect B Parameter 10	InsB Param 10
+lfo	42	Insertion Effect B Parameter 11	InsB Param 11
+lfo	43	Insertion Effect B Parameter 12	InsB Param 12
+lfo	44	Insertion Effect B Parameter 13	InsB Param 13
+lfo	45	Insertion Effect B Parameter 14	InsB Param 14
+lfo	46	Insertion Effect B Parameter 15	InsB Param 15
+lfo	47	Insertion Effect B Parameter 16	InsB Param 16
+lfo	48	Insertion Effect B Parameter 17	InsB Param 17
+lfo	49	Insertion Effect B Parameter 18	InsB Param 18
+lfo	50	Insertion Effect B Parameter 19	InsB Param 19
+lfo	51	Insertion Effect B Parameter 20	InsB Param 20
+lfo	52	Insertion Effect B Parameter 21	InsB Param 21
+lfo	53	Insertion Effect B Parameter 22	InsB Param 22
+lfo	54	Insertion Effect B Parameter 23	InsB Param 23
+lfo	55	Insertion Effect B Parameter 24	InsB Param 24
+lfo	56	reserved	reserved
+lfo	57	reserved	reserved
+lfo	58	reserved	reserved
+lfo	59	reserved	reserved
+lfo	60	reserved	reserved
+lfo	61	reserved	reserved
+lfo	62	reserved	reserved
+lfo	63	reserved	reserved
+lfo	64	Element Level	Level
+lfo	65	Element Pitch	Pitch
+lfo	66	Element Filter Cutoff	Cutoff
+lfo	67	Element Filter Resonance/Width	Resonance
+lfo	68	Element Pan	Pan
+lfo	69	Element LFO Speed	E.LFO Speed
+lfo	70	Pan	Pan
+lfo	71	LFO Speed	2nd LFO Speed
+lfo	72	Filter Cutoff Frequency	Cutoff
+lfo	73	Filter Resonance	Resonance
+lfo	74	Feedback	Feedback
+lfo	75	OP1-8 Frequency	Op Freq
+lfo	76	OP1-8 Spectral Form	Op Spectral
+lfo	77	OP1-8 Detune	Op Detune
+lfo	78	OP1-8 Output Level	Op Level
+lfo	79	Pan	Pan
+lfo	80	LFO Speed (Common)	LFO Speed
+lfo	81	Oscillator1-2 FM Level	FM Level
+lfo	82	Oscillator1-2 Ring Level	Ring Level
+lfo	83	Oscillator1-3 Out Level	Osc Level
+lfo	84	Noise Generator Tone	Noise Tone
+lfo	85	Noise Generator Out Level	Noise Level
+lfo	86	Modifier Wave Folder Texture	Folder Texture
+lfo	87	Filter1-2 Cutoff	Cutoff
+lfo	88	Filter1-2 Resonance	Resonance
+key	0	Off	Off
+key	1	Part Pitch (Pitch)	Part Pitch (Pitch)
+key	2	Element Level	Element Level
+key	3	Element Pan	Element Pan
+key	4	Element LFO Speed	Element LFO Speed
+key	5	Element LFO PMD	Element LFO PMD
+key	6	Element LFO AMD	Element LFO AMD
+key	7	Element LFO FMD	Element LFO FMD
+key	8	Element Fine Tune	Element Fine Tune
+key	9	Element Cutoff Frequency	Element Cutoff Frequency
+key	10	Element Resonance	Element Resonance
+key	11	Element HPF Cutoff Frequency	Element HPF Cutoff Frequency
+key	12	Pan	Pan
+key	13	LFO Speed	LFO Speed
+key	14	LFO PMD	LFO PMD
+key	15	LFO AMD	LFO AMD
+key	16	LFO FMD	LFO FMD
+key	17	Filter Cutoff Frequency	Filter Cutoff Frequency
+key	18	Filter Resonance	Filter Resonance
+key	19	Feedback	Feedback
+key	20	OP1-8 Frequency	OP1-8 Frequency
+key	21	OP1-8 Spectral Form	OP1-8 Spectral Form
+key	22	OP1-8 Spectral Skirt	OP1-8 Spectral Skirt
+key	23	OP1-8 Spectral Resonance	OP1-8 Spectral Resonance
+key	24	OP1-8 Detune	OP1-8 Detune
+key	25	OP1-8 EG Level Offset	OP1-8 EG Level Offset
+key	26	OP1-8 Output Level	OP1-8 Output Level
+key	27	Pan	Pan
+key	28	LFO Speed (Common)	LFO Speed (Common)
+key	29	Oscillator1-3 Wave	Oscillator1-3 Wave
+key	30	Oscillator1-3 Pitch LFO Depth	Oscillator1-3 Pitch LFO Depth
+key	31	Oscillator1-3 Pulse Width	Oscillator1-3 Pulse Width
+key	32	Oscillator1-3 Pulse Width LFO Depth	Oscillator1-3 Pulse Width LFO Depth
+key	33	Oscillator1-3 Sync Pitch	Oscillator1-3 Sync Pitch
+key	34	Oscillator1-3 Sync LFO Depth	Oscillator1-3 Sync LFO Depth
+key	35	Oscillator1-3 Wave Shaper	Oscillator1-3 Wave Shaper
+key	36	Oscillator1-3 Wave Shaper LFO Depth	Oscillator1-3 Wave Shaper LFO Depth
+key	37	Oscillator1-2 FM Level	Oscillator1-2 FM Level
+key	38	Oscillator1-2 Ring Level	Oscillator1-2 Ring Level
+key	39	Oscillator1-3 Out Level	Oscillator1-3 Out Level
+key	40	Noise Oscillator Tone	Noise Oscillator Tone
+key	41	Noise Oscillator Out Level	Noise Oscillator Out Level
+key	42	Filter1-2 Cutoff	Filter1-2 Cutoff
+key	43	Filter1-2 Cutoff EG Depth	Filter1-2 Cutoff EG Depth
+key	44	Filter1-2 Cutoff LFO Depth	Filter1-2 Cutoff LFO Depth
+key	45	Filter1-2 Resonance	Filter1-2 Resonance
+key	46	Filter1-2 Saturator Drive	Filter1-2 Saturator Drive
+key	47	Amplitude Level LFO Depth	Amplitude Level LFO Depth
+key	48	Unison Detune	Unison Detune
+key	49	Unison Spread	Unison Spread
+key	50	LFO Speed Pitch	LFO Speed Pitch
+key	51	LFO Speed OSC	LFO Speed OSC
+key	52	LFO Speed Modifier	LFO Speed Modifier
+key	53	LFO Speed Filter	LFO Speed Filter
+key	54	LFO Speed Amplitude	LFO Speed Amplitude
+key	55	Oscillator1?3 Frequency	Oscillator1?3 Frequency
+key	56	Modifier Wave Folder	Modifier Wave Folder
+key	57	Modifier Wave Folder LFO Depth	Modifier Wave Folder LFO Depth
+key	58	Modifier Wave Folder Texture	Modifier Wave Folder Texture
+cat	0	Piano	Acoustic|Layer|Modern|Vintage|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	1	Keyboard	Electric Piano|FM Piano|Clavi|Synth|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	2	Organ	Tone Wheel|Combo|Pipe|Synth|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	3	Guitar	Acoustic|Electric Clean|Distortion|Synth|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	4	Bass	Acoustic|Electric|Synth|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	5	Strings	Solo|Ensemble|Pizzicato|Synth|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	6	Brass	Solo|Ensemble|Orchestra|Synth|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	7	Woodwind	Saxophone|Flute|Woodwind|Reed / Pipe|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	8	Syn Lead	Analog|Digital|Hip Hop|Dance|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	9	Pad/Choir	Analog|Warm|Bright|Choir|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	10	Syn Comp	Analog|Digital|Decay|Hook|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	11	Chromatic Perc	Mallet|Bell|Synth Bell|Pitched Drum|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	12	Drum / Perc	Drums|Percussion|Synth|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	13	Sound FX	Moving|Ambient|Nature|Sci-Fi|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	14	Musical FX	Moving|Ambient|Sweep|Hit|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign
+cat	15	Ethnic	Bowed|Plucked|Struck|Blown|Rock/Pop|R&B/Hip Hop|Electronic|Jazz/World|No Assign

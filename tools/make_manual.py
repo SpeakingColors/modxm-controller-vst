@@ -10,7 +10,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, ListFlowabl
 
 _, txt, out = sys.argv[1:4]
 h1 = ParagraphStyle('h1', fontName='Helvetica-Bold', fontSize=22, leading=27, textColor=colors.HexColor('#1B0264'), spaceAfter=6)
-h2 = ParagraphStyle('h2', fontName='Helvetica-Bold', fontSize=13, textColor=colors.HexColor('#7900E3'), spaceBefore=12, spaceAfter=4)
+h2 = ParagraphStyle('h2', fontName='Helvetica-Bold', fontSize=13, textColor=colors.HexColor('#7900E3'), spaceBefore=12, spaceAfter=4, keepWithNext=1)
 body = ParagraphStyle('b', fontName='Helvetica', fontSize=10, leading=13.5, spaceAfter=4)
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 story = [Paragraph('MODX M Controller', h1), Paragraph('Studio 87. Free and open source (AGPL-3.0-or-later).', body)]

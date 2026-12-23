@@ -11,6 +11,11 @@ on:
         description: 'Publish a pre-release with this tag (for example v0.1.0). Leave empty to only build.'
         required: false
         default: ''
+      skip_macos:
+        description: 'Skip the macOS installer (use only when the macOS runner queue is stuck; the zip then has no macOS installer).'
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: write
 env:
@@ -51,8 +56,9 @@ jobs:
       - name: Stage files
         run: |
           mkdir -p stage/vst3
-          v=$(find build -type d -name "*.vst3" | head -1); echo "VST3: $v"
+          v=$(dirname "$(find build -type d -name Contents -path "*.vst3/Contents" | head -1)"); echo "VST3: $v"
           cp -r "$v"/. "stage/vst3/"
+          mkdir -p stage/clap; cp "$(find build -name "*.clap" | head -1)" stage/clap/
           exe=$(find build -name "*.exe" -path "*Standalone*" | head -1); echo "EXE: $exe"
           cp "$exe" "stage/$PRODUCT.exe"
           cp manual/*.pdf "stage/$NAME-manual.pdf"
@@ -62,6 +68,15 @@ jobs:
           iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
           [ -f "$iscc" ] || { choco install innosetup -y --no-progress; }
           "$iscc" "//DName=$NAME" "//DProduct=$PRODUCT" "//DVersion=$ver" packaging/windows.iss
+      - name: Install it and look (a release without the plugin inside must never go out)
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem Output\*.exe)[0].FullName
+          Start-Process -Wait -FilePath $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'
+          $v = "$env:CommonProgramFiles\VST3\$env:PRODUCT.vst3\Contents\x86_64-win\$env:PRODUCT.vst3"; $c = "$env:CommonProgramFiles\CLAP\$env:PRODUCT.clap"; $e = "$env:ProgramFiles\Studio 87\$env:PRODUCT\$env:PRODUCT.exe"
+          foreach ($f in $v, $c, $e) { if (-not (Test-Path $f) -or (Get-Item $f).Length -lt 1000000) { Write-Output "::error::missing after install: $f"; exit 1 }; Write-Output "$f $((Get-Item $f).Length)" }
+          $info = Get-Content "$env:CommonProgramFiles\VST3\$env:PRODUCT.vst3\Contents\Resources\moduleinfo.json" -Raw; Write-Output $info
+          $tag = "$env:TAGIN".TrimStart('v'); if ($tag -and $info -notmatch [regex]::Escape("`"Version`": `"$tag`"")) { Write-Output "::error::installed plugin is not version $tag"; exit 1 }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows
@@ -69,7 +84,8 @@ jobs:
 
   macos:
     needs: manual
-    runs-on: macos-latest
+    if: ${{ inputs.skip_macos != true }}
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -86,16 +102,17 @@ jobs:
         run: |
           ver="${TAGIN:-$GITHUB_REF_NAME}"; ver="${ver#v}"; case "$ver" in [0-9]*) ;; *) ver=0.0.1;; esac
           id="io.github.speakingcolors.$(echo "$NAME" | tr 'A-Z' 'a-z')"
-          v=$(find build -type d -name "*.vst3" | head -1); a=$(find build -type d -name "*.app" | head -1)
+          v=$(dirname "$(find build -type d -name Contents -path "*.vst3/Contents" | head -1)"); a=$(find build -type d -name "*.app" | head -1)
           echo "VST3: $v  APP: $a"
           mkdir -p root/vst3 root/app root/doc
           osacompile -o "root/app/Uninstall $PRODUCT.app" packaging/macos-uninstall.applescript
-          cp -R "$v" root/vst3/; cp -R "$a" root/app/; cp manual/*.pdf "root/doc/$NAME-manual.pdf"
+          cp -R "$v" root/vst3/; mkdir -p root/clap; cp -R "$(find build -name "*.clap" | head -1)" root/clap/; cp -R "$a" root/app/; cp manual/*.pdf "root/doc/$NAME-manual.pdf"
           codesign --force --deep -s - "root/vst3/$(basename "$v")"; codesign --force --deep -s - "root/app/$(basename "$a")"
           pkgbuild --root root/vst3 --identifier "$id.vst3" --version "$ver" --install-location "/Library/Audio/Plug-Ins/VST3" vst3.pkg
+          pkgbuild --root root/clap --identifier "$id.clap" --version "$ver" --install-location "/Library/Audio/Plug-Ins/CLAP" clap.pkg
           pkgbuild --root root/app --identifier "$id.app" --version "$ver" --install-location "/Applications" app.pkg
           pkgbuild --root root/doc --identifier "$id.doc" --version "$ver" --install-location "/Library/Application Support/Studio 87/$PRODUCT" doc.pkg
-          productbuild --package vst3.pkg --package app.pkg --package doc.pkg "$NAME-macOS.pkg"
+          productbuild --package vst3.pkg --package clap.pkg --package app.pkg --package doc.pkg "$NAME-macOS.pkg"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: macos
@@ -112,8 +129,9 @@ jobs:
           git clone --depth 1 --branch 8.0.16-security https://github.com/juce-framework/JUCE.git third_party/JUCE
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build --parallel 4
-          v=$(find build -type d -name "*.vst3" | head -1); echo "VST3: $v"
+          v=$(dirname "$(find build -type d -name Contents -path "*.vst3/Contents" | head -1)"); echo "VST3: $v"
           mkdir -p out && tar -C "$(dirname "$v")" -czf "out/$NAME-linux-vst3.tar.gz" "$(basename "$v")"
+          c=$(find build -name "*.clap" | head -1); tar -C "$(dirname "$c")" -czf "out/$NAME-linux-clap.tar.gz" "$(basename "$c")"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: linux-native
@@ -121,6 +139,7 @@ jobs:
 
   linux-flatpak:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30   # normally about 9 minutes; a stalled download must not hold the release for hours
     strategy:
       fail-fast: false
       matrix:
@@ -153,11 +172,12 @@ jobs:
           path: "out/*"
 
   package:
+    needs: [manual, windows, macos, linux-native, linux-flatpak]
     permissions:
       contents: write
       id-token: write
       attestations: write
-    needs: [manual, windows, macos, linux-native, linux-flatpak]
+    if: ${{ !cancelled() && needs.manual.result == 'success' && needs.windows.result == 'success' && needs.linux-native.result == 'success' && needs.linux-flatpak.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -167,7 +187,7 @@ jobs:
         run: |
           tag="$GITHUB_REF_NAME"; if [ "$GITHUB_REF_TYPE" != "tag" ]; then tag="${TAGIN:-dev}"; fi
           d="$NAME-$tag"; mkdir -p "$d/windows" "$d/macos" "$d/linux"
-          cp parts/windows/*.exe "$d/windows/"; cp parts/macos/*.pkg "$d/macos/"
+          cp parts/windows/*.exe "$d/windows/"; cp parts/macos/*.pkg "$d/macos/" 2>/dev/null || echo "no macOS installer in this build" > "$d/macos/NOT-INCLUDED.txt"
           cp parts/linux-native/* parts/flatpak-*/* "$d/linux/"
           cp parts/manual/*.pdf "$d/"; cp LICENSE "$d/"
           cp packaging/INSTALL.txt "$d/INSTALL.txt"
@@ -188,5 +208,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" "$ZIP" --clobber; exit 0; fi
-          gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" --prerelease --title "$PRODUCT $TAG (early build)" --notes "Early build (MODX M Controller). The editor is a searchable parameter list, not the final design. The MIDI map comes from the maker documentation and 0 of 15 controls are tested on the real device so far, so expect mistakes. Free and open source. One zip: installers for Windows (.exe), macOS (.pkg), Linux (Flatpak extensions and a plain .vst3), the PDF manual and INSTALL.txt. SHA-256 sums are inside the zip."
+          if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" "$ZIP" --clobber; gh release edit "$TAG" --notes-file release/NOTES.md; exit 0; fi
+          gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" --prerelease --title "$PRODUCT $TAG" --notes-file release/NOTES.md

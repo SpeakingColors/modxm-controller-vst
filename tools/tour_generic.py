@@ -45,7 +45,7 @@ def gallery_story(tdir, h2, body, esc, device=''):
     d = json.load(open(p))
     cap = ParagraphStyle('gc', parent=body, fontName='Helvetica-Bold', fontSize=10.5, textColor=TEAL, spaceBefore=8, spaceAfter=3)
     out = [PageBreak(), Paragraph('Interface tour', h2),
-           Paragraph(esc('One picture per page of the interactive mockup (docs/mockups). The mockup mirrors the plugin window; the compiled plugin can differ by a few pixels of layout.'), body), Spacer(1, 4)]
+           Paragraph(esc('Pictures of the real plugin window, with example sounds.'), body), Spacer(1, 4)]
     for g in d:
         name = g['title'].split('·', 1)[-1].strip() if '·' in g['title'] else g['title']
         out.append(KeepTogether([Paragraph(esc(name), cap), _img(os.path.join(tdir, g['img']), 174 * mm, 120 * mm), Spacer(1, 6)]))

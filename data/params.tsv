@@ -1,0 +1,1899 @@
+sys	0	2	0	127	-	127	Tone Generator Volume	N:0:1:	MIDI Master Volume
+sys	2	2	40	88	-	64	Tone Generator Note Shift	N:-24:1:semi	
+sys	4	2	0	2047	-	1024	Tone Generator Tune	N:-102.4:0.1:cent	MIDI Master Tuning
+sys	6	2	0	1	-	1	Controller Reset	E:Hold|Reset	
+sys	8	2	0	1	-	1	Local Control	E:Off|On	
+sys	10	2	0	1	-	1	Touch Panel Sound Switch	E:Off|On	
+sys	12	2	0	3	-	1	Analog Output L&R Output Gain	E:-6 dB|+0 dB|+6 dB|+12 dB	
+sys	14	2	0	3	-	1	Assignable Output L&R Output Gain	E:-6 dB|+0 dB|+6 dB|+12 dB	
+sys	16	2	0	3	-	1	USB Main L&R Output Gain	E:-6 dB|+0 dB|+6 dB|+12 dB	
+sys	18	2	0	3	-	1	USB Individual Output Gain	E:-6 dB|+0 dB|+6 dB|+12 dB	
+sys	20	2	0	6	-	0	Keyboard Velocity Curve	E:Normal|Soft 1|Soft 2|Hard 1|Hard 2|Wide|Fixed	
+sys	22	2	1	127	-	64	Keyboard Fixed Velocity	N:1:1:	
+sys	24	2	0	1	-	1	Receive/Transmit Bank Select	E:Off|On	
+sys	26	2	0	1	-	1	Receive/Transmit Program Change	E:Off|On	
+sys	28	2	0	102	-	96	FS Assign Control Number	E:0=Off|96=Arp SW|97=MS SW|98=Play/Stop|99=Live Set +|100=Live Set -|101=Oct Reset|102=Tap Tempo|*	
+sys	30	2	0	95	-	95	Super Knob Control Number	E:0=Off|*	
+sys	32	2	0	95	-	92	Scene Select Control Number	E:0=Off|*	
+sys	34	2	0	1	-	1	MIDI IN/OUT	E:MIDI|USB	
+sys	36	2	0	1	-	0	Audition Lock	E:Off|On	
+sys	38	2	0	1	-	1	Power on Mode	E:Perform|Live Set	
+sys	40	2	0	18	-	1	Bulk Interval	N:0:50:ms	
+sys	42	2	0	32	-	1	Power on Live Set Bank	E:Preset|User 1|User 2|User 3|User 4|User 5|User 6|User 7|User 8|Library 1|Library 2|Library 3|Library 4|Library 5|Library 6|Library 7|Library 8|Library 9|Library 10|Library 11|Library 12|Library 13|Library 14|Library 15|Library 16|Library 17|Library 18|Library 19|Library 20|Library 21|Library 22|Library 23|Library 24	
+sys	44	2	0	15	-	0	Power on Live Set Page	N:1:1:	
+sys	46	2	0	15	-	0	Power on Live Set Slot	N:1:1:	
+sys	48	2	0	1	-	1	A/D Input Gain	E:Mic|Line	
+sys	50	2	0	127	-	127	USB Input Volume	N:0:1:	
+sys	52	2	0	2	-	1	LED Half Glow Brightness	E:Off|1/4|1/2	
+sys	54	2	0	1	-	1	Direct Monitor Switch	E:Off|On	
+sys	56	2	0	15	-	0	MIDI I/O Channel	E:Ch 1|Ch 2|Ch 3|Ch 4|Ch 5|Ch 6|Ch 7|Ch 8|Ch 9|Ch 10|Ch 11|Ch 12|Ch 13|Ch 14|Ch 15|Ch 16	
+sys	58	2	0	212	-	0	Global Micro Tuning Scale	F:tune	
+sys	60	2	0	11	-	0	Global Micro Tuning Root	E:C|C#|D|D#|E|F|F#|G|G#|A|A#|B	
+sys	62	2	0	2	-	0	Sustain Pedal Select	E:FC3A (Half On)|FC3A (Half Off)|FC4A/FC5|Reverse Polarity	
+sys	64	2	0	2	-	0	After Touch MIDI Out	E:Off|Channel|Poly	
+sys	66	2	0	4	-	0	After Touch Curve	E:Normal|Soft 1|Soft 2|Hard 1|Hard 2	
+sys	68	2	0	31	-	31	Global SSS Time	E:31=Hold|*	
+sys	70	2	0	128	-	128	reserved	I	
+sys	72	2	0	128	-	128	reserved	I	
+sys	74	2	0	16	-	16	reserved	I	
+sys	76	2	0	11	-	11	reserved	I	
+seq	0	2	0	3	-	1	Click Mode	E:Off|Rec|Rec/Play|Always	for SEQ
+seq	2	2	0	95	-	0	Click Output Select	E:0=Main L&R|8=Off|9=USB 1&2|10=USB 3&4|11=USB 5&6|12=USB 7&8|66=USB 1|67=USB 2|68=USB 3|69=USB 4|70=USB 5|71=USB 6|72=USB 7|73=USB 8|125=Off|127=Drum	
+seq	4	2	0	127	-	100	Click Volume	N:0:1:	
+seq	6	2	0	9	-	0	Click Type	N:1:1:	
+seq	8	2	0	4	-	2	Click Beat	E:16th|8th|4th|2nd|Whole	
+seq	10	2	0	8	-	1	Recording Count	E:0=Off|*	
+seq	12	2	0	1	-	0	Transmit Sequencer Control	E:Off|On	
+seq	14	2	0	1	-	0	Receive Sequencer Control	E:Off|On	
+seq	16	2	0	2	-	0	Song Event Chase	E:Off|PC|PC+PB+Ctrl	
+seq	18	2	0	2	-	1	MIDI Sync	E:Internal|MIDI|A/D In	
+seq	20	2	0	1	-	0	MIDI Clock Out	E:Off|On	
+tmp	0	2	53	75	-	64	Keyboard Transpose	N:-11:1:semi	
+tmp	2	2	61	67	-	64	Keyboard Octave Shift	N:-3:1:	
+tmp	4	2	0	1	-	0	Global Micro Tuning Switch	E:Off|On	
+rem	0	2	0	3	-	0	DAW Type	E:0=Cubase|1=Logic|2=ProTools|3=AbletonLive	
+rem	2	2	0	3	-	0	Remote Control Mode	E:0=Track|1=Plugin|2=Transport|3=ESP Control	
+rem	4	2	1	95	-	95	Super Knob Control Number	N:1:1:	
+rem	6	2	1	95	-	17	Assignable Knob 1 Control Number	N:1:1:	
+rem	8	2	1	95	-	18	Assignable Knob 2 Control Number	N:1:1:	
+rem	10	2	1	95	-	19	Assignable Knob 3 Control Number	N:1:1:	
+rem	12	2	1	95	-	20	Assignable Knob 4 Control Number	N:1:1:	
+rem	14	2	1	95	-	21	Assignable Knob 5 Control Number	N:1:1:	
+rem	16	2	1	95	-	22	Assignable Knob 6 Control Number	N:1:1:	
+rem	18	2	1	95	-	23	Assignable Knob 7 Control Number	N:1:1:	
+rem	20	2	1	95	-	24	Assignable Knob 8 Control Number	N:1:1:	
+rem	22	2	1	95	-	70	Slider 1 Control Number	N:1:1:	
+rem	24	2	1	95	-	71	Slider 2 Control Number	N:1:1:	
+rem	26	2	1	95	-	72	Slider 3 Control Number	N:1:1:	
+rem	28	2	1	95	-	73	Slider 4 Control Number	N:1:1:	
+rem	30	2	1	95	-	74	Slider 5 Control Number	N:1:1:	
+rem	32	2	1	95	-	75	Slider 6 Control Number	N:1:1:	
+rem	34	2	1	95	-	76	Slider 7 Control Number	N:1:1:	
+rem	36	2	1	95	-	77	Slider 8 Control Number	N:1:1:	
+rem	38	2	1	95	-	25	Scene 1 Control Number	N:1:1:	
+rem	40	2	1	95	-	26	Scene 2 Control Number	N:1:1:	
+rem	42	2	1	95	-	27	Scene 3 Control Number	N:1:1:	
+rem	44	2	1	95	-	28	Scene 4 Control Number	N:1:1:	
+rem	46	2	1	95	-	29	Scene 5 Control Number	N:1:1:	
+rem	48	2	1	95	-	30	Scene 6 Control Number	N:1:1:	
+rem	50	2	1	95	-	31	Scene 7 Control Number	N:1:1:	
+rem	52	2	1	95	-	85	Scene 8 Control Number	N:1:1:	
+rem	54	2	1	95	-	16	Ribbon Controller Control Number	N:1:1:	
+rem	56	2	1	95	-	88	Foot Switch Control Number	N:1:1:	
+rem	58	2	1	95	-	11	Foot Controller 1 Control Number	N:1:1:	
+rem	60	2	1	95	-	95	Foot Controller 2 Control Number	N:1:1:	
+rem	62	2	1	95	-	86	Assignable Switch 1 Control Number	N:1:1:	
+rem	64	2	1	95	-	87	Assignable Switch 2 Control Number	N:1:1:	
+rem	66	2	1	95	-	89	Motion Seq Trigger Switch Control Number	N:1:1:	
+rem	68	2	1	95	-	5	Time Control Number	N:1:1:	
+rem	70	2	1	95	-	65	Portamento Switch Control Number	N:1:1:	
+rem	72	2	1	95	-	78	Display Knob 1 Control Number	N:1:1:	
+rem	74	2	1	95	-	79	Display Knob 2 Control Number	N:1:1:	
+rem	76	2	1	95	-	80	Display Knob 3 Control Number	N:1:1:	
+rem	78	2	1	95	-	81	Display Knob 4 Control Number	N:1:1:	
+rem	80	2	1	95	-	82	Display Knob 5 Control Number	N:1:1:	
+rem	82	2	1	95	-	83	Display Knob 6 Control Number	N:1:1:	
+rem	84	2	0	1	-	1	Ribbon Controller Mode	E:Hold|Reset	
+rem	86	2	0	1	-	1	Foot Switch Mode	E:Momentary|Latch	
+rem	88	2	0	1	-	1	Assignable Switch 1 Mode	E:Momentary|Latch	
+rem	90	2	0	1	-	1	Assignable Switch 2 Mode	E:Momentary|Latch	
+rem	92	2	0	1	-	1	Motion Seq Trigger Switch Mode	E:Momentary|Latch	
+rem	94	2	0	1	-	0	Scene 1 Switch Mode	E:Momentary|Latch	
+rem	96	2	0	1	-	0	Scene 2 Switch Mode	E:Momentary|Latch	
+rem	98	2	0	1	-	0	Scene 3 Switch Mode	E:Momentary|Latch	
+rem	100	2	0	1	-	0	Scene 4 Switch Mode	E:Momentary|Latch	
+rem	102	2	0	1	-	0	Scene 5 Switch Mode	E:Momentary|Latch	
+rem	104	2	0	1	-	0	Scene 6 Switch Mode	E:Momentary|Latch	
+rem	106	2	0	1	-	0	Scene 7 Switch Mode	E:Momentary|Latch	
+rem	108	2	0	1	-	0	Scene 8 Switch Mode	E:Momentary|Latch	
+rem	110	2	0	1	-	1	Portamento Switch Mode	E:Momentary|Latch	
+mtune	0	2	29	227	-	128	Micro Tuning C	N:-99:1:	
+mtune	2	2	29	227	-	128	Micro Tuning C#	N:-99:1:	
+mtune	4	2	29	227	-	128	Micro Tuning D	N:-99:1:	
+mtune	6	2	29	227	-	128	Micro Tuning D#	N:-99:1:	
+mtune	8	2	29	227	-	128	Micro Tuning E	N:-99:1:	
+mtune	10	2	29	227	-	128	Micro Tuning F	N:-99:1:	
+mtune	12	2	29	227	-	128	Micro Tuning F#	N:-99:1:	
+mtune	14	2	29	227	-	128	Micro Tuning G	N:-99:1:	
+mtune	16	2	29	227	-	128	Micro Tuning G#	N:-99:1:	
+mtune	18	2	29	227	-	128	Micro Tuning A	N:-99:1:	
+mtune	20	2	29	227	-	128	Micro Tuning A#	N:-99:1:	
+mtune	22	2	29	227	-	128	Micro Tuning B	N:-99:1:	
+mtname	0	1	32	126	0	32	Micro Tuning Table Name 1	A	
+mtname	1	1	32	126	0	32	Micro Tuning Table Name 2	A	
+mtname	2	1	32	126	0	32	Micro Tuning Table Name 3	A	
+mtname	3	1	32	126	0	32	Micro Tuning Table Name 4	A	
+mtname	4	1	32	126	0	32	Micro Tuning Table Name 5	A	
+mtname	5	1	32	126	0	32	Micro Tuning Table Name 6	A	
+mtname	6	1	32	126	0	32	Micro Tuning Table Name 7	A	
+mtname	7	1	32	126	0	32	Micro Tuning Table Name 8	A	
+mtname	8	1	32	126	0	32	Micro Tuning Table Name 9	A	
+mtname	9	1	32	126	0	32	Micro Tuning Table Name 10	A	
+mtname	10	1	32	126	0	32	Micro Tuning Table Name 11	A	
+mtname	11	1	32	126	0	32	Micro Tuning Table Name 12	A	
+mtname	12	1	32	126	0	32	Micro Tuning Table Name 13	A	
+mtname	13	1	32	126	0	32	Micro Tuning Table Name 14	A	
+mtname	14	1	32	126	0	32	Micro Tuning Table Name 15	A	
+mtname	15	1	32	126	0	32	Micro Tuning Table Name 16	A	
+mtname	16	1	32	126	0	32	Micro Tuning Table Name 17	A	
+mtname	17	1	32	126	0	32	Micro Tuning Table Name 18	A	
+mtname	18	1	32	126	0	32	Micro Tuning Table Name 19	A	
+mtname	19	1	32	126	0	32	Micro Tuning Table Name 20	A	
+smv	0	2	0	127	-	1	Soundmondo Format Version Major	I	
+smv	2	2	0	127	-	2	Soundmondo Format Version Minor	I	
+smv	4	2	0	127	-	0	Soundmondo Format Version Bugfix	I	
+cvname	0	1	32	126	0	50	Curve Name 1	A	
+cvname	1	1	32	126	0	32	Curve Name 2	A	
+cvname	2	1	32	126	0	32	Curve Name 3	A	
+cvname	3	1	32	126	0	32	Curve Name 4	A	
+cvname	4	1	32	126	0	32	Curve Name 5	A	
+cvname	5	1	32	126	0	32	Curve Name 6	A	
+cvname	6	1	32	126	0	32	Curve Name 7	A	
+cvname	7	1	32	126	0	32	Curve Name 8	A	
+cvname	8	1	32	126	0	32	Curve Name 9	A	
+cvname	9	1	32	126	0	32	Curve Name 10	A	
+cvname	10	1	32	126	0	32	Curve Name 11	A	
+cvname	11	1	32	126	0	32	Curve Name 12	A	
+cvname	12	1	32	126	0	32	Curve Name 13	A	
+cvname	13	1	32	126	0	32	Curve Name 14	A	
+cvname	14	1	32	126	0	32	Curve Name 15	A	
+cvname	15	1	32	126	0	32	Curve Name 16	A	
+cvname	16	1	32	126	0	32	Curve Name 17	A	
+cvname	17	1	32	126	0	32	Curve Name 18	A	
+cvname	18	1	32	126	0	32	Curve Name 19	A	
+cvname	19	1	32	126	0	32	Curve Name 20	A	
+curve	0	2	0	0	-	0	Curve Input 1	E:0	Fixed to "0"
+curve	2	2	1	1017	-	146	Curve Input 2	N:1:1:	
+curve	4	2	2	1018	-	292	Curve Input 3	N:2:1:	
+curve	6	2	3	1019	-	438	Curve Input 4	N:3:1:	
+curve	8	2	4	1020	-	584	Curve Input 5	N:4:1:	
+curve	10	2	5	1021	-	730	Curve Input 6	N:5:1:	
+curve	12	2	6	1022	-	876	Curve Input 7	N:6:1:	
+curve	14	2	7	1023	-	1023	Curve Input 8	N:7:1:	Fixed to 07 7F in the Linear Mode
+curve	16	2	0	1023	-	0	Curve Output 1	N:0:1:	
+curve	18	2	0	1023	-	146	Curve Output 2	N:0:1:	
+curve	20	2	0	1023	-	292	Curve Output 3	N:0:1:	
+curve	22	2	0	1023	-	438	Curve Output 4	N:0:1:	
+curve	24	2	0	1023	-	584	Curve Output 5	N:0:1:	
+curve	26	2	0	1023	-	730	Curve Output 6	N:0:1:	
+curve	28	2	0	1023	-	876	Curve Output 7	N:0:1:	
+curve	30	2	0	1023	-	1023	Curve Output 8	N:0:1:	
+curve	32	2	0	1	-	0	Curve Type	E:Linear|Step	
+lsbank	0	1	32	126	0	32	Live Set Bank Name 1	A	
+lsbank	1	1	32	126	0	32	Live Set Bank Name 2	A	
+lsbank	2	1	32	126	0	32	Live Set Bank Name 3	A	
+lsbank	3	1	32	126	0	32	Live Set Bank Name 4	A	
+lsbank	4	1	32	126	0	32	Live Set Bank Name 5	A	
+lsbank	5	1	32	126	0	32	Live Set Bank Name 6	A	
+lsbank	6	1	32	126	0	32	Live Set Bank Name 7	A	
+lsbank	7	1	32	126	0	32	Live Set Bank Name 8	A	
+lsbank	8	1	32	126	0	32	Live Set Bank Name 9	A	
+lsbank	9	1	32	126	0	32	Live Set Bank Name 10	A	
+lsbank	10	1	32	126	0	32	Live Set Bank Name 11	A	
+lsbank	11	1	32	126	0	32	Live Set Bank Name 12	A	
+lsbank	12	1	32	126	0	32	Live Set Bank Name 13	A	
+lsbank	13	1	32	126	0	32	Live Set Bank Name 14	A	
+lsbank	14	1	32	126	0	32	Live Set Bank Name 15	A	
+lsbank	15	1	32	126	0	32	Live Set Bank Name 16	A	
+lsbank	16	1	32	126	0	32	Live Set Bank Name 17	A	
+lsbank	17	1	32	126	0	32	Live Set Bank Name 18	A	
+lsbank	18	1	32	126	0	32	Live Set Bank Name 19	A	
+lsbank	19	1	32	126	0	32	Live Set Bank Name 20	A	
+lspage	0	1	32	126	0	32	Live Set Page Name 1	A	
+lspage	1	1	32	126	0	32	Live Set Page Name 2	A	
+lspage	2	1	32	126	0	32	Live Set Page Name 3	A	
+lspage	3	1	32	126	0	32	Live Set Page Name 4	A	
+lspage	4	1	32	126	0	32	Live Set Page Name 5	A	
+lspage	5	1	32	126	0	32	Live Set Page Name 6	A	
+lspage	6	1	32	126	0	32	Live Set Page Name 7	A	
+lspage	7	1	32	126	0	32	Live Set Page Name 8	A	
+lspage	8	1	32	126	0	32	Live Set Page Name 9	A	
+lspage	9	1	32	126	0	32	Live Set Page Name 10	A	
+lspage	10	1	32	126	0	32	Live Set Page Name 11	A	
+lspage	11	1	32	126	0	32	Live Set Page Name 12	A	
+lspage	12	1	32	126	0	32	Live Set Page Name 13	A	
+lspage	13	1	32	126	0	32	Live Set Page Name 14	A	
+lspage	14	1	32	126	0	32	Live Set Page Name 15	A	
+lspage	15	1	32	126	0	32	Live Set Page Name 16	A	
+lspage	16	1	32	126	0	32	Live Set Page Name 17	A	
+lspage	17	1	32	126	0	32	Live Set Page Name 18	A	
+lspage	18	1	32	126	0	32	Live Set Page Name 19	A	
+lspage	19	1	32	126	0	32	Live Set Page Name 20	A	
+lsname	0	1	32	126	0	32	Live Set Slot Name 1	A	
+lsname	1	1	32	126	0	32	Live Set Slot Name 2	A	
+lsname	2	1	32	126	0	32	Live Set Slot Name 3	A	
+lsname	3	1	32	126	0	32	Live Set Slot Name 4	A	
+lsname	4	1	32	126	0	32	Live Set Slot Name 5	A	
+lsname	5	1	32	126	0	32	Live Set Slot Name 6	A	
+lsname	6	1	32	126	0	32	Live Set Slot Name 7	A	
+lsname	7	1	32	126	0	32	Live Set Slot Name 8	A	
+lsname	8	1	32	126	0	32	Live Set Slot Name 9	A	
+lsname	9	1	32	126	0	32	Live Set Slot Name 10	A	
+lsname	10	1	32	126	0	32	Live Set Slot Name 11	A	
+lsname	11	1	32	126	0	32	Live Set Slot Name 12	A	
+lsname	12	1	32	126	0	32	Live Set Slot Name 13	A	
+lsname	13	1	32	126	0	32	Live Set Slot Name 14	A	
+lsname	14	1	32	126	0	32	Live Set Slot Name 15	A	
+lsname	15	1	32	126	0	32	Live Set Slot Name 16	A	
+lsname	16	1	32	126	0	32	Live Set Slot Name 17	A	
+lsname	17	1	32	126	0	32	Live Set Slot Name 18	A	
+lsname	18	1	32	126	0	32	Live Set Slot Name 19	A	
+lsname	19	1	32	126	0	32	Live Set Slot Name 20	A	
+lsslot	0	2	0	15	-	0	Live Set Slot Color	E:Black|Red|Yellow|Green|Blue|Azure|Pink|Orange|Purple|Sakura|Cream|Lime|Aqua|Beige|Mint|Lilac	
+lsslot	2	2	0	127	-	63	Bank Select MSB	N:0:1:	
+lsslot	4	2	0	127	-	0	Bank Select LSB	N:0:1:	
+lsslot	6	2	0	127	-	0	Performance Number	N:1:1:	
+lsslot	8	2	0	127	-	100	Performance Volume	N:0:1:	
+lsslot	10	2	0	1	-	0	Slot Switch	E:OFF|ON	
+lsslot	12	2	0	3	-	0	Slot Type	E:Performance|Song|Audio|Pattern	
+lsslot	14	2	0	127	-	0	Content Number	N:1:1:	
+lsslot	16	2	0	32	-	31	SSS Time	E:31=Hold|32=System|*	
+name	0	1	32	126	0	32	Performance Name 1	A	
+name	1	1	32	126	0	32	Performance Name 2	A	
+name	2	1	32	126	0	32	Performance Name 3	A	
+name	3	1	32	126	0	32	Performance Name 4	A	
+name	4	1	32	126	0	32	Performance Name 5	A	
+name	5	1	32	126	0	32	Performance Name 6	A	
+name	6	1	32	126	0	32	Performance Name 7	A	
+name	7	1	32	126	0	32	Performance Name 8	A	
+name	8	1	32	126	0	32	Performance Name 9	A	
+name	9	1	32	126	0	32	Performance Name 10	A	
+name	10	1	32	126	0	32	Performance Name 11	A	
+name	11	1	32	126	0	32	Performance Name 12	A	
+name	12	1	32	126	0	32	Performance Name 13	A	
+name	13	1	32	126	0	32	Performance Name 14	A	
+name	14	1	32	126	0	32	Performance Name 15	A	
+name	15	1	32	126	0	32	Performance Name 16	A	
+name	16	1	32	126	0	32	Performance Name 17	A	
+name	17	1	32	126	0	32	Performance Name 18	A	
+name	18	1	32	126	0	32	Performance Name 19	A	
+name	19	1	32	126	0	32	Performance Name 20	A	
+com1	0	1	0	1	-	0	Portamento Switch	E:Off|On	
+com1	1	1	0	1	-	1	Assignable Switch 1 Mode	E:Momentary|Latch	
+com1	2	1	0	1	-	1	Assignable Switch 2 Mode	E:Momentary|Latch	
+com1	3	1	0	1	-	1	Scene Mixing / AEG Value Mode	E:Absolute|Offset	
+com1	4	1	0	1	-	1	Ribbon Controller Mode	E:Hold|Reset	
+com1	5	1	0	1	-	1	Reverb Switch	E:Off|On	
+com1	6	1	0	1	-	1	Variation Switch	E:Off|On	
+com1	7	1	0	1	-	1	Master EQ Switch	E:Off|On	
+com1	8	1	0	1	-	0	Master Effect Switch	E:Off|On	
+com1	9	1	0	1	-	0	Arpeggio Master Switch	E:Off|On	
+com1	10	1	0	1	-	0	Motion Seq Master Switch	E:Off|On	
+com1	11	1	0	1	-	1	Assignable Knob1 Link Switch	E:Off|On	
+com1	12	1	0	1	-	1	Assignable Knob2 Link Switch	E:Off|On	
+com1	13	1	0	1	-	1	Assignable Knob3 Link Switch	E:Off|On	
+com1	14	1	0	1	-	1	Assignable Knob4 Link Switch	E:Off|On	
+com1	15	1	0	1	-	1	Assignable Knob5 Link Switch	E:Off|On	
+com1	16	1	0	1	-	1	Assignable Knob6 Link Switch	E:Off|On	
+com1	17	1	0	1	-	1	Assignable Knob7 Link Switch	E:Off|On	
+com1	18	1	0	1	-	1	Assignable Knob8 Link Switch	E:Off|On	
+com1	19	1	0	1	-	1	A/D Part Insertion FX A Switch	E:Off|On	
+com1	20	1	0	1	-	1	A/D Part Insertion FX B Switch	E:Off|On	
+com1	21	1	0	1	-	1	A/D Part Motion Seq Part Switch	E:Off|On	
+com1	22	1	0	1	-	0	Super Knob Motion Seq Switch	E:Off|On	
+com1	23	1	0	1	-	1	Super Knob Motion Seq FX Receive	E:Off|On	
+com1	24	1	0	1	-	0	Super Knob Motion Seq Trigger Receive	E:Off|On	
+com1	25	1	0	1	-	1	Super Knob Motion Seq Loop	E:Off|On	
+com1	26	1	0	1	-	0	reserved	I	
+com1	27	1	0	1	-	0	Smart Morph Super Knob Link	E:Off|On	
+com1	28	1	0	1	-	0	Slider Direction Part 1 - 8	E:Normal|Reverse	
+com2	0	2	0	16	-	16	Performance Main Category	F:cat	
+com2	2	2	0	7	-	0	Performance Sub Category	F:sub	
+com2	4	2	0	16	-	16	Selected Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|Common	
+com2	6	2	0	127	-	127	Performance Volume	N:0:1:	
+com2	8	2	1	127	-	64	Performance Pan	P	
+com2	10	2	0	127	-	64	AEG Attack Time	N:-64:1:	
+com2	12	2	0	127	-	64	AEG Decay Time	N:-64:1:	
+com2	14	2	0	127	-	64	AEG Sustain Level	N:-64:1:	
+com2	16	2	0	127	-	64	AEG Release Time	N:-64:1:	
+com2	18	2	0	127	-	64	FEG Attack Time	N:-64:1:	
+com2	20	2	0	127	-	64	FEG Decay Time	N:-64:1:	
+com2	22	2	0	127	-	64	FEG Release Time	N:-64:1:	
+com2	24	2	0	127	-	64	FEG Depth	N:-64:1:	
+com2	26	2	0	127	-	64	Cutoff Frequency	N:-64:1:	
+com2	28	2	0	127	-	64	Resonance	N:-64:1:	
+com2	30	2	5	300	-	120	Tempo	N:5:1:	
+com2	32	2	0	127	-	64	Portamento Time	N:-64:1:	
+com2	34	2	0	127	-	127	USB Main Monitor Volume	N:0:1:	
+com2	36	2	0	127	-	127	USB Assign Monitor Volume	N:0:1:	
+com2	38	2	8	248	-	128	Swing Offset	N:-120:1:	
+com2	40	2	0	9	-	3	Unit Multiply	E:50%|66%|75%|100%|133%|150%|200%|266%|300%|400%	
+com2	42	2	0	7	-	0	Scene Select	N:1:1:	
+com2	44	2	1	10367	-	1	Audition Phrase Number	I	
+com2	46	2	40	88	-	64	Audition Note Shift	N:-24:1:	
+com2	48	2	0	127	-	64	Audition Velocity Shift	N:-64:1:	
+com2	50	2	0	127	-	64	Reverb Return	N:0:1:	
+com2	52	2	1	127	-	64	Reverb Pan	P	
+com2	54	2	0	17	127	127	Variation Side Chain Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|A/D|Master|127=Off	
+com2	56	2	0	127	-	96	Variation Return	N:0:1:	
+com2	58	2	1	127	-	64	Variation Pan	P	
+com2	60	2	0	127	-	0	Send Variation To Reverb	N:0:1:	
+com2	62	2	0	17	127	127	Insertion-A Side Chain Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|A/D|Master|127=Off	
+com2	64	2	0	17	127	127	Insertion-B Side Chain Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|A/D|Master|127=Off	
+com2	66	2	0	17	127	127	Master Effect Side Chain Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|A/D|Master|127=Off	
+com2	68	2	16	112	-	64	Master Effect Envelope Follower Gain	N:-24:0.5:dB	
+com2	70	2	0	19	-	16	Master Effect Envelope Follower Attack	T:8	
+com2	72	2	0	15	-	7	Master Effect Envelope Follower Release	T:9	
+com2	74	2	0	1	-	0	VCM Rotary Speaker Switch	E:Off|On	
+com2	76	2	0	3	-	0	Split Points	E:Off|1|2|3	
+com2	78	2	1	125	-	60	Split Point 1	K	
+com2	80	2	2	126	-	72	Split Point 2	K	
+com2	82	2	3	127	-	84	Split Point 3	K	
+com2	84	2	16	112	-	64	Performance Note Shift	N:-48:1:semi	
+ctl	0	2	0	95	-	16	Ribbon Controller Control Number	E:0=Off|*	
+ctl	2	2	0	95	-	2	Breath Controller Control Number	E:0=Off|*	
+ctl	4	2	0	96	-	11	Foot Controller 1 Control Number	E:0=Off|96=Super Knob|*	
+ctl	6	2	0	96	-	96	Foot Controller 2 Control Number	E:0=Off|96=Super Knob|*	
+ctl	8	2	0	95	-	86	Assignable Switch 1 Control Number	E:0=Off|*	
+ctl	10	2	0	95	-	87	Assignable Switch 2 Control Number	E:0=Off|*	
+ctl	12	2	0	7	-	0	Knob Mode for MODX M	E:Tone|FEG|AEG|EQ|FX|Arp/MS|Assign 1- 4|Assign 5-8	
+ctl	14	2	0	95	-	89	Motion Seq Trigger Switch Control Number	E:0=Off|*	
+ctl	16	2	0	95	-	17	Assignable Knob 1 Control Number	E:0=Off|*	
+ctl	18	2	0	95	-	18	Assignable Knob 2 Control Number	E:0=Off|*	
+ctl	20	2	0	95	-	19	Assignable Knob 3 Control Number	E:0=Off|*	
+ctl	22	2	0	95	-	20	Assignable Knob 4 Control Number	E:0=Off|*	
+ctl	24	2	0	95	-	21	Assignable Knob 5 Control Number	E:0=Off|*	
+ctl	26	2	0	95	-	22	Assignable Knob 6 Control Number	E:0=Off|*	
+ctl	28	2	0	95	-	23	Assignable Knob 7 Control Number	E:0=Off|*	
+ctl	30	2	0	95	-	24	Assignable Knob 8 Control Number	E:0=Off|*	
+ctl	32	2	0	1023	-	512	Assignable Knob 1 Value	N:0:1:	
+ctl	34	2	0	1023	-	512	Assignable Knob 2 Value	N:0:1:	
+ctl	36	2	0	1023	-	512	Assignable Knob 3 Value	N:0:1:	
+ctl	38	2	0	1023	-	512	Assignable Knob 4 Value	N:0:1:	
+ctl	40	2	0	1023	-	512	Assignable Knob 5 Value	N:0:1:	
+ctl	42	2	0	1023	-	512	Assignable Knob 6 Value	N:0:1:	
+ctl	44	2	0	1023	-	512	Assignable Knob 7 Value	N:0:1:	
+ctl	46	2	0	1023	-	512	Assignable Knob 8 Value	N:0:1:	
+ctl	48	2	0	3	-	3	reserved	I	
+ctl	50	2	0	14	-	1	reserved	I	
+ctl	52	2	0	4	-	0	reserved	I	
+ctl	54	2	0	7	-	0	reserved	I	
+ctl	56	2	0	17	-	0	reserved	I	
+ctl	58	2	0	14	-	0	reserved	I	
+ctl	60	2	0	21	-	0	reserved	I	
+ctl	62	2	0	31	-	0	reserved	I	
+ctl	64	2	0	2	-	0	Ribbon Grid Mode	E:Continuous|5 steps|3steps	
+ctl	66	2	0	16	-	16	Ribbon Grid Control Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|Common	
+ctl	68	2	0	16383	-	0	Ribbon Grid Control Destination	D:box	
+ctl	70	2	0	16383	-	0	Ribbon Grid Step Value 1	I	
+ctl	72	2	0	16383	-	0	Ribbon Grid Step Value 2	I	
+ctl	74	2	0	16383	-	0	Ribbon Grid Step Value 3	I	
+ctl	76	2	0	16383	-	0	Ribbon Grid Step Value 4	I	
+ctl	78	2	0	16383	-	0	Ribbon Grid Step Value 5	I	
+ctl	80	2	0	1	-	0	Slider Mode	E:Part Control|Elem./ Op./Osc. Control	
+ctl	82	2	0	6	-	0	View Mode	E:Default|Part Info|Smart Morph|Motion Seq|Part-Note|Velocity-Note|Ribbon	
+ctl	84	2	0	16383	-	0	reserved	I	
+adinsa	0	2	0	16383	-	0	Insertion-A Type	X	for A/D Part
+adinsa	2	2	0	16383	-	0	Insertion-A Template Number	X	
+adinsa	4	2	0	16383	-	0	Insertion-A Parameter 1	X	
+adinsa	6	2	0	16383	-	0	Insertion-A Parameter 2	X	
+adinsa	8	2	0	16383	-	0	Insertion-A Parameter 3	X	
+adinsa	10	2	0	16383	-	0	Insertion-A Parameter 4	X	
+adinsa	12	2	0	16383	-	0	Insertion-A Parameter 5	X	
+adinsa	14	2	0	16383	-	0	Insertion-A Parameter 6	X	
+adinsa	16	2	0	16383	-	0	Insertion-A Parameter 7	X	
+adinsa	18	2	0	16383	-	0	Insertion-A Parameter 8	X	
+adinsa	20	2	0	16383	-	0	Insertion-A Parameter 9	X	
+adinsa	22	2	0	16383	-	0	Insertion-A Parameter 10	X	
+adinsa	24	2	0	16383	-	0	Insertion-A Parameter 11	X	
+adinsa	26	2	0	16383	-	0	Insertion-A Parameter 12	X	
+adinsa	28	2	0	16383	-	0	Insertion-A Parameter 13	X	
+adinsa	30	2	0	16383	-	0	Insertion-A Parameter 14	X	
+adinsa	32	2	0	16383	-	0	Insertion-A Parameter 15	X	
+adinsa	34	2	0	16383	-	0	Insertion-A Parameter 16	X	
+adinsa	36	2	0	16383	-	0	Insertion-A Parameter 17	X	
+adinsa	38	2	0	16383	-	0	Insertion-A Parameter 18	X	
+adinsa	40	2	0	16383	-	0	Insertion-A Parameter 19	X	
+adinsa	42	2	0	16383	-	0	Insertion-A Parameter 20	X	
+adinsa	44	2	0	16383	-	0	Insertion-A Parameter 21	X	
+adinsa	46	2	0	16383	-	0	Insertion-A Parameter 22	X	
+adinsa	48	2	0	16383	-	0	Insertion-A Parameter 23	X	
+adinsa	50	2	0	16383	-	0	Insertion-A Parameter 24	X	
+adinsb	0	2	0	16383	-	0	Insertion-B Type	X	for A/D Part
+adinsb	2	2	0	16383	-	0	Insertion-B Preset Number	X	
+adinsb	4	2	0	16383	-	0	Insertion-B Parameter 1	X	
+adinsb	6	2	0	16383	-	0	Insertion-B Parameter 2	X	
+adinsb	8	2	0	16383	-	0	Insertion-B Parameter 3	X	
+adinsb	10	2	0	16383	-	0	Insertion-B Parameter 4	X	
+adinsb	12	2	0	16383	-	0	Insertion-B Parameter 5	X	
+adinsb	14	2	0	16383	-	0	Insertion-B Parameter 6	X	
+adinsb	16	2	0	16383	-	0	Insertion-B Parameter 7	X	
+adinsb	18	2	0	16383	-	0	Insertion-B Parameter 8	X	
+adinsb	20	2	0	16383	-	0	Insertion-B Parameter 9	X	
+adinsb	22	2	0	16383	-	0	Insertion-B Parameter 10	X	
+adinsb	24	2	0	16383	-	0	Insertion-B Parameter 11	X	
+adinsb	26	2	0	16383	-	0	Insertion-B Parameter 12	X	
+adinsb	28	2	0	16383	-	0	Insertion-B Parameter 13	X	
+adinsb	30	2	0	16383	-	0	Insertion-B Parameter 14	X	
+adinsb	32	2	0	16383	-	0	Insertion-B Parameter 15	X	
+adinsb	34	2	0	16383	-	0	Insertion-B Parameter 16	X	
+adinsb	36	2	0	16383	-	0	Insertion-B Parameter 17	X	
+adinsb	38	2	0	16383	-	0	Insertion-B Parameter 18	X	
+adinsb	40	2	0	16383	-	0	Insertion-B Parameter 19	X	
+adinsb	42	2	0	16383	-	0	Insertion-B Parameter 20	X	
+adinsb	44	2	0	16383	-	0	Insertion-B Parameter 21	X	
+adinsb	46	2	0	16383	-	0	Insertion-B Parameter 22	X	
+adinsb	48	2	0	16383	-	0	Insertion-B Parameter 23	X	
+adinsb	50	2	0	16383	-	0	Insertion-B Parameter 24	X	
+arpc	0	2	0	7	-	0	Arpeggio Select	N:1:1:	
+arpc	2	2	0	7	-	0	Arpeggio Synchro Quantize Value	E:Off|60|80|120|160|240|320|480	
+arpc	4	2	28	228	-	128	Arpeggio Quantize Strength Offset	N:-100:1:	
+arpc	6	2	28	228	-	128	Arpeggio Gate Time Rate Offset	N:-100:1:	
+arpc	8	2	28	228	-	128	Arpeggio Velocity Rate Offset	N:-100:1:	
+arpc	10	2	58	70	-	64	Arpeggio Octave Range Offset	N:-6:1:	
+arpc	12	2	44	84	-	64	Arpeggio Output Octave Shift Offset	N:-20:1:	
+rev	0	2	0	16383	-	128	Reverb Type	X	
+rev	2	2	0	16383	-	0	Reverb Preset Number	X	
+rev	4	2	0	16383	-	0	Reverb Parameter 1	X	
+rev	6	2	0	16383	-	0	Reverb Parameter 2	X	
+rev	8	2	0	16383	-	0	Reverb Parameter 3	X	
+rev	10	2	0	16383	-	0	Reverb Parameter 4	X	
+rev	12	2	0	16383	-	0	Reverb Parameter 5	X	
+rev	14	2	0	16383	-	0	Reverb Parameter 6	X	
+rev	16	2	0	16383	-	0	Reverb Parameter 7	X	
+rev	18	2	0	16383	-	0	Reverb Parameter 8	X	
+rev	20	2	0	16383	-	0	Reverb Parameter 9	X	
+rev	22	2	0	16383	-	0	Reverb Parameter 10	X	
+rev	24	2	0	16383	-	0	Reverb Parameter 11	X	
+rev	26	2	0	16383	-	0	Reverb Parameter 12	X	
+rev	28	2	0	16383	-	0	Reverb Parameter 13	X	
+rev	30	2	0	16383	-	0	Reverb Parameter 14	X	
+rev	32	2	0	16383	-	0	Reverb Parameter 15	X	
+rev	34	2	0	16383	-	0	Reverb Parameter 16	X	
+rev	36	2	0	16383	-	0	Reverb Parameter 17	X	
+rev	38	2	0	16383	-	0	Reverb Parameter 18	X	
+rev	40	2	0	16383	-	0	Reverb Parameter 19	X	
+rev	42	2	0	16383	-	0	Reverb Parameter 20	X	
+rev	44	2	0	16383	-	0	Reverb Parameter 21	X	
+rev	46	2	0	16383	-	0	Reverb Parameter 22	X	
+rev	48	2	0	16383	-	0	Reverb Parameter 23	X	
+rev	50	2	0	16383	-	0	Reverb Parameter 24	X	
+var	0	2	0	16383	-	384	Variation Type	X	
+var	2	2	0	16383	-	0	Variation Preset Number	X	
+var	4	2	0	16383	-	0	Variation Parameter 1	X	
+var	6	2	0	16383	-	0	Variation Parameter 2	X	
+var	8	2	0	16383	-	0	Variation Parameter 3	X	
+var	10	2	0	16383	-	0	Variation Parameter 4	X	
+var	12	2	0	16383	-	0	Variation Parameter 5	X	
+var	14	2	0	16383	-	0	Variation Parameter 6	X	
+var	16	2	0	16383	-	0	Variation Parameter 7	X	
+var	18	2	0	16383	-	0	Variation Parameter 8	X	
+var	20	2	0	16383	-	0	Variation Parameter 9	X	
+var	22	2	0	16383	-	0	Variation Parameter 10	X	
+var	24	2	0	16383	-	0	Variation Parameter 11	X	
+var	26	2	0	16383	-	0	Variation Parameter 12	X	
+var	28	2	0	16383	-	0	Variation Parameter 13	X	
+var	30	2	0	16383	-	0	Variation Parameter 14	X	
+var	32	2	0	16383	-	0	Variation Parameter 15	X	
+var	34	2	0	16383	-	0	Variation Parameter 16	X	
+var	36	2	0	16383	-	0	Variation Parameter 17	X	
+var	38	2	0	16383	-	0	Variation Parameter 18	X	
+var	40	2	0	16383	-	0	Variation Parameter 19	X	
+var	42	2	0	16383	-	0	Variation Parameter 20	X	
+var	44	2	0	16383	-	0	Variation Parameter 21	X	
+var	46	2	0	16383	-	0	Variation Parameter 22	X	
+var	48	2	0	16383	-	0	Variation Parameter 23	X	
+var	50	2	0	16383	-	0	Variation Parameter 24	X	
+rot	0	2	832	834	-	834	VCM Rotary Speaker Type	X	
+rot	2	2	0	16383	-	0	VCM Rotary Speaker Preset Number	X	
+rot	4	2	0	16383	-	0	VCM Rotary Speaker Parameter 1	X	
+rot	6	2	0	16383	-	0	VCM Rotary Speaker Parameter 2	X	
+rot	8	2	0	16383	-	0	VCM Rotary Speaker Parameter 3	X	
+rot	10	2	0	16383	-	0	VCM Rotary Speaker Parameter 4	X	
+rot	12	2	0	16383	-	0	VCM Rotary Speaker Parameter 5	X	
+rot	14	2	0	16383	-	0	VCM Rotary Speaker Parameter 6	X	
+rot	16	2	0	16383	-	0	VCM Rotary Speaker Parameter 7	X	
+rot	18	2	0	16383	-	0	VCM Rotary Speaker Parameter 8	X	
+rot	20	2	0	16383	-	0	VCM Rotary Speaker Parameter 9	X	
+rot	22	2	0	16383	-	0	VCM Rotary Speaker Parameter 10	X	
+rot	24	2	0	16383	-	0	VCM Rotary Speaker Parameter 11	X	
+rot	26	2	0	16383	-	0	VCM Rotary Speaker Parameter 12	X	
+rot	28	2	0	16383	-	0	VCM Rotary Speaker Parameter 13	X	
+rot	30	2	0	16383	-	0	VCM Rotary Speaker Parameter 14	X	
+rot	32	2	0	16383	-	0	VCM Rotary Speaker Parameter 15	X	
+rot	34	2	0	16383	-	0	VCM Rotary Speaker Parameter 16	X	
+rot	36	2	0	16383	-	0	VCM Rotary Speaker Parameter 17	X	
+rot	38	2	0	16383	-	0	VCM Rotary Speaker Parameter 18	X	
+rot	40	2	0	16383	-	0	VCM Rotary Speaker Parameter 19	X	
+rot	42	2	0	16383	-	0	VCM Rotary Speaker Parameter 20	X	
+rot	44	2	0	16383	-	0	VCM Rotary Speaker Parameter 21	X	
+rot	46	2	0	16383	-	0	VCM Rotary Speaker Parameter 22	X	
+rot	48	2	0	16383	-	0	VCM Rotary Speaker Parameter 23	X	
+rot	50	2	0	16383	-	0	VCM Rotary Speaker Parameter 24	X	
+rot	52	2	0	16383	-	0	VCM Rotary Speaker Parameter 25	X	
+rot	54	2	0	16383	-	0	VCM Rotary Speaker Parameter 26	X	
+rot	56	2	0	16383	-	0	VCM Rotary Speaker Parameter 27	X	
+rot	58	2	0	16383	-	0	VCM Rotary Speaker Parameter 28	X	
+rot	60	2	0	16383	-	0	VCM Rotary Speaker Parameter 29	X	
+rot	62	2	0	16383	-	0	VCM Rotary Speaker Parameter 30	X	
+rot	64	2	0	16383	-	0	VCM Rotary Speaker Parameter 31	X	
+rot	66	2	0	16383	-	0	VCM Rotary Speaker Parameter 32	X	
+meq	0	2	52	76	-	64	Master EQ Low Gain	N:-12:1:dB	
+meq	2	2	4	40	-	12	Master EQ Low Frequency	T:3	
+meq	4	2	1	120	-	7	Master EQ Low Q	N:0.1:0.1:	This is not available when "shelving" is selected.
+meq	6	2	0	1	-	0	Master EQ Low Shape	E:Shelf|Peak	
+meq	8	2	52	76	-	64	Master EQ Low Mid Gain	N:-12:1:dB	
+meq	10	2	14	54	-	20	Master EQ Low Mid Frequency	T:3	
+meq	12	2	1	120	-	7	Master EQ Low Mid Q	N:0.1:0.1:	
+meq	14	2	52	76	-	64	Master EQ Mid Gain	N:-12:1:dB	
+meq	16	2	14	54	-	28	Master EQ Mid Frequency	T:3	
+meq	18	2	1	120	-	7	Master EQ Mid Q	N:0.1:0.1:	
+meq	20	2	52	76	-	64	Master EQ High Mid Gain	N:-12:1:dB	
+meq	22	2	14	54	-	44	Master EQ High Mid Frequency	T:3	
+meq	24	2	1	120	-	7	Master EQ High Mid Q	N:0.1:0.1:	
+meq	26	2	52	76	-	64	Master EQ High Gain	N:-12:1:dB	
+meq	28	2	28	58	-	52	Master EQ High Frequency	T:3	
+meq	30	2	1	120	-	7	Master EQ High Q	N:0.1:0.1:	This is not available when "shelving" is selected.
+meq	32	2	0	1	-	0	Master EQ High Shape	E:Shelf|Peak	
+mfx	0	2	0	16383	-	1056	Master Effect Type	X	
+mfx	2	2	0	16383	-	0	Master Effect Preset Number	X	
+mfx	4	2	0	16383	-	0	Master Effect Parameter 1	X	
+mfx	6	2	0	16383	-	0	Master Effect Parameter 2	X	
+mfx	8	2	0	16383	-	0	Master Effect Parameter 3	X	
+mfx	10	2	0	16383	-	0	Master Effect Parameter 4	X	
+mfx	12	2	0	16383	-	0	Master Effect Parameter 5	X	
+mfx	14	2	0	16383	-	0	Master Effect Parameter 6	X	
+mfx	16	2	0	16383	-	0	Master Effect Parameter 7	X	
+mfx	18	2	0	16383	-	0	Master Effect Parameter 8	X	
+mfx	20	2	0	16383	-	0	Master Effect Parameter 9	X	
+mfx	22	2	0	16383	-	0	Master Effect Parameter 10	X	
+mfx	24	2	0	16383	-	0	Master Effect Parameter 11	X	
+mfx	26	2	0	16383	-	0	Master Effect Parameter 12	X	
+mfx	28	2	0	16383	-	0	Master Effect Parameter 13	X	
+mfx	30	2	0	16383	-	0	Master Effect Parameter 14	X	
+mfx	32	2	0	16383	-	0	Master Effect Parameter 15	X	
+mfx	34	2	0	16383	-	0	Master Effect Parameter 16	X	
+mfx	36	2	0	16383	-	0	Master Effect Parameter 17	X	
+mfx	38	2	0	16383	-	0	Master Effect Parameter 18	X	
+mfx	40	2	0	16383	-	0	Master Effect Parameter 19	X	
+mfx	42	2	0	16383	-	0	Master Effect Parameter 20	X	
+mfx	44	2	0	16383	-	0	Master Effect Parameter 21	X	
+mfx	46	2	0	16383	-	0	Master Effect Parameter 22	X	
+mfx	48	2	0	16383	-	0	Master Effect Parameter 23	X	
+mfx	50	2	0	16383	-	0	Master Effect Parameter 24	X	
+msc	0	2	0	7	-	0	Motion Seq Select	N:1:1:	
+msc	2	2	1	255	-	128	Motion Seq Amplitude Performance Offset	N:-127:1:	
+msc	4	2	14	114	-	64	Motion Seq Pulse Shape Performance Offset	N:-100:2:	
+msc	6	2	1	255	-	128	Motion Seq Smoothness Performance Offset	N:-127:1:	
+msc	8	2	1	255	-	128	Motion Seq Random Performance Offset	N:-127:1:	
+msc	10	2	0	4	-	0	Motion Seq View Lane Common	E:Super Knob|1|2|3|4	
+sk	0	2	0	1023	-	512	Super Knob Value	N:0:1:	
+sk	2	2	0	1022	-	0	Super Knob Mid Position	E:0=Off|*	
+sk	4	2	0	1023	-	0	Assignable Knob 1 Destination Left Value	N:0:1:	
+sk	6	2	0	1023	-	512	Assignable Knob 1 Destination Mid Value	N:0:1:	
+sk	8	2	0	1023	-	1023	Assignable Knob 1 Destination Right Value	N:0:1:	
+sk	10	2	0	1023	-	0	Assignable Knob 2 Destination Left Value	N:0:1:	
+sk	12	2	0	1023	-	512	Assignable Knob 2 Destination Mid Value	N:0:1:	
+sk	14	2	0	1023	-	1023	Assignable Knob 2 Destination Right Value	N:0:1:	
+sk	16	2	0	1023	-	0	Assignable Knob 3 Destination Left Value	N:0:1:	
+sk	18	2	0	1023	-	512	Assignable Knob 3 Destination Mid Value	N:0:1:	
+sk	20	2	0	1023	-	1023	Assignable Knob 3 Destination Right Value	N:0:1:	
+sk	22	2	0	1023	-	0	Assignable Knob 4 Destination Left Value	N:0:1:	
+sk	24	2	0	1023	-	512	Assignable Knob 4 Destination Mid Value	N:0:1:	
+sk	26	2	0	1023	-	1023	Assignable Knob 4 Destination Right Value	N:0:1:	
+sk	28	2	0	1023	-	0	Assignable Knob 5 Destination Left Value	N:0:1:	
+sk	30	2	0	1023	-	512	Assignable Knob 5 Destination Mid Value	N:0:1:	
+sk	32	2	0	1023	-	1023	Assignable Knob 5 Destination Right Value	N:0:1:	
+sk	34	2	0	1023	-	0	Assignable Knob 6 Destination Left Value	N:0:1:	
+sk	36	2	0	1023	-	512	Assignable Knob 6 Destination Mid Value	N:0:1:	
+sk	38	2	0	1023	-	1023	Assignable Knob 6 Destination Right Value	N:0:1:	
+sk	40	2	0	1023	-	0	Assignable Knob 7 Destination Left Value	N:0:1:	
+sk	42	2	0	1023	-	512	Assignable Knob 7 Destination Mid Value	N:0:1:	
+sk	44	2	0	1023	-	1023	Assignable Knob 7 Destination Right Value	N:0:1:	
+sk	46	2	0	1023	-	0	Assignable Knob 8 Destination Left Value	N:0:1:	
+sk	48	2	0	1023	-	512	Assignable Knob 8 Destination Mid Value	N:0:1:	
+sk	50	2	0	1023	-	1023	Assignable Knob 8 Destination Right Value	N:0:1:	
+sk	52	2	0	44	-	1	Super Knob LED Pattern	E:Off|Type 1|Type 2-1|Type 2-2|Type 3-1|Type 3-2|Type 4-1|Type 4-2|Type 5-1|Type 5-2|Type 6|Type 7-1|Type 7-2|Type 8-1|Type 8-2|Type 9|Type 10|Type 11|Type 1B|Type 2-1B|Type 2- 2B|Type 3-1B|Type 3-2B|Type 4-1B|Type 4-2B|Type 5- 1B|Type 5-2B|Type 6B|Type 7-1B|Type 7-2B|Type 8-1B|Type 8-2B|Type 9B|Type 10B|Type 11B|Rotary 1|Rotary 2|Rotary 3|Rotary 4|Rotary 5|Rotary 6|Rotary 7|Rotary 8|Rotary 9|Rotary 10	
+sk	54	2	0	127	-	0	Super Knob Motion Seq Random	N:0:1:	
+sk	56	2	0	6	-	0	Number of Waypoints	N:0:1:	
+sk	58	2	0	31	-	0	Start X	N:1:1:	
+sk	60	2	0	31	-	0	Start Y	N:1:1:	
+sk	62	2	0	31	-	31	End X	N:1:1:	
+sk	64	2	0	31	-	31	End Y	N:1:1:	
+sk	66	2	0	31	-	15	Waypoint 1 X	N:1:1:	
+sk	68	2	0	31	-	7	Waypoint 1 Y	N:1:1:	
+sk	70	2	0	31	-	23	Waypoint 2 X	N:1:1:	
+sk	72	2	0	31	-	7	Waypoint 2 Y	N:1:1:	
+sk	74	2	0	31	-	23	Waypoint 3 X	N:1:1:	
+sk	76	2	0	31	-	15	Waypoint 3 Y	N:1:1:	
+sk	78	2	0	31	-	15	Waypoint 4 X	N:1:1:	
+sk	80	2	0	31	-	23	Waypoint 4 Y	N:1:1:	
+sk	82	2	0	31	-	7	Waypoint 5 X	N:1:1:	
+sk	84	2	0	31	-	23	Waypoint 5 Y	N:1:1:	
+sk	86	2	0	31	-	7	Waypoint 6 X	N:1:1:	
+sk	88	2	0	31	-	15	Waypoint 6 Y	N:1:1:	
+ad	0	2	0	3	-	3	A/D Part Input Mode	E:L Mono|R Mono|L+R Mono|Stereo	
+ad	2	2	0	127	-	100	A/D Part Volume	N:0:1:	
+ad	4	2	1	127	-	64	A/D Part Pan	P	
+ad	6	2	0	127	-	0	A/D Part Reverb Send	N:0:1:	
+ad	8	2	0	127	-	0	A/D Part Variation Send	N:0:1:	
+ad	10	2	1	2	-	1	A/D Part Insertion Connect Type	E:Ins A > B|Ins B > A	
+ad	12	2	0	95	125	0	A/D Part Output Select	E:0=Main L&R|8=Off|9=USB 1&2|10=USB 3&4|11=USB 5&6|12=USB 7&8|66=USB 1|67=USB 2|68=USB 3|69=USB 4|70=USB 5|71=USB 6|72=USB 7|73=USB 8|125=Off|127=Drum	
+ad	14	2	0	127	-	127	A/D Part Dry Level	N:0:1:	
+ad	16	2	16	112	-	64	A/D Part Envelope Follower Gain	N:-24:0.5:dB	
+ad	18	2	0	19	-	16	A/D Part Envelope Follower Attack	T:8	
+ad	20	2	0	15	-	7	A/D Part Envelope Follower Release	T:9	
+ad	22	2	0	5	-	0	A/D Part 2-band EQ 1 Type	E:Thru|LPF|HPF|Low Shelf|High Shelf|Peak/Dip	
+ad	24	2	48	244	-	48	A/D Part 2-band EQ 1 Frequency	F:hz:63:18000	
+ad	26	2	40	88	-	64	A/D Part 2-band EQ 1 Gain	N:-12:0.5:dB	
+ad	28	2	1	120	-	1	A/D Part 2-band EQ 1 Q	N:0.1:0.1:	
+ad	30	2	0	5	-	0	A/D Part 2-band EQ 2 Type	E:Thru|LPF|HPF|Low Shelf|High Shelf|Peak/Dip	
+ad	32	2	48	244	-	48	A/D Part 2-band EQ 2 Frequency	F:hz:63:18000	
+ad	34	2	40	88	-	64	A/D Part 2-band EQ 2 Gain	N:-12:0.5:dB	
+ad	36	2	1	120	-	1	A/D Part 2-band EQ 2 Q	N:0.1:0.1:	
+ad	38	2	40	88	-	64	A/D Part 2-band EQ Output Level	N:-12:0.5:dB	
+ad	40	2	0	127	-	0	A/D Part Motion Seq Random	N:0:1:	
+usb	0	2	0	3	-	3	Digital Part Input Mode	E:L Mono|R Mono|L+R Mono|Stereo	
+usb	2	2	0	127	-	100	Digital Part Volume	N:0:1:	
+usb	4	2	1	127	-	64	Digital Part Pan	P	
+usb	6	2	0	127	-	0	Digital Part Reverb Send	N:0:1:	
+usb	8	2	0	127	-	0	Digital Part Variation Send	N:0:1:	
+usb	10	2	0	127	-	127	Digital Part Dry Level	N:0:1:	
+usb	12	2	0	95	125	0	Digital Part Output Select	E:0=Main L&R|8=Off|9=USB 1&2|10=USB 3&4|11=USB 5&6|12=USB 7&8|66=USB 1|67=USB 2|68=USB 3|69=USB 4|70=USB 5|71=USB 6|72=USB 7|73=USB 8|125=Off|127=Drum	
+sklane	0	2	0	2	-	0	Super Knob Motion Seq Sync	E:Off|Tempo|Beat	
+sklane	2	2	0	127	-	63	Super Knob Motion Seq Speed	N:0:1:	This is available only when Sync is set to Off.
+sklane	4	2	0	17	-	3	Super Knob Motion Seq Unit Multiply	E:50%|66%|75%|100%|133%|150%|200%|266%|300%|400%|600%|800%|1200%|1600%|2400%|3200%|6400%|Common	This is not available when Sync is set to Off.
+sklane	6	2	0	2	-	0	Super Knob Motion Seq Key On Reset	E:Off|Each-On|1st-On	This is not available when Sync is set to Arp.
+sklane	8	2	1	127	-	1	Super Knob Motion Seq Velocity Limit Low	N:1:1:	
+sklane	10	2	1	127	-	127	Super Knob Motion Seq Velocity Limit High	N:1:1:	
+sklane	12	2	0	127	-	0	Super Knob Motion Seq Lane Key On Delay Time Length	N:0:1:	
+sklane	14	2	0	32	-	0	Super Knob Motion Seq Lane Key On Delay Step Length	N:0:1:	
+sklane	16	2	0	127	-	0	Super Knob Motion Seq Lane Fade In Time Length	N:0:1:	
+sklane	18	2	0	32	-	0	Super Knob Motion Seq Lane Fade In Step Length	N:0:1:	
+skseq	0	2	0	127	-	127	Super Knob Motion Seq Amplitude	N:0:1:	
+skseq	2	2	0	127	-	0	Super Knob Motion Seq Smoothness	N:0:1:	
+skseq	4	2	0	15	-	15	Super Knob Motion Seq Length	N:1:1:	
+skseq	6	2	0	1	-	0	Super Knob Motion Seq Polarity	E:Unipolar|Bipolar	
+skseq	8	2	1	7	-	3	Motion Seq Grid	E:60|80|120|160|240|320|480	
+skseq	10	2	0	15	-	0	Super Knob Motion Seq Loop Start	N:1:1:	This is not available when Loop is set to Off. Loop Start is less than or equal to Length.
+skseq	12	2	0	0	-	0	reserved	I	
+skseq	14	2	0	127	-	64	Super Knob Motion Seq Step 1 Value	N:0:1:	
+skseq	16	2	0	127	-	64	Super Knob Motion Seq Step 2 Value	N:0:1:	
+skseq	18	2	0	127	-	64	Super Knob Motion Seq Step 3 Value	N:0:1:	
+skseq	20	2	0	127	-	64	Super Knob Motion Seq Step 4 Value	N:0:1:	
+skseq	22	2	0	127	-	64	Super Knob Motion Seq Step 5 Value	N:0:1:	
+skseq	24	2	0	127	-	64	Super Knob Motion Seq Step 6 Value	N:0:1:	
+skseq	26	2	0	127	-	64	Super Knob Motion Seq Step 7 Value	N:0:1:	
+skseq	28	2	0	127	-	64	Super Knob Motion Seq Step 8 Value	N:0:1:	
+skseq	30	2	0	127	-	64	Super Knob Motion Seq Step 9 Value	N:0:1:	
+skseq	32	2	0	127	-	64	Super Knob Motion Seq Step 10 Value	N:0:1:	
+skseq	34	2	0	127	-	64	Super Knob Motion Seq Step 11 Value	N:0:1:	
+skseq	36	2	0	127	-	64	Super Knob Motion Seq Step 12 Value	N:0:1:	
+skseq	38	2	0	127	-	64	Super Knob Motion Seq Step 13 Value	N:0:1:	
+skseq	40	2	0	127	-	64	Super Knob Motion Seq Step 14 Value	N:0:1:	
+skseq	42	2	0	127	-	64	Super Knob Motion Seq Step 15 Value	N:0:1:	
+skseq	44	2	0	127	-	64	Super Knob Motion Seq Step 16 Value	N:0:1:	
+skseq	46	2	0	3	-	0	Super Knob Motion Seq Step 1 Type	E:A|B|Reverse A|Reverse B	
+skseq	48	2	0	3	-	0	Super Knob Motion Seq Step 2 Type	E:A|B|Reverse A|Reverse B	
+skseq	50	2	0	3	-	0	Super Knob Motion Seq Step 3 Type	E:A|B|Reverse A|Reverse B	
+skseq	52	2	0	3	-	0	Super Knob Motion Seq Step 4 Type	E:A|B|Reverse A|Reverse B	
+skseq	54	2	0	3	-	0	Super Knob Motion Seq Step 5 Type	E:A|B|Reverse A|Reverse B	
+skseq	56	2	0	3	-	0	Super Knob Motion Seq Step 6 Type	E:A|B|Reverse A|Reverse B	
+skseq	58	2	0	3	-	0	Super Knob Motion Seq Step 7 Type	E:A|B|Reverse A|Reverse B	
+skseq	60	2	0	3	-	0	Super Knob Motion Seq Step 8 Type	E:A|B|Reverse A|Reverse B	
+skseq	62	2	0	3	-	0	Super Knob Motion Seq Step 9 Type	E:A|B|Reverse A|Reverse B	
+skseq	64	2	0	3	-	0	Super Knob Motion Seq Step 10 Type	E:A|B|Reverse A|Reverse B	
+skseq	66	2	0	3	-	0	Super Knob Motion Seq Step 11 Type	E:A|B|Reverse A|Reverse B	
+skseq	68	2	0	3	-	0	Super Knob Motion Seq Step 12 Type	E:A|B|Reverse A|Reverse B	
+skseq	70	2	0	3	-	0	Super Knob Motion Seq Step 13 Type	E:A|B|Reverse A|Reverse B	
+skseq	72	2	0	3	-	0	Super Knob Motion Seq Step 14 Type	E:A|B|Reverse A|Reverse B	
+skseq	74	2	0	3	-	0	Super Knob Motion Seq Step 15 Type	E:A|B|Reverse A|Reverse B	
+skseq	76	2	0	3	-	0	Super Knob Motion Seq Step 16 Type	E:A|B|Reverse A|Reverse B	
+skseq	78	2	0	25	-	0	Super Knob Motion Seq Step Curve A Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+skseq	80	2	0	31	-	0	Super Knob Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+skseq	82	2	0	127	-	5	Super Knob Motion Seq Step Curve A Parameter 1	N:0:1:	
+skseq	84	2	0	127	-	0	Super Knob Motion Seq Step Curve A Parameter 2	N:0:1:	
+skseq	86	2	0	1	-	1	Super Knob Motion Seq Step Curve A Shape Control SW1	E:Off|On	
+skseq	88	2	0	1	-	0	Super Knob Motion Seq Step Curve A Shape Control SW2	E:Off|On	
+skseq	90	2	0	25	-	0	Super Knob Motion Seq Step Curve B Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+skseq	92	2	0	31	-	0	Super Knob Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+skseq	94	2	0	127	-	5	Super Knob Motion Seq Step Curve B Parameter 1	N:0:1:	
+skseq	96	2	0	127	-	0	Super Knob Motion Seq Step Curve B Parameter 2	N:0:1:	
+skseq	98	2	0	1	-	1	Super Knob Motion Seq Step Curve B Shape Control SW1	E:Off|On	
+skseq	100	2	0	1	-	0	Super Knob Motion Seq Step Curve B Shape Control SW2	E:Off|On	
+sc1	0	1	0	1	-	0	Scene Arpeggio Master Switch	E:Off|On	
+sc1	1	1	0	1	-	0	Scene Motion Seq Master Switch	E:Off|On	
+sc1	2	1	0	1	-	0	Scene Arpeggio Memorize Switch	E:Off|On	
+sc1	3	1	0	1	-	0	Scene Motion Seq Memorize Switch	E:Off|On	
+sc1	4	1	0	1	-	0	Scene Super Knob Memorize Switch	E:Off|On	
+sc1	5	1	0	1	-	0	Scene Mixing Memorize Switch	E:Off|On	
+sc1	6	1	0	1	-	0	Scene AEG Memorize Switch	E:Off|On	
+sc1	7	1	0	1	-	0	Scene Arp/MS FX Memorize Switch	E:Off|On	
+sc1	8	1	0	1	-	0	Scene Super Knob Link Memorize Switch	E:Off|On	
+sc1	9	1	0	1	-	1	Scene Super Knob Link Switch1	E:Off|On	
+sc1	10	1	0	1	-	1	Scene Super Knob Link Switch2	E:Off|On	
+sc1	11	1	0	1	-	1	Scene Super Knob Link Switch3	E:Off|On	
+sc1	12	1	0	1	-	1	Scene Super Knob Link Switch4	E:Off|On	
+sc1	13	1	0	1	-	1	Scene Super Knob Link Switch5	E:Off|On	
+sc1	14	1	0	1	-	1	Scene Super Knob Link Switch6	E:Off|On	
+sc1	15	1	0	1	-	1	Scene Super Knob Link Switch7	E:Off|On	
+sc1	16	1	0	1	-	1	Scene Super Knob Link Switch8	E:Off|On	
+sc1	17	1	0	1	-	0	Scene Keyboard Control Switch Memorize Switch	E:Off|On	
+sc1	18	1	0	1	-	0	Scene Note Range Memorize Switch	E:Off|On	
+sc2	0	2	0	7	-	0	Scene Arpeggio Select	N:1:1:	
+sc2	2	2	0	7	-	0	Scene Motion Seq Select	N:1:1:	
+sc2	4	2	0	1023	-	512	Scene Super Knob Value	N:0:1:	
+sc2	6	2	0	0	-	0	reserved	I	
+sc2	8	2	1	127	-	64	Pan	P	
+sc2	10	2	0	127	-	64	Reverb Return	N:0:1:	
+sc2	12	2	0	127	-	96	Variation Return	N:0:1:	
+sc2	14	2	0	127	-	64	Filter Cutoff Frequency	N:-64:1:	
+sc2	16	2	0	127	-	64	Filter Resonance/Width	N:-64:1:	
+sc2	18	2	0	127	-	64	FEG Depth	N:-64:1:	
+sc2	20	2	0	127	-	64	AEG Attack Time	N:-64:1:	
+sc2	22	2	0	127	-	64	AEG Decay Time	N:-64:1:	
+sc2	24	2	0	127	-	64	AEG Sustain Level	N:-64:1:	
+sc2	26	2	0	127	-	64	AEG Release Time	N:-64:1:	
+sc2	28	2	8	248	-	128	Swing	N:-120:1:	
+sc2	30	2	0	9	-	3	Unit Multiply	E:50%|66%|75%|100%|133%|150%|200%|266%|300%|400%	
+sc2	32	2	28	228	-	128	Arpeggio Gate Time Rate Offset	N:-100:1:	
+sc2	34	2	28	228	-	128	Arpeggio Velocity Rate Offset	N:-100:1:	
+sc2	36	2	1	255	-	128	Motion Seq Amplitude Performance Offset	N:-127:1:	
+sc2	38	2	14	114	-	64	Motion Seq Pulse Shape Performance Offset	N:-100:2:	
+sc2	40	2	1	255	-	128	Motion Seq Smoothness Performance Offset	N:-127:1:	
+sc2	42	2	1	255	-	128	Motion Seq Random Performance Offset	N:-127:1:	
+kname	0	1	32	126	0	32	Assignable Knob Name 1	A	
+kname	1	1	32	126	0	32	Assignable Knob Name 2	A	
+kname	2	1	32	126	0	32	Assignable Knob Name 3	A	
+kname	3	1	32	126	0	32	Assignable Knob Name 4	A	
+kname	4	1	32	126	0	32	Assignable Knob Name 5	A	
+kname	5	1	32	126	0	32	Assignable Knob Name 6	A	
+kname	6	1	32	126	0	32	Assignable Knob Name 7	A	
+kname	7	1	32	126	0	32	Assignable Knob Name 8	A	
+kname	8	1	32	126	0	32	Assignable Knob Name 9	A	
+kname	9	1	32	126	0	32	Assignable Knob Name 10	A	
+kname	10	1	32	126	0	32	Assignable Knob Name 11	A	
+kname	11	1	32	126	0	32	Assignable Knob Name 12	A	
+kname	12	1	32	126	0	32	Assignable Knob Name 13	A	
+kname	13	1	32	126	0	32	Assignable Knob Name 14	A	
+kname	14	1	32	126	0	32	Assignable Knob Name 15	A	
+kname	15	1	32	126	0	32	Assignable Knob Name 16	A	
+cbox	0	2	0	1	-	0	Controller Set Switch	E:Off|On	
+cbox	2	2	8	39	-	8	Controller Set Source	D:src	
+cbox	4	2	1	374	-	1	Controller Set Destination	D:box	
+cbox	6	2	0	25	-	0	Controller Set Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+cbox	8	2	0	31	-	0	Controller Set Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+cbox	10	2	0	127	-	5	Controller Set Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset
+cbox	12	2	0	127	-	0	Controller Set Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset
+cbox	14	2	0	1	-	0	Controller Set Polarity	E:Unipolar|Bipolar	
+cbox	16	2	0	255	-	192	Controller Set Ratio	N:-128:1:	
+adl1	0	1	0	1	-	0	AD Part Motion Seq Lane Switch	E:Off|On	
+adl1	1	1	0	1	-	1	AD Part Motion Seq Lane FX Receive	E:Off|On	
+adl1	2	1	0	1	-	0	AD Part Motion Seq Lane Trigger Receive	E:Off|On	
+adl1	3	1	0	1	-	1	AD Part Motion Seq Lane Loop	E:Off|On	
+adl2	0	2	0	3	-	0	AD Part Motion Seq Lane Sync	E:Off|Tempo|Beat|Lane1	Lane 1 is not available for Lane 1.
+adl2	2	2	0	127	-	63	AD Part Motion Seq Lane Speed	N:0:1:	This is available only when Sync is set to Off.
+adl2	4	2	0	17	-	3	AD Part Motion Seq Lane Unit	E:50%|66%|75%|100%|133%|150%|200%|266%|300%|400%|600%|800%|1200%|1600%|2400%|3200%|6400%|Common	This is not available when Sync is set to Off.
+adl2	6	2	0	2	-	0	AD Part Motion Seq Lane Key On Reset	E:Off|Each-On|1st-On	
+adl2	8	2	1	127	-	1	AD Part Motion Seq Lane Velocity Limit Low	N:1:1:	
+adl2	10	2	1	127	-	127	AD Part Motion Seq Lane Velocity Limit High	N:1:1:	
+adl2	12	2	0	127	-	0	AD Part Motion Seq Lane Key On Delay Time Length	N:0:1:	
+adl2	14	2	0	32	-	0	AD Part Motion Seq Lane Key On Delay Step Length	N:0:1:	
+adl2	16	2	0	127	-	0	AD Part Motion Seq Lane Fade In Time Length	N:0:1:	
+adl2	18	2	0	32	-	0	AD Part Motion Seq Lane Fade In Step Length	N:0:1:	
+adseq	0	2	0	127	-	64	AD Part Motion Seq Amplitude	N:0:1:	
+adseq	2	2	0	127	-	0	AD Part Motion Seq Smoothness	N:0:1:	
+adseq	4	2	0	15	-	15	AD Part Motion Seq Length	N:1:1:	
+adseq	6	2	0	1	-	0	AD Part Motion Seq Polarity	E:Unipolar|Bipolar	
+adseq	8	2	1	7	-	3	Motion Seq Grid	E:60|80|120|160|240|320|480	
+adseq	10	2	0	15	-	0	Lane Motion Seq Loop Start	N:1:1:	This is not available when Loop is set to Off. Loop Start is less than or equal to Length.
+adseq	12	2	0	0	-	0	reserved	I	
+adseq	14	2	0	127	-	64	AD Part Motion Seq Step 1 Value	N:0:1:	
+adseq	16	2	0	127	-	64	AD Part Motion Seq Step 2 Value	N:0:1:	
+adseq	18	2	0	127	-	64	AD Part Motion Seq Step 3 Value	N:0:1:	
+adseq	20	2	0	127	-	64	AD Part Motion Seq Step 4 Value	N:0:1:	
+adseq	22	2	0	127	-	64	AD Part Motion Seq Step 5 Value	N:0:1:	
+adseq	24	2	0	127	-	64	AD Part Motion Seq Step 6 Value	N:0:1:	
+adseq	26	2	0	127	-	64	AD Part Motion Seq Step 7 Value	N:0:1:	
+adseq	28	2	0	127	-	64	AD Part Motion Seq Step 8 Value	N:0:1:	
+adseq	30	2	0	127	-	64	AD Part Motion Seq Step 9 Value	N:0:1:	
+adseq	32	2	0	127	-	64	AD Part Motion Seq Step 10 Value	N:0:1:	
+adseq	34	2	0	127	-	64	AD Part Motion Seq Step 11 Value	N:0:1:	
+adseq	36	2	0	127	-	64	AD Part Motion Seq Step 12 Value	N:0:1:	
+adseq	38	2	0	127	-	64	AD Part Motion Seq Step 13 Value	N:0:1:	
+adseq	40	2	0	127	-	64	AD Part Motion Seq Step 14 Value	N:0:1:	
+adseq	42	2	0	127	-	64	AD Part Motion Seq Step 15 Value	N:0:1:	
+adseq	44	2	0	127	-	64	AD Part Motion Seq Step 16 Value	N:0:1:	
+adseq	46	2	0	3	-	0	AD Part Motion Seq Step 1 Type	E:A|B|Reverse A|Reverse B	
+adseq	48	2	0	3	-	0	AD Part Motion Seq Step 2 Type	E:A|B|Reverse A|Reverse B	
+adseq	50	2	0	3	-	0	AD Part Motion Seq Step 3 Type	E:A|B|Reverse A|Reverse B	
+adseq	52	2	0	3	-	0	AD Part Motion Seq Step 4 Type	E:A|B|Reverse A|Reverse B	
+adseq	54	2	0	3	-	0	AD Part Motion Seq Step 5 Type	E:A|B|Reverse A|Reverse B	
+adseq	56	2	0	3	-	0	AD Part Motion Seq Step 6 Type	E:A|B|Reverse A|Reverse B	
+adseq	58	2	0	3	-	0	AD Part Motion Seq Step 7 Type	E:A|B|Reverse A|Reverse B	
+adseq	60	2	0	3	-	0	AD Part Motion Seq Step 8 Type	E:A|B|Reverse A|Reverse B	
+adseq	62	2	0	3	-	0	AD Part Motion Seq Step 9 Type	E:A|B|Reverse A|Reverse B	
+adseq	64	2	0	3	-	0	AD Part Motion Seq Step 10 Type	E:A|B|Reverse A|Reverse B	
+adseq	66	2	0	3	-	0	AD Part Motion Seq Step 11 Type	E:A|B|Reverse A|Reverse B	
+adseq	68	2	0	3	-	0	AD Part Motion Seq Step 12 Type	E:A|B|Reverse A|Reverse B	
+adseq	70	2	0	3	-	0	AD Part Motion Seq Step 13 Type	E:A|B|Reverse A|Reverse B	
+adseq	72	2	0	3	-	0	AD Part Motion Seq Step 14 Type	E:A|B|Reverse A|Reverse B	
+adseq	74	2	0	3	-	0	AD Part Motion Seq Step 15 Type	E:A|B|Reverse A|Reverse B	
+adseq	76	2	0	3	-	0	AD Part Motion Seq Step 16 Type	E:A|B|Reverse A|Reverse B	
+adseq	78	2	0	25	-	0	AD Part Motion Seq Step Curve A Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+adseq	80	2	0	31	-	0	AD Part Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+adseq	82	2	0	127	-	5	AD Part Motion Seq Step Curve A Parameter 1	N:0:1:	
+adseq	84	2	0	127	-	0	AD Part Motion Seq Step Curve A Parameter 2	N:0:1:	
+adseq	86	2	0	1	-	1	AD Part Motion Seq Step Curve A Shape Control SW1	E:Off|On	
+adseq	88	2	0	1	-	0	AD Part Motion Seq Step Curve A Shape Control SW2	E:Off|On	
+adseq	90	2	0	25	-	0	AD Part Motion Seq Step Curve B Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+adseq	92	2	0	31	-	0	AD Part Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+adseq	94	2	0	127	-	5	AD Part Motion Seq Step Curve B Parameter 1	N:0:1:	
+adseq	96	2	0	127	-	0	AD Part Motion Seq Step Curve B Parameter 2	N:0:1:	
+adseq	98	2	0	1	-	1	AD Part Motion Seq Step Curve B Shape Control SW1	E:Off|On	
+adseq	100	2	0	1	-	0	AD Part Motion Seq Step Curve B Shape Control SW2	E:Off|On	
+flag	0	2	0	1	-	0	Motion Control Flag	E:Off|On	
+flag	2	2	0	127	-	0	Reserved	I	
+flag	4	2	0	127	-	0	Reserved	I	
+flag	6	2	0	127	-	0	Reserved	I	
+pname	0	1	32	126	0	32	Part Name 1	A	
+pname	1	1	32	126	0	32	Part Name 2	A	
+pname	2	1	32	126	0	32	Part Name 3	A	
+pname	3	1	32	126	0	32	Part Name 4	A	
+pname	4	1	32	126	0	32	Part Name 5	A	
+pname	5	1	32	126	0	32	Part Name 6	A	
+pname	6	1	32	126	0	32	Part Name 7	A	
+pname	7	1	32	126	0	32	Part Name 8	A	
+pname	8	1	32	126	0	32	Part Name 9	A	
+pname	9	1	32	126	0	32	Part Name 10	A	
+pname	10	1	32	126	0	32	Part Name 11	A	
+pname	11	1	32	126	0	32	Part Name 12	A	
+pname	12	1	32	126	0	32	Part Name 13	A	
+pname	13	1	32	126	0	32	Part Name 14	A	
+pname	14	1	32	126	0	32	Part Name 15	A	
+pname	15	1	32	126	0	32	Part Name 16	A	
+pname	16	1	32	126	0	32	Part Name 17	A	
+pname	17	1	32	126	0	32	Part Name 18	A	
+pname	18	1	32	126	0	32	Part Name 19	A	
+pname	19	1	32	126	0	32	Part Name 20	A	
+p1	0	1	0	1	-	1	Part Switch	E:Off|On	
+p1	1	1	0	1	-	0	Part Mode	E:Internal|External	
+p1	2	1	0	1	-	1	Keyboard Control Switch	E:Off|On	Fixed to "Off" for Part 9 or later.
+p1	3	1	0	1	-	0	Mute Switch	E:Off|On	
+p1	4	1	0	1	-	1	Insertion FX A Switch	E:Off|On	
+p1	5	1	0	1	-	1	Insertion FX B Switch	E:Off|On	
+p1	6	1	0	1	-	1	Element Pan Switch	E:Off|On	
+p1	7	1	0	1	-	1	Motion Seq Part Switch	E:Off|On	
+p1	8	1	0	1	-	1	Key Assign Mode	E:Single|Multi	Not available for Drum Part
+p1	9	1	0	1	-	1	Mono/Poly Mode	E:Mono|Poly	Not available for Drum Part
+p1	10	1	0	1	-	1	Portamento Switch	E:Off|On	Not available for Drum Part
+p1	11	1	0	1	-	1	Receive Pitch Bend	E:Off|On	
+p1	12	1	0	1	-	1	Receive After Touch	E:Off|On	
+p1	13	1	0	1	-	1	Receive PAT	E:Off|On	
+p1	14	1	0	1	-	1	Receive Program Change	E:Off|On	
+p1	15	1	0	1	-	1	Receive Bank Select	E:Off|On	
+p1	16	1	0	1	-	1	Receive Control Change	E:Off|On	
+p1	17	1	0	1	-	1	Receive Assignable Knob 1	E:Off|On	
+p1	18	1	0	1	-	1	Receive Assignable Knob 2	E:Off|On	
+p1	19	1	0	1	-	1	Receive Assignable Knob 3	E:Off|On	
+p1	20	1	0	1	-	1	Receive Assignable Knob 4	E:Off|On	
+p1	21	1	0	1	-	1	Receive Assignable Knob 5	E:Off|On	
+p1	22	1	0	1	-	1	Receive Assignable Knob 6	E:Off|On	
+p1	23	1	0	1	-	1	Receive Assignable Knob 7	E:Off|On	
+p1	24	1	0	1	-	1	Receive Assignable Knob 8	E:Off|On	
+p1	25	1	0	1	-	1	Receive Foot Controller 1	E:Off|On	
+p1	26	1	0	1	-	1	Receive Foot Controller 2	E:Off|On	
+p1	27	1	0	1	-	1	Receive Modulation Wheel	E:Off|On	
+p1	28	1	0	1	-	1	Receive Sustain / Sostenuto	E:Off|On	
+p1	29	1	0	1	-	1	Receive Pan	E:Off|On	
+p1	30	1	0	1	-	1	Receive Volume / Expression	E:Off|On	
+p1	31	1	0	1	-	1	Receive Ribbon Controller	E:Off|On	
+p1	32	1	0	1	-	1	Receive Breath Controller	E:Off|On	
+p1	33	1	0	1	-	1	Receive Foot Switch	E:Off|On	
+p1	34	1	0	1	-	1	Receive Assignable Function 1	E:Off|On	
+p1	35	1	0	1	-	1	Receive Assignable Function 2	E:Off|On	
+p1	36	1	0	1	-	1	Insertion Effect Assign Sw for MODX M	E:Off|On	Part 1-8 are fixed On, Part 9-16 can be turned On up to 4parts at the same time.
+p1	37	1	0	1	-	1	Receive Motion Seq Trigger	E:Off|On	
+p1	38	1	0	1	-	1	Receive Portamento Switch	E:Off|On	
+p1	39	1	0	1	-	1	Receive Portamento Time	E:Off|On	
+p1	40	1	0	1	-	0	LFO Tempo Sync	E:Off|On	
+p1	41	1	0	1	-	0	LFO Loop Switch	E:On|Off	
+p1	42	1	0	1	-	1	Transmit Pitch Bend	E:Off|On	
+p1	43	1	0	1	-	1	Transmit After Touch	E:Off|On	
+p1	44	1	0	1	-	1	Transmit PAT	E:Off|On	
+p1	45	1	0	1	-	1	Transmit Program Change	E:Off|On	
+p1	46	1	0	1	-	1	Transmit Bank Select	E:Off|On	
+p1	47	1	0	1	-	1	Transmit Control Change	E:Off|On	
+p1	48	1	0	1	-	1	Transmit Assignable Knob 1	E:Off|On	
+p1	49	1	0	1	-	1	Transmit Assignable Knob 2	E:Off|On	
+p1	50	1	0	1	-	1	Transmit Assignable Knob 3	E:Off|On	
+p1	51	1	0	1	-	1	Transmit Assignable Knob 4	E:Off|On	
+p1	52	1	0	1	-	1	Transmit Assignable Knob 5	E:Off|On	
+p1	53	1	0	1	-	1	Transmit Assignable Knob 6	E:Off|On	
+p1	54	1	0	1	-	1	Transmit Assignable Knob 7	E:Off|On	
+p1	55	1	0	1	-	1	Transmit Assignable Knob 8	E:Off|On	
+p1	56	1	0	1	-	1	Transmit Foot Controller 1	E:Off|On	
+p1	57	1	0	1	-	1	Transmit Foot Controller 2	E:Off|On	
+p1	58	1	0	1	-	1	Transmit Modulation Wheel	E:Off|On	
+p1	59	1	0	1	-	1	Transmit Sustain/Sostenuto	E:Off|On	
+p1	60	1	0	1	-	1	Transmit Pan	E:Off|On	
+p1	61	1	0	1	-	1	Transmit Volume/Expression	E:Off|On	
+p1	62	1	0	1	-	1	Transmit Ribbon Controller	E:Off|On	
+p1	63	1	0	1	-	1	Transmit Breath Controller	E:Off|On	
+p1	64	1	0	1	-	1	Transmit Foot Switch	E:Off|On	
+p1	65	1	0	1	-	1	Transmit Assignable Function 1	E:Off|On	
+p1	66	1	0	1	-	1	Transmit Assignable Function 2	E:Off|On	
+p1	67	1	0	0	-	0	reserved	I	
+p1	68	1	0	1	-	1	Transmit Motion Seq Trigger	E:Off|On	
+p1	69	1	0	1	-	1	Transmit Portamento Switch	E:Off|On	
+p1	70	1	0	1	-	1	Transmit Portamento Time	E:Off|On	
+p1	71	1	0	1	-	1	Part Arp Switch	E:Off|On	
+p1	72	1	0	1	-	0	Arp Play Only	E:Off|On	
+p1	73	1	0	1	-	0	Arp Fixed SD/BD	E:Off|On	Not available expect for Drum Part
+p1	74	1	0	1	-	1	Arp Loop	E:Off|On	
+p1	75	1	0	1	-	1	Arp Accent Start Quantize	E:Off|On	
+p1	76	1	0	1	-	1	Arp Random SFX	E:Off|On	
+p1	77	1	0	1	-	1	Arp Random SFX Key On Control	E:Off|On	
+p1	78	1	0	1	-	0	Slider Direction	E:Normal|Reverse	
+p1	79	1	0	1	-	0	Expression Type	E:Normal|PreFX	
+p1	80	1	0	1	-	0	Extended Element Switch	E:Off|On	
+p2	0	2	0	16	-	16	Part Main Category	F:cat	Refer to Per- formance Category List.
+p2	2	2	0	7	-	0	Part Sub Category	F:sub	Refer to Per- formance Category List.
+p2	4	2	1	127	-	1	Velocity Limit Low	N:1:1:	
+p2	6	2	1	127	-	127	Velocity Limit High	N:1:1:	
+p2	8	2	0	127	-	0	Note Limit Low	K	
+p2	10	2	0	127	-	127	Note Limit High	K	
+p2	12	2	0	127	-	64	Velocity Sensitivity Depth	N:0:1:	
+p2	14	2	0	127	-	64	Velocity Sensitivity Offset	N:0:1:	
+p2	16	2	0	127	-	100	Volume	N:0:1:	
+p2	18	2	1	127	-	64	Pan	P	
+p2	20	2	0	127	-	0	Reverb Send	N:0:1:	
+p2	22	2	0	127	-	0	Variation Send	N:0:1:	
+p2	24	2	0	127	-	127	Dry Level	N:0:1:	
+p2	26	2	16	112	-	64	Envelope Follower Gain	N:-24:0.5:dB	
+p2	28	2	0	19	-	16	Envelope Follower Attack	T:8	
+p2	30	2	0	15	-	7	Envelope Follower Release	T:9	
+p2	32	2	0	127	-	0	Part Output Select	E:0=Main L&R|8=Off|9=USB 1&2|10=USB 3&4|11=USB 5&6|12=USB 7&8|66=USB 1|67=USB 2|68=USB 3|69=USB 4|70=USB 5|71=USB 6|72=USB 7|73=USB 8|125=Off|127=Drum	For parts other than the Drum Part, "Drum" is displayed as "MainL&R."
+p2	34	2	0	127	-	64	AEG Attack Time	N:-64:1:	
+p2	36	2	0	127	-	64	AEG Decay Time	N:-64:1:	
+p2	38	2	0	127	-	64	AEG Sustain Level	N:-64:1:	Not available for Drum Part
+p2	40	2	0	127	-	64	AEG Release Time	N:-64:1:	Not available for Drum Part
+p2	42	2	0	127	-	64	FEG Attack Time	N:-64:1:	Available only for AWM Normal Part
+p2	44	2	0	127	-	64	FEG Decay Time	N:-64:1:	Available only for AWM Normal Part
+p2	46	2	0	127	-	64	FEG Sustain Level	N:-64:1:	Available only for AWM Normal Part
+p2	48	2	0	127	-	64	FEG Release Time	N:-64:1:	Available only for AWM Normal Part
+p2	50	2	0	127	-	64	FEG Depth	N:-64:1:	Not available for Drum Part
+p2	52	2	0	127	-	64	Filter Cutoff Frequency	N:-64:1:	
+p2	54	2	0	127	-	64	Filter Resonance/ Width	N:-64:1:	
+p2	56	2	0	1023	-	512	Assignable Knob 1 Value	N:0:1:	
+p2	58	2	0	1023	-	512	Assignable Knob 2 Value	N:0:1:	
+p2	60	2	0	1023	-	512	Assignable Knob 3 Value	N:0:1:	
+p2	62	2	0	1023	-	512	Assignable Knob 4 Value	N:0:1:	
+p2	64	2	0	1023	-	512	Assignable Knob 5 Value	N:0:1:	
+p2	66	2	0	1023	-	512	Assignable Knob 6 Value	N:0:1:	
+p2	68	2	0	1023	-	512	Assignable Knob 7 Value	N:0:1:	
+p2	70	2	0	1023	-	512	Assignable Knob 8 Value	N:0:1:	
+p2	72	2	8	248	-	128	Swing	N:-120:1:	
+p2	74	2	1	255	-	128	Motion Seq Amplitude	N:-127:1:	
+p2	76	2	14	114	-	64	Motion Seq Pulse Shape	N:-100:2:	
+p2	78	2	1	255	-	128	Motion Seq Smooth	N:-127:1:	
+p2	80	2	0	127	-	0	Motion Seq Random	N:0:1:	
+p2	82	2	0	3	-	0	MotionSeq View Lane	N:1:1:	
+p2	84	2	0	1	-	0	Expression Curve	E:Normal|Organ	
+p2	86	2	8	128	-	8	Element Count	N:8:1:	
+p2	88	2	0	16	-	0	Pitch Control Group	E:Off|A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P	
+p2	90	2	0	16	-	0	Arpeggio Group	E:Off|A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P	
+p2	92	2	0	15	-	0	Note Range Group	F:bits	
+p3	0	2	16	88	-	66	Pitch Bend Range Upper	N:-48:1:	
+p3	2	2	16	88	-	62	Pitch Bend Range Lower	N:-48:1:	
+p3	4	2	0	255	-	128	Detune	N:-12.8:0.1:Hz	
+p3	6	2	16	112	-	64	Note Shift	N:-48:1:semi	
+p3	8	2	0	127	-	64	Portamento Time	N:0:1:	Not available for Drum Part
+p3	10	2	0	1	-	1	Portamento Mode	E:Fingered|Full-time	Not available for Drum Part
+p3	12	2	0	3	-	0	Portamento Time Mode	E:Rate 1|Time 1|Rate2|Time 2	Not available for Drum Part
+p3	14	2	0	212	-	0	Micro Tuning Scale	F:tune	Not available for Drum Part
+p3	16	2	0	11	-	0	Micro Tuning Root	E:C|C#|D|D#|E|F|F#|G|G#|A|A#|B	Not available for Drum Part
+p3	18	2	0	7	-	0	Legato Slope	N:0:1:	Not available for Drum, FM-X and AN-X
+p3	20	2	0	2	-	1	Insertion Connection Type	E:Parallel|Ins A > B|Ins B > A	Parallel is not available for FM-X and AN-X
+p3	22	2	0	127	-	0	Insertion to Reverb Send Level	N:0:1:	Drum Part only.
+p3	24	2	0	127	-	0	Insertion to Variation Send Level	N:0:1:	Drum Part only.
+p3	26	2	46	182	-	54	3-band EQ Low Frequency	F:hz:50.1:2000	
+p3	28	2	32	96	-	64	3-band EQ Low Gain	N:-12:0.375:dB	
+p3	30	2	83	241	-	141	3-band EQ Mid Frequency	F:hz:139.7:10100	
+p3	32	2	32	96	-	64	3-band EQ Mid Gain	N:-12:0.375:dB	
+p3	34	2	0	31	-	0	3-band EQ Mid Q	N:0.7:0.30967742:	
+p3	36	2	131	255	-	231	3-band EQ High Frequency	F:hz:503.8:14000	
+p3	38	2	32	96	-	64	3-band EQ High Gain	N:-12:0.375:dB	
+p3	40	2	0	5	-	0	2-band EQ 1 Type	E:Thru|LPF|HPF|Low Shelf|High Shelf|Peak/Dip	
+p3	42	2	48	244	-	48	2-band EQ 1 Frequency	F:hz:63:18000	
+p3	44	2	40	88	-	64	2-band EQ 1 Gain	N:-12:0.5:dB	
+p3	46	2	1	120	-	1	2-band EQ 1 Q	N:0.1:0.1:	
+p3	48	2	0	5	-	0	2-band EQ 2 Type	E:Thru|LPF|HPF|Low Shelf|High Shelf|Peak/Dip	
+p3	50	2	48	244	-	48	2-band EQ 2 Frequency	F:hz:63:18000	
+p3	52	2	40	88	-	64	2-band EQ 2 Gain	N:-12:0.5:dB	
+p3	54	2	1	120	-	1	2-band EQ 2 Q	N:0.1:0.1:	
+p3	56	2	40	88	-	64	2-band EQ Output Level	N:-12:0.5:dB	
+p3	58	2	0	17	127	127	Insertion-A Side Chain Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|A/D|Master|127=Off	
+p3	60	2	0	17	127	127	Insertion-B Side Chain Part	E:Part 1|Part 2|Part 3|Part 4|Part 5|Part 6|Part 7|Part 8|Part 9|Part 10|Part 11|Part 12|Part 13|Part 14|Part 15|Part 16|A/D|Master|127=Off	
+insa	0	2	0	16383	-	0	Insertion-A Type	X	
+insa	2	2	0	16383	-	0	Insertion-A Preset Number	X	
+insa	4	2	0	16383	-	0	Insertion-A Parameter 1	X	
+insa	6	2	0	16383	-	0	Insertion-A Parameter 2	X	
+insa	8	2	0	16383	-	0	Insertion-A Parameter 3	X	
+insa	10	2	0	16383	-	0	Insertion-A Parameter 4	X	
+insa	12	2	0	16383	-	0	Insertion-A Parameter 5	X	
+insa	14	2	0	16383	-	0	Insertion-A Parameter 6	X	
+insa	16	2	0	16383	-	0	Insertion-A Parameter 7	X	
+insa	18	2	0	16383	-	0	Insertion-A Parameter 8	X	
+insa	20	2	0	16383	-	0	Insertion-A Parameter 9	X	
+insa	22	2	0	16383	-	0	Insertion-A Parameter 10	X	
+insa	24	2	0	16383	-	0	Insertion-A Parameter 11	X	
+insa	26	2	0	16383	-	0	Insertion-A Parameter 12	X	
+insa	28	2	0	16383	-	0	Insertion-A Parameter 13	X	
+insa	30	2	0	16383	-	0	Insertion-A Parameter 14	X	
+insa	32	2	0	16383	-	0	Insertion-A Parameter 15	X	
+insa	34	2	0	16383	-	0	Insertion-A Parameter 16	X	
+insa	36	2	0	16383	-	0	Insertion-A Parameter 17	X	
+insa	38	2	0	16383	-	0	Insertion-A Parameter 18	X	
+insa	40	2	0	16383	-	0	Insertion-A Parameter 19	X	
+insa	42	2	0	16383	-	0	Insertion-A Parameter 20	X	
+insa	44	2	0	16383	-	0	Insertion-A Parameter 21	X	
+insa	46	2	0	16383	-	0	Insertion-A Parameter 22	X	
+insa	48	2	0	16383	-	0	Insertion-A Parameter 23	X	
+insa	50	2	0	16383	-	0	Insertion-A Parameter 24	X	
+insb	0	2	0	16383	-	0	Insertion-B Type	X	
+insb	2	2	0	16383	-	0	Insertion-B Preset Number	X	
+insb	4	2	0	16383	-	0	Insertion-B Parameter 1	X	
+insb	6	2	0	16383	-	0	Insertion-B Parameter 2	X	
+insb	8	2	0	16383	-	0	Insertion-B Parameter 3	X	
+insb	10	2	0	16383	-	0	Insertion-B Parameter 4	X	
+insb	12	2	0	16383	-	0	Insertion-B Parameter 5	X	
+insb	14	2	0	16383	-	0	Insertion-B Parameter 6	X	
+insb	16	2	0	16383	-	0	Insertion-B Parameter 7	X	
+insb	18	2	0	16383	-	0	Insertion-B Parameter 8	X	
+insb	20	2	0	16383	-	0	Insertion-B Parameter 9	X	
+insb	22	2	0	16383	-	0	Insertion-B Parameter 10	X	
+insb	24	2	0	16383	-	0	Insertion-B Parameter 11	X	
+insb	26	2	0	16383	-	0	Insertion-B Parameter 12	X	
+insb	28	2	0	16383	-	0	Insertion-B Parameter 13	X	
+insb	30	2	0	16383	-	0	Insertion-B Parameter 14	X	
+insb	32	2	0	16383	-	0	Insertion-B Parameter 15	X	
+insb	34	2	0	16383	-	0	Insertion-B Parameter 16	X	
+insb	36	2	0	16383	-	0	Insertion-B Parameter 17	X	
+insb	38	2	0	16383	-	0	Insertion-B Parameter 18	X	
+insb	40	2	0	16383	-	0	Insertion-B Parameter 19	X	
+insb	42	2	0	16383	-	0	Insertion-B Parameter 20	X	
+insb	44	2	0	16383	-	0	Insertion-B Parameter 21	X	
+insb	46	2	0	16383	-	0	Insertion-B Parameter 22	X	
+insb	48	2	0	16383	-	0	Insertion-B Parameter 23	X	
+insb	50	2	0	16383	-	0	Insertion-B Parameter 24	X	
+arp	0	2	0	2	-	1	Arp Hold	E:Sync-Off|Off|On	
+arp	2	2	0	10	-	3	Arp Unit Multiply	E:50%|66%|75%|100%|133%|150%|200%|266%|300%|400%|common	
+arp	4	2	0	127	-	0	Arp Note Limit Low	K	
+arp	6	2	0	127	-	127	Arp Note Limit High	K	
+arp	8	2	1	127	-	1	Arp Velocity Limit Low	N:1:1:	
+arp	10	2	1	127	-	127	Arp Velocity Limit High	N:1:1:	
+arp	12	2	0	4	-	0	Arp Key Mode	E:Sort|Thru|Direct|Sort+Drct|Thru+Drct	
+arp	14	2	0	1	-	0	Arp Velocity Mode	E:Original|Thru	
+arp	16	2	0	1	-	1	Arp Change Timing	E:Real-time|Measure	
+arp	18	2	1	7	-	3	Arp Quantize Value	E:60|80|120|160|240|320|480	
+arp	20	2	0	100	-	0	Arp Quantize Strength	N:0:1:%	
+arp	22	2	0	200	-	100	Arp Velocity Rate	N:0:1:%	
+arp	24	2	0	200	-	100	Arp Gate Time Rate	N:0:1:%	
+arp	26	2	0	127	-	64	Arp Accent Velocity Threshold	E:0=Off|*	
+arp	28	2	61	67	-	64	Arp Octave Range	N:-3:1:	
+arp	30	2	54	74	-	64	Arp Output Octave Shift	N:-10:1:	
+arp	32	2	0	1	-	0	Arp Trigger Mode	E:Gate|Toggle	
+arp	34	2	0	127	-	64	Arp Random SFX Velocity Offset	N:-64:1:	
+arp	36	2	28	228	-	128	Arp 1 Velocity Rate Offset	N:-100:1:	
+arp	38	2	28	228	-	128	Arp 1 Gate Time Rate Offset	N:-100:1:	
+arp	40	2	28	228	-	128	Arp 2 Velocity Rate Offset	N:-100:1:	
+arp	42	2	28	228	-	128	Arp 2 Gate Time Rate Offset	N:-100:1:	
+arp	44	2	28	228	-	128	Arp 3 Velocity Rate Offset	N:-100:1:	
+arp	46	2	28	228	-	128	Arp 3 Gate Time Rate Offset	N:-100:1:	
+arp	48	2	28	228	-	128	Arp 4 Velocity Rate Offset	N:-100:1:	
+arp	50	2	28	228	-	128	Arp 4 Gate Time Rate Offset	N:-100:1:	
+arp	52	2	28	228	-	128	Arp 5 Velocity Rate Offset	N:-100:1:	
+arp	54	2	28	228	-	128	Arp 5 Gate Time Rate Offset	N:-100:1:	
+arp	56	2	28	228	-	128	Arp 6 Velocity Rate Offset	N:-100:1:	
+arp	58	2	28	228	-	128	Arp 6 Gate Time Rate Offset	N:-100:1:	
+arp	60	2	28	228	-	128	Arp 7 Velocity Rate Offset	N:-100:1:	
+arp	62	2	28	228	-	128	Arp 7 Gate Time Rate Offset	N:-100:1:	
+arp	64	2	28	228	-	128	Arp 8 Velocity Rate Offset	N:-100:1:	
+arp	66	2	28	228	-	128	Arp 8 Gate Time Rate Offset	N:-100:1:	
+arp	68	2	0	16383	-	0	Arp 1 Number	F:arp	
+arp	70	2	0	16383	-	0	Arp 2 Number	F:arp	
+arp	72	2	0	16383	-	0	Arp 3 Number	F:arp	
+arp	74	2	0	16383	-	0	Arp 4 Number	F:arp	
+arp	76	2	0	16383	-	0	Arp 5 Number	F:arp	
+arp	78	2	0	16383	-	0	Arp 6 Number	F:arp	
+arp	80	2	0	16383	-	0	Arp 7 Number	F:arp	
+arp	82	2	0	16383	-	0	Arp 8 Number	F:arp	
+arp	84	2	0	2048	-	0	Arp 1 Number Extra	I	
+arp	86	2	0	2048	-	0	Arp 2 Number Extra	I	
+arp	88	2	0	2048	-	0	Arp 3 Number Extra	I	
+arp	90	2	0	2048	-	0	Arp 4 Number Extra	I	
+arp	92	2	0	2048	-	0	Arp 5 Number Extra	I	
+arp	94	2	0	2048	-	0	Arp 6 Number Extra	I	
+arp	96	2	0	2048	-	0	Arp 7 Number Extra	I	
+arp	98	2	0	2048	-	0	Arp 8 Number Extra	I	
+lfo	0	2	0	5	-	0	LFO Phase	E:0|90|120|180|240|270	LFO-related parameters hereinafter are not available for Drum Part.
+lfo	2	2	0	12	-	0	LFO Wave	E:Triangle|Triangle+|Saw Up|Saw Down|Squ1/4|Squ1/3|Square|Squ2/3|Squ3/4|Trapezoid|S/H1|S/H2|User	
+lfo	4	2	0	63	-	32	LFO Speed	N:0:1:	This is available only when Tempo Sync is set to Off.
+lfo	6	2	5	24	-	11	LFO Tempo Speed	E:16th|8th/3|16th.|8th|4th/3|8th.|4th|2nd/3|4th.|2nd|Whole/3|2nd.|4thX4|4thX5|4thX6|4thX7|4thX8|4thX16|4thX32|4thX64	This is available only when Tempo Sync is set to On.
+lfo	8	2	0	127	-	0	LFO Delay Time	N:0:1:	
+lfo	10	2	0	127	-	0	LFO Fade In Time	N:0:1:	
+lfo	12	2	0	127	-	127	LFO Hold Time	E:127=Hold|*	
+lfo	14	2	0	127	-	64	LFO Fade Out Time	N:0:1:	
+lfo	16	2	0	2	-	2	LFO Key On Reset	E:Off|Each-On|1st-On	
+lfo	18	2	0	69	-	2	LFO Destination 1	D:lfo	
+lfo	20	2	0	127	-	0	LFO Depth 1	N:0:1:	
+lfo	22	2	0	69	-	4	LFO Destination 2	D:lfo	
+lfo	24	2	0	127	-	0	LFO Depth 2	N:0:1:	
+lfo	26	2	0	69	-	4	LFO Destination 3	D:lfo	
+lfo	28	2	0	127	-	0	LFO Depth 3	N:0:1:	
+lfo	30	2	0	6	-	6	User LFO Cycle	E:2 steps|3 steps|4steps|6 steps|8steps|12 steps|16 steps	
+lfo	32	2	0	3	-	0	User LFO Slope	E:Off|Up|Down|Up&Down	
+lfo	34	2	0	127	-	64	User LFO Step Value 1	N:-64:1:	
+lfo	36	2	0	127	-	64	User LFO Step Value 2	N:-64:1:	
+lfo	38	2	0	127	-	64	User LFO Step Value 3	N:-64:1:	
+lfo	40	2	0	127	-	64	User LFO Step Value 4	N:-64:1:	
+lfo	42	2	0	127	-	64	User LFO Step Value 5	N:-64:1:	
+lfo	44	2	0	127	-	64	User LFO Step Value 6	N:-64:1:	
+lfo	46	2	0	127	-	64	User LFO Step Value 7	N:-64:1:	
+lfo	48	2	0	127	-	64	User LFO Step Value 8	N:-64:1:	
+lfo	50	2	0	127	-	64	User LFO Step Value 9	N:-64:1:	
+lfo	52	2	0	127	-	64	User LFO Step Value 10	N:-64:1:	
+lfo	54	2	0	127	-	64	User LFO Step Value 11	N:-64:1:	
+lfo	56	2	0	127	-	64	User LFO Step Value 12	N:-64:1:	
+lfo	58	2	0	127	-	64	User LFO Step Value 13	N:-64:1:	
+lfo	60	2	0	127	-	64	User LFO Step Value 14	N:-64:1:	
+lfo	62	2	0	127	-	64	User LFO Step Value 15	N:-64:1:	
+lfo	64	2	0	127	-	64	User LFO Step Value 16	N:-64:1:	
+lfo	66	2	0	127	-	0	Part LFO Random Speed Depth	N:0:1:	This is available only when Tempo Sync is set to Off.
+zone	0	2	0	15	-	0	MIDI Transmit Channel	E:Ch 1|Ch 2|Ch 3|Ch 4|Ch 5|Ch 6|Ch 7|Ch 8|Ch 9|Ch 10|Ch 11|Ch 12|Ch 13|Ch 14|Ch 15|Ch 16	This is available only when Part Mode is set to External.
+zone	2	2	0	15	127	0	MIDI Tx/Rx Channel	E:Ch 1|Ch 2|Ch 3|Ch 4|Ch 5|Ch 6|Ch 7|Ch 8|Ch 9|Ch 10|Ch 11|Ch 12|Ch 13|Ch 14|Ch 15|Ch 16|127=Off	This is available only when Part Mode is set to Internal and Keyboard Control Switch is set to Off.
+zone	4	2	61	67	-	64	Zone Octave Shift	N:-3:1:	
+zone	6	2	53	75	-	64	Zone Transpose	N:-11:1:semi	
+zone	8	2	1	127	-	1	Zone Velocity Limit Low	N:1:1:	
+zone	10	2	1	127	-	127	Zone Velocity Limit High	N:1:1:	
+zone	12	2	0	127	-	0	Zone Note Limit Low	K	
+zone	14	2	0	127	-	127	Zone Note Limit High	K	
+zone	16	2	0	127	-	100	MIDI Volume	N:0:1:	
+zone	18	2	0	127	-	64	MIDI Pan	P	
+zone	20	2	0	127	-	0	MIDI Bank	N:0:1:	
+zone	22	2	0	127	-	0	MIDI Bank LSB	N:0:1:	
+zone	24	2	0	127	-	0	MIDI Program Number	N:1:1:	
+kbox	0	2	0	1	-	0	Key Controller Set 1 Switch	E:Off|On	
+kbox	2	2	1	58	-	1	Key Controller Set 1 Destination	D:key	
+kbox	4	2	0	25	-	0	Key Controller Set 1 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+kbox	6	2	0	31	-	0	Key Controller Set 1 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	8	2	0	127	-	5	Key Controller Set 1 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	10	2	0	127	-	0	Key Controller Set 1 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	12	2	0	1	-	0	Key Controller Set 1 Polarity	E:Unipolar|Bipolar	
+kbox	14	2	0	255	-	192	Key Controller Set 1 Ratio	N:-128:1:	
+kbox	16	2	0	1	-	0	Key Controller Set 2 Switch	E:Off|On	
+kbox	18	2	1	58	-	1	Key Controller Set 2 Destination	D:key	
+kbox	20	2	0	25	-	0	Key Controller Set 2 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+kbox	22	2	0	31	-	0	Key Controller Set 2 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	24	2	0	127	-	5	Key Controller Set 2 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	26	2	0	127	-	0	Key Controller Set 2 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	28	2	0	1	-	0	Key Controller Set 2 Polarity	E:Unipolar|Bipolar	
+kbox	30	2	0	255	-	192	Key Controller Set 2 Ratio	N:-128:1:	
+kbox	32	2	0	1	-	0	Key Controller Set 3 Switch	E:Off|On	
+kbox	34	2	1	58	-	1	Key Controller Set 3 Destination	D:key	
+kbox	36	2	0	25	-	0	Key Controller Set 3 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+kbox	38	2	0	31	-	0	Key Controller Set 3 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	40	2	0	127	-	5	Key Controller Set 3 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	42	2	0	127	-	0	Key Controller Set 3 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	44	2	0	1	-	0	Key Controller Set 3 Polarity	E:Unipolar|Bipolar	
+kbox	46	2	0	255	-	192	Key Controller Set 3 Ratio	N:-128:1:	
+kbox	48	2	0	1	-	0	Key Controller Set 4 Switch	E:Off|On	
+kbox	50	2	1	58	-	1	Key Controller Set 4 Destination	D:key	
+kbox	52	2	0	25	-	0	Key Controller Set 4 Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+kbox	54	2	0	31	-	0	Key Controller Set 4 Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+kbox	56	2	0	127	-	5	Key Controller Set 4 Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	58	2	0	127	-	0	Key Controller Set 4 Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+kbox	60	2	0	1	-	0	Key Controller Set 4 Polarity	E:Unipolar|Bipolar	
+kbox	62	2	0	255	-	192	Key Controller Set 4 Ratio	N:-128:1:	
+psc	0	2	0	1	-	0	Part Mute	E:Off|On	
+psc	2	2	0	127	-	100	Volume	N:0:1:	Available for Internal
+psc	4	2	1	127	-	64	Pan	P	Available for Internal
+psc	6	2	0	127	-	0	Reverb Send	N:0:1:	
+psc	8	2	0	127	-	0	Variation Send	N:0:1:	
+psc	10	2	0	127	-	127	Dry Level	N:0:1:	
+psc	12	2	0	127	-	64	Filter Cutoff Frequency	N:-64:1:	This is not available for FM-X or AN-X when "Scene Mixing / AEG Value Mode" is set to "Offset."
+psc	14	2	0	127	-	64	Filter Resonance/ Width	N:-64:1:	This is not available for FM-X or AN-X when "Scene Mixing / AEG Value Mode" is set to "Offset."
+psc	16	2	0	127	-	64	FEG Depth	N:-64:1:	This is not available for FM-X or AN-X when "Scene Mixing / AEG Value Mode" is set to "Offset."
+psc	18	2	0	127	-	64	AEG Attack Time	N:-64:1:	This is not available for AN-X when "Scene Mixing / AEG Value Mode" is set to "Offset."
+psc	20	2	0	127	-	64	AEG Decay Time	N:-64:1:	This is not available for AN-X when "Scene Mixing / AEG Value Mode" is set to "Offset."
+psc	22	2	0	127	-	64	AEG Sustain Level	N:-64:1:	This is not available for AN-X when "Scene Mixing / AEG Value Mode" is set to "Offset."
+psc	24	2	0	127	-	64	AEG Release Time	N:-64:1:	This is not available for AN-X when "Scene Mixing / AEG Value Mode" is set to "Offset."
+psc	26	2	0	1023	-	1023	FM-X Filter Cutoff Frequency	N:0:1:	This is available only for FM-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	28	2	0	127	-	10	FM-X Filter Resonance/Width	N:0:1:	This is available only for FM-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	30	2	0	127	-	104	FM-X FEG Depth	N:-64:1:	This is available only for FM-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	32	2	0	1023	-	1023	AN-X Filter Cutoff Frequency	F:hz:14.3:21172.5	This is available only for AN-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	34	2	0	255	-	0	AN-X Filter Resonance	N:-6:0.1875:dB	This is available only for AN-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	36	2	64	448	-	256	AN-X FEG Depth	N:-9600:50:cent	This is available only for AN-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	38	2	0	255	-	0	AN-X AEG Attack Time	F:time:1:62000	This is available only for AN-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	40	2	0	255	-	160	AN-X AEG Decay Time	F:time:1:62000	This is available only for AN-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	42	2	0	511	-	511	AN-X AEG Sustain Level	N:0:1:	This is available only for AN-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	44	2	0	255	-	160	AN-X AEG Release Time	F:time:1:62000	This is available only for AN-X when "Scene Mixing / AEG Value Mode" is set to "Absolute."
+psc	46	2	0	1	-	0	Keyboard Control Switch	E:Off|On	Fixed to "Off" for Part 9 or later.
+psc	48	2	8	248	-	128	Swing	N:-120:1:	
+psc	50	2	0	10	-	3	Arp Unit Multiply	E:50%|66%|75%|100%|133%|150%|200%|266%|300%|400%|common	
+psc	52	2	0	200	-	100	Arp Gate Time Rate	N:0:1:%	
+psc	54	2	0	200	-	100	Arp Velocity Rate	N:0:1:%	
+psc	56	2	1	255	-	128	Motion Seq Amplitude Part Offset	N:-127:1:	
+psc	58	2	14	114	-	64	Motion Seq Pulse Shape Part Offset	N:-100:2:	
+psc	60	2	1	255	-	128	Motion Seq Smoothness Part Offset	N:-127:1:	
+psc	62	2	0	127	-	0	Motion Seq Random	N:0:1:	
+psc	64	2	0	127	-	100	MIDI Volume	N:0:1:	Available for External
+psc	66	2	0	127	-	64	MIDI Pan	P	Available for External
+psc	68	2	0	127	-	0	Note Limit Low	K	Available for External
+psc	70	2	0	127	-	127	Note Limit High	K	Available for External
+psc	72	2	16	112	-	64	Note Shift	N:-48:1:semi	Available for External
+psc	74	2	0	127	-	0	Zone Note Limit Low	K	Available for External
+psc	76	2	0	127	-	127	Zone Note Limit High	K	Available for External
+psc	78	2	17	111	-	64	Zone Note Shift	N:-47:1:semi	Available for External
+pkname	0	1	32	126	0	32	Assignable Knob 1 Name 1	A	
+pkname	1	1	32	126	0	32	Assignable Knob 1 Name 2	A	
+pkname	2	1	32	126	0	32	Assignable Knob 1 Name 3	A	
+pkname	3	1	32	126	0	32	Assignable Knob 1 Name 4	A	
+pkname	4	1	32	126	0	32	Assignable Knob 1 Name 5	A	
+pkname	5	1	32	126	0	32	Assignable Knob 1 Name 6	A	
+pkname	6	1	32	126	0	32	Assignable Knob 1 Name 7	A	
+pkname	7	1	32	126	0	32	Assignable Knob 1 Name 8	A	
+pkname	8	1	32	126	0	32	Assignable Knob 1 Name 9	A	
+pkname	9	1	32	126	0	32	Assignable Knob 1 Name 10	A	
+pkname	10	1	32	126	0	32	Assignable Knob 1 Name 11	A	
+pkname	11	1	32	126	0	32	Assignable Knob 1 Name 12	A	
+pkname	12	1	32	126	0	32	Assignable Knob 1 Name 13	A	
+pkname	13	1	32	126	0	32	Assignable Knob 1 Name 14	A	
+pkname	14	1	32	126	0	32	Assignable Knob 1 Name 15	A	
+pkname	15	1	32	126	0	32	Assignable Knob 1 Name 16	A	
+pbox	0	2	0	1	-	0	Controller Set Switch	E:Off|On	
+pbox	2	2	0	39	-	1	Controller Set Source	D:src	
+pbox	4	2	1	413	-	1	Controller Set Destination	D:box	
+pbox	6	2	0	25	-	0	Controller Set Curve Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+pbox	8	2	0	31	-	0	Controller Set Curve Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+pbox	10	2	0	127	-	5	Controller Set Curve Parameter 1	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+pbox	12	2	0	127	-	0	Controller Set Curve Parameter 2	N:0:1:	Fixed to "0" except when Bank is set to Preset.
+pbox	14	2	0	1	-	0	Controller Set Polarity	E:Unipolar|Bipolar	
+pbox	16	2	0	255	-	192	Controller Set Ratio	N:-128:1:	
+l1	0	1	0	1	-	0	Lane Switch	E:Off|On	
+l1	1	1	0	1	-	1	Lane FX Receive	E:Off|On	
+l1	2	1	0	1	-	0	Lane Trigger Receive	E:Off|On	
+l1	3	1	0	1	-	1	Lane Loop	E:Off|On	
+l2	0	2	0	4	-	0	Lane Sync	E:Off|Tempo|Beat|Arp|Lane1	Lane 1 is not available for Lane 1.
+l2	2	2	0	127	-	63	Lane Speed	N:0:1:	This is available only when Sync is set to Off.
+l2	4	2	0	18	-	3	Lane Unit Multiply	E:50%|66%|75%|100%|133%|150%|200%|266%|300%|400%|600%|800%|1200%|1600%|2400%|3200%|6400%|Common|Arp	This is not available when Sync is set to Off.
+l2	6	2	0	2	-	0	Lane Key On Reset	E:Off|Each-On|1st-On	This is not available when Sync is set to Arp.
+l2	8	2	1	127	-	1	Lane Velocity Limit Low	N:1:1:	
+l2	10	2	1	127	-	127	Lane Velocity Limit High	N:1:1:	
+l2	12	2	0	127	-	0	Lane Key On Delay Time Length	N:0:1:	
+l2	14	2	0	32	-	0	Lane Key On Delay Step Length	N:0:1:	
+l2	16	2	0	127	-	0	Lane Fade In Time Length	N:0:1:	
+l2	18	2	0	32	-	0	Lane Fade In Step Length	N:0:1:	
+lseq	0	2	0	127	-	127	Lane Motion Seq Amplitude	N:0:1:	
+lseq	2	2	0	127	-	0	Lane Motion Seq Smoothness	N:0:1:	
+lseq	4	2	0	15	-	15	Lane Motion Seq Length	N:1:1:	
+lseq	6	2	0	1	-	0	Lane Motion Seq Polarity	E:Unipolar|Bipolar	
+lseq	8	2	1	7	-	3	Motion Seq Grid	E:60|80|120|160|240|320|480	
+lseq	10	2	0	15	-	0	Lane Motion Seq Loop Start	N:1:1:	This is not available when Loop is set to Off. Loop Start is less than or equal to Length.
+lseq	12	2	0	0	-	0	reserved	I	
+lseq	14	2	0	127	-	64	Lane Motion Seq Step 1 Value	N:0:1:	
+lseq	16	2	0	127	-	64	Lane Motion Seq Step 2 Value	N:0:1:	
+lseq	18	2	0	127	-	64	Lane Motion Seq Step 3 Value	N:0:1:	
+lseq	20	2	0	127	-	64	Lane Motion Seq Step 4 Value	N:0:1:	
+lseq	22	2	0	127	-	64	Lane Motion Seq Step 5 Value	N:0:1:	
+lseq	24	2	0	127	-	64	Lane Motion Seq Step 6 Value	N:0:1:	
+lseq	26	2	0	127	-	64	Lane Motion Seq Step 7 Value	N:0:1:	
+lseq	28	2	0	127	-	64	Lane Motion Seq Step 8 Value	N:0:1:	
+lseq	30	2	0	127	-	64	Lane Motion Seq Step 9 Value	N:0:1:	
+lseq	32	2	0	127	-	64	Lane Motion Seq Step 10 Value	N:0:1:	
+lseq	34	2	0	127	-	64	Lane Motion Seq Step 11 Value	N:0:1:	
+lseq	36	2	0	127	-	64	Lane Motion Seq Step 12 Value	N:0:1:	
+lseq	38	2	0	127	-	64	Lane Motion Seq Step 13 Value	N:0:1:	
+lseq	40	2	0	127	-	64	Lane Motion Seq Step 14 Value	N:0:1:	
+lseq	42	2	0	127	-	64	Lane Motion Seq Step 15 Value	N:0:1:	
+lseq	44	2	0	127	-	64	Lane Motion Seq Step 16 Value	N:0:1:	
+lseq	46	2	0	3	-	0	Lane Motion Seq Step 1 Type	E:A|B|Reverse A|Reverse B	
+lseq	48	2	0	3	-	0	Lane Motion Seq Step 2 Type	E:A|B|Reverse A|Reverse B	
+lseq	50	2	0	3	-	0	Lane Motion Seq Step 3 Type	E:A|B|Reverse A|Reverse B	
+lseq	52	2	0	3	-	0	Lane Motion Seq Step 4 Type	E:A|B|Reverse A|Reverse B	
+lseq	54	2	0	3	-	0	Lane Motion Seq Step 5 Type	E:A|B|Reverse A|Reverse B	
+lseq	56	2	0	3	-	0	Lane Motion Seq Step 6 Type	E:A|B|Reverse A|Reverse B	
+lseq	58	2	0	3	-	0	Lane Motion Seq Step 7 Type	E:A|B|Reverse A|Reverse B	
+lseq	60	2	0	3	-	0	Lane Motion Seq Step 8 Type	E:A|B|Reverse A|Reverse B	
+lseq	62	2	0	3	-	0	Lane Motion Seq Step 9 Type	E:A|B|Reverse A|Reverse B	
+lseq	64	2	0	3	-	0	Lane Motion Seq Step 10 Type	E:A|B|Reverse A|Reverse B	
+lseq	66	2	0	3	-	0	Lane Motion Seq Step 11 Type	E:A|B|Reverse A|Reverse B	
+lseq	68	2	0	3	-	0	Lane Motion Seq Step 12 Type	E:A|B|Reverse A|Reverse B	
+lseq	70	2	0	3	-	0	Lane Motion Seq Step 13 Type	E:A|B|Reverse A|Reverse B	
+lseq	72	2	0	3	-	0	Lane Motion Seq Step 14 Type	E:A|B|Reverse A|Reverse B	
+lseq	74	2	0	3	-	0	Lane Motion Seq Step 15 Type	E:A|B|Reverse A|Reverse B	
+lseq	76	2	0	3	-	0	Lane Motion Seq Step 16 Type	E:A|B|Reverse A|Reverse B	
+lseq	78	2	0	25	-	0	Lane Motion Seq Step Curve A Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+lseq	80	2	0	31	-	0	Lane Motion Seq Step Curve A Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+lseq	82	2	0	127	-	5	Lane Motion Seq Step Curve A Parameter 1	N:0:1:	
+lseq	84	2	0	127	-	0	Lane Motion Seq Step Curve A Parameter 2	N:0:1:	
+lseq	86	2	0	1	-	1	Lane Motion Seq Step Curve A Shape Control SW1	E:Off|On	
+lseq	88	2	0	1	-	0	Lane Motion Seq Step Curve A Shape Control SW2	E:Off|On	
+lseq	90	2	0	25	-	0	Lane Motion Seq Step Curve B Bank	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+lseq	92	2	0	31	-	0	Lane Motion Seq Step Curve B Type	E:Standard|Sigmoid|Threshold|Bell|Dogleg|FM|AM|M|Discrete Saw|Smooth Saw|Triangle|Square|Trapezoid|Tilt Sine|Bounce|Resonance|Sequence|Hold|User 19|User 20|User 21|User 22|User 23|User 24|User 25|User 26|User 27|User 28|User 29|User 30|User 31|User 32	
+lseq	94	2	0	127	-	5	Lane Motion Seq Step Curve B Parameter 1	N:0:1:	
+lseq	96	2	0	127	-	0	Lane Motion Seq Step Curve B Parameter 2	N:0:1:	
+lseq	98	2	0	1	-	1	Lane Motion Seq Step Curve B Shape Control SW1	E:Off|On	
+lseq	100	2	0	1	-	0	Lane Motion Seq Step Curve B Shape Control SW2	E:Off|On	
+e1	0	1	0	1	-	1	Element Switch	E:Off|On	
+e1	1	1	0	1	-	0	Key On Delay Tempo Sync Switch	E:Off|On	
+e1	2	1	0	1	-	0	Half Damper Switch	E:Off|On	
+e1	3	1	0	1	-	1	LFO Box1 Switch	E:Off|On	
+e1	4	1	0	1	-	1	LFO Box2 Switch	E:Off|On	
+e1	5	1	0	1	-	1	LFO Box3 Switch	E:Off|On	
+e1	6	1	0	1	-	1	LFO Speed Range	E:Normal|Extended	
+e1	7	1	0	1	-	1	Controller Set 1 Switch	E:Off|On	
+e1	8	1	0	1	-	1	Controller Set 2 Switch	E:Off|On	
+e1	9	1	0	1	-	1	Controller Set 3 Switch	E:Off|On	
+e1	10	1	0	1	-	1	Controller Set 4 Switch	E:Off|On	
+e1	11	1	0	1	-	1	Controller Set 5 Switch	E:Off|On	
+e1	12	1	0	1	-	1	Controller Set 6 Switch	E:Off|On	
+e1	13	1	0	1	-	1	Controller Set 7 Switch	E:Off|On	
+e1	14	1	0	1	-	1	Controller Set 8 Switch	E:Off|On	
+e1	15	1	0	1	-	1	Controller Set 9 Switch	E:Off|On	
+e1	16	1	0	1	-	1	Controller Set 10 Switch	E:Off|On	
+e1	17	1	0	1	-	1	Controller Set 11 Switch	E:Off|On	
+e1	18	1	0	1	-	1	Controller Set 12 Switch	E:Off|On	
+e1	19	1	0	1	-	1	Controller Set 13 Switch	E:Off|On	
+e1	20	1	0	1	-	1	Controller Set 14 Switch	E:Off|On	
+e1	21	1	0	1	-	1	Controller Set 15 Switch	E:Off|On	
+e1	22	1	0	1	-	1	Controller Set 16 Switch	E:Off|On	
+e1	23	1	0	1	-	1	Controller Set 17 Switch	E:Off|On	
+e1	24	1	0	1	-	1	Controller Set 18 Switch	E:Off|On	
+e1	25	1	0	1	-	1	Controller Set 19 Switch	E:Off|On	
+e1	26	1	0	1	-	1	Controller Set 20 Switch	E:Off|On	
+e1	27	1	0	1	-	1	Controller Set 21 Switch	E:Off|On	
+e1	28	1	0	1	-	1	Controller Set 22 Switch	E:Off|On	
+e1	29	1	0	1	-	1	Controller Set 23 Switch	E:Off|On	
+e1	30	1	0	1	-	1	Controller Set 24 Switch	E:Off|On	
+e1	31	1	0	1	-	1	Controller Set 25 Switch	E:Off|On	
+e1	32	1	0	1	-	1	Controller Set 26 Switch	E:Off|On	
+e1	33	1	0	1	-	1	Controller Set 27 Switch	E:Off|On	
+e1	34	1	0	1	-	1	Controller Set 28 Switch	E:Off|On	
+e1	35	1	0	1	-	1	Controller Set 29 Switch	E:Off|On	
+e1	36	1	0	1	-	1	Controller Set 30 Switch	E:Off|On	
+e1	37	1	0	1	-	1	Controller Set 31 Switch	E:Off|On	
+e1	38	1	0	1	-	1	Controller Set 32 Switch	E:Off|On	
+e1	39	1	0	1	-	1	Key Controller Set 1 Switch	E:Off|On	
+e1	40	1	0	1	-	1	Key Controller Set 2 Switch	E:Off|On	
+e1	41	1	0	1	-	1	Key Controller Set 3 Switch	E:Off|On	
+e1	42	1	0	1	-	1	Key Controller Set 4 Switch	E:Off|On	
+eosc	0	2	0	25	-	0	Wave Select	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+eosc	2	2	0	7	-	0	Element Group Number	N:1:1:	
+eosc	4	2	1	7620	-	6	Wave Number	N:1:1:	
+eosc	6	2	1	1	-	1	(reserved) Receive Note Off	I	Fixed to "on"
+eosc	8	2	1	1	-	1	(reserved) Key Assign	I	Fixed to "multi"
+eosc	10	2	0	0	-	0	(reserved) Alternate Group	I	Fixed to "off"
+eosc	12	2	1	127	-	64	Element Pan	P	
+eosc	14	2	0	127	-	0	Random Pan Depth	N:0:1:	
+eosc	16	2	0	127	-	64	Alternate Pan Depth	P	
+eosc	18	2	0	127	-	64	Scaling Pan Depth	N:-64:1:	
+eosc	20	2	0	7	-	0	XA Control	E:Normal|Legato|Key Off|Cycle|Random|A.SW Off|A.SW1 On|A.SW2 On	
+eosc	22	2	0	127	-	0	Note Limit Low	K	
+eosc	24	2	0	127	-	127	Note Limit High	K	
+eosc	26	2	1	127	-	1	Velocity Limit Low	N:1:1:	
+eosc	28	2	1	127	-	127	Velocity Limit High	N:1:1:	
+eosc	30	2	0	127	-	0	Velocity Cross Fade	N:0:1:	
+eosc	32	2	0	127	-	0	Key On Delay Time Length	N:0:1:	This is available only when Tempo Sync is set to Off.
+eosc	34	2	0	2	-	1	Element Connection Switch	E:Thru|InsA|InsB	
+eosc	36	2	0	0	-	0	(reserved) Output Select	I	Fixed to "stereo out"
+eosc	38	2	5	21	-	11	Key On Delay Note Length	E:16th|8th/3|16th.|8th|4th/3|8th.|4th|2nd/3|4th.|2nd|Whole/3|2nd.|4thX4|4thX5|4thX6|4thX7|4thX8	This is available only when Tempo Sync is set to On.
+eamp	0	2	0	127	-	127	Element Level	N:0:1:	
+eamp	2	2	0	127	-	64	Level Velocity Sensitivity	N:-64:1:	
+eamp	4	2	0	127	-	0	Level Velocity Offset	N:0:1:	
+eamp	6	2	0	4	-	3	Level Sensitivity Key Curve	N:0:1:	
+eamp	8	2	0	127	-	0	AEG Attack Time	N:0:1:	
+eamp	10	2	0	127	-	64	AEG Decay 1 Time	N:0:1:	
+eamp	12	2	0	127	-	64	AEG Decay 2 Time	N:0:1:	
+eamp	14	2	0	127	-	127	Half Damper Time	N:0:1:	
+eamp	16	2	0	127	-	50	AEG Release Time	N:0:1:	
+eamp	18	2	0	127	-	0	AEG Initial Level	N:0:1:	
+eamp	20	2	0	127	-	127	AEG Attack Level	N:0:1:	
+eamp	22	2	0	127	-	127	AEG Decay 1 Level	N:0:1:	
+eamp	24	2	0	127	-	127	AEG Decay 2 Level	N:0:1:	
+eamp	26	2	0	4	-	4	AEG Time Velocity Segment	E:Attack|Atk+Dcy|Decay|Atk+Rls|All	
+eamp	28	2	0	127	-	64	AEG Time Velocity Sensitivity	N:-64:1:	
+eamp	30	2	0	127	-	64	AEG Time Key Follow Sensitivity	N:-64:1:	
+eamp	32	2	0	127	-	24	AEG Time Key Follow Center Note	K	
+eamp	34	2	0	124	-	36	Level Scaling Break Point 1	K	BP1<BP 2<BP3< BP4
+eamp	36	2	1	125	-	48	Level Scaling Break Point 2	K	BP1<BP 2<BP3< BP4
+eamp	38	2	2	126	-	60	Level Scaling Break Point 3	K	BP1<BP 2<BP3< BP4
+eamp	40	2	3	127	-	72	Level Scaling Break Point 4	K	BP1<BP 2<BP3< BP4
+eamp	42	2	0	255	-	128	Level Scaling Offset 1	N:-128:1:	
+eamp	44	2	0	255	-	128	Level Scaling Offset 2	N:-128:1:	
+eamp	46	2	0	255	-	128	Level Scaling Offset 3	N:-128:1:	
+eamp	48	2	0	255	-	128	Level Scaling Offset 4	N:-128:1:	
+eamp	50	2	0	127	-	64	Level Key Follow Sensitivity	N:-64:1:	
+eamp	52	2	0	127	-	64	AEG Time Key Follow Sensitivity Release Adjustment	N:0:1:	
+epit	0	2	16	112	-	64	Coarse Tune	N:-48:1:	
+epit	2	2	0	127	-	64	Fine Tune	N:-64:1:	
+epit	4	2	0	127	-	64	Pitch Velocity Sensitivity	N:-64:1:	
+epit	6	2	0	127	-	0	Random Pitch Depth	N:0:1:	
+epit	8	2	0	127	-	96	Pitch Key Follow Sensitivity	N:-200:3.125:%	
+epit	10	2	0	127	-	60	Pitch Key Follow Sensitivity Center Note	K	
+epit	12	2	0	127	-	64	Fine Tune Key Follow Scaling Sensitivity	N:-64:1:	
+epit	14	2	0	127	-	0	PEG Hold Time	N:0:1:	
+epit	16	2	0	127	-	40	PEG Attack Time	N:0:1:	
+epit	18	2	0	127	-	64	PEG Decay 1 Time	N:0:1:	
+epit	20	2	0	127	-	64	PEG Decay 2 Time	N:0:1:	
+epit	22	2	0	127	-	64	PEG Release Time	N:0:1:	
+epit	24	2	0	255	-	128	PEG Hold Level	N:-128:1:	
+epit	26	2	0	255	-	128	PEG Attack Level	N:-128:1:	
+epit	28	2	0	255	-	128	PEG Decay 1 Level	N:-128:1:	
+epit	30	2	0	255	-	128	PEG Decay 2 Level	N:-128:1:	
+epit	32	2	0	255	-	128	PEG Release Level	N:-128:1:	
+epit	34	2	0	127	-	84	PEG Depth	N:-64:1:	
+epit	36	2	0	4	-	4	PEG Time Velocity Sensitivity Segment	E:Attack|Atk+Dcy|Decay|Atk+Rls|All	
+epit	38	2	0	127	-	64	PEG Time Velocity Sensitivity	N:-64:1:	
+epit	40	2	0	127	-	64	PEG Depth Velocity Sensitivity	N:-64:1:	
+epit	42	2	0	4	-	2	PEG Depth Velocity Sensitivity Curve	N:0:1:	
+epit	44	2	0	127	-	64	PEG Time Key Follow Sensitivity	N:-64:1:	
+epit	46	2	0	127	-	60	PEG Time Key Follow Sensitivity Center Note	K	
+eflt	0	2	0	21	-	4	Filter Type	F:flt	
+eflt	2	2	0	1023	-	640	Filter Cutoff Frequency	N:0:1:	
+eflt	4	2	0	127	-	64	Filter Cutoff Velocity Sensitivity	N:-64:1:	
+eflt	6	2	0	127	-	0	Filter Resonance/ Width	N:0:1:	Not available for LPF6+HP F12.
+eflt	8	2	0	127	-	64	Filter Resonance Velocity Sensitivity	N:-64:1:	
+eflt	10	2	0	1023	-	0	HPF Cutoff Frequency	N:0:1:	
+eflt	12	2	0	255	-	128	Distance	N:-128:1:	This is available when Filter Type is set to Dual.
+eflt	14	2	0	255	-	230	Filter Gain	N:0:1:	
+eflt	16	2	0	127	-	0	FEG Hold Time	N:0:1:	
+eflt	18	2	0	127	-	0	FEG Attack Time	N:0:1:	
+eflt	20	2	0	127	-	64	FEG Decay 1 Time	N:0:1:	
+eflt	22	2	0	127	-	64	FEG Decay 2 Time	N:0:1:	
+eflt	24	2	0	127	-	80	FEG Release Time	N:0:1:	
+eflt	26	2	0	255	-	128	FEG Hold Level	N:-128:1:	
+eflt	28	2	0	255	-	255	FEG Attack Level	N:-128:1:	
+eflt	30	2	0	255	-	255	FEG Decay 1 Level	N:-128:1:	
+eflt	32	2	0	255	-	255	FEG Decay 2 Level	N:-128:1:	
+eflt	34	2	0	255	-	128	FEG Release Level	N:-128:1:	
+eflt	36	2	0	127	-	104	FEG Depth	N:-64:1:	
+eflt	38	2	0	4	-	4	FEG Time Velocity Sensitivity Segment	E:Attack|Atk+Dcy|Decay|Atk+Rls|All	
+eflt	40	2	0	127	-	64	FEG Time Velocity Sensitivity	N:-64:1:	
+eflt	42	2	0	127	-	64	FEG Depth Velocity Sensitivity	N:-64:1:	
+eflt	44	2	0	4	-	2	FEG Depth Velocity Sensitivity Curve	N:0:1:	
+eflt	46	2	0	127	-	64	FEG Time Key Follow Sensitivity	N:-64:1:	
+eflt	48	2	0	127	-	24	FEG Time Key Follow Sensitivity Center Note	K	
+eflt	50	2	0	124	-	36	Filter Cutoff Scaling Break Point 1	K	BP1<BP 2<BP3< BP4
+eflt	52	2	1	125	-	48	Filter Cutoff Scaling Break Point 2	K	BP1<BP 2<BP3< BP4
+eflt	54	2	2	126	-	60	Filter Cutoff Scaling Break Point 3	K	BP1<BP 2<BP3< BP4
+eflt	56	2	3	127	-	72	Filter Cutoff Scaling Break Point 4	K	BP1<BP 2<BP3< BP4
+eflt	58	2	0	255	-	128	Filter Cutoff Scaling Offset 1	N:-128:1:	
+eflt	60	2	0	255	-	128	Filter Cutoff Scaling Offset 2	N:-128:1:	
+eflt	62	2	0	255	-	128	Filter Cutoff Scaling Offset 3	N:-128:1:	
+eflt	64	2	0	255	-	128	Filter Cutoff Scaling Offset 4	N:-128:1:	
+eflt	66	2	0	127	-	74	Filter Cutoff Key Follow Sensitivity	N:-200:3.125:%	
+eflt	68	2	0	127	-	64	HPF Cutoff Key Follow Sensitivity	N:-200:3.125:%	
+eflt	70	2	0	5	-	0	EQ Type	E:2-band|P.EQ|Boost6|Boost12|Boost18|Thru	
+eflt	72	2	0	31	-	0	EQ Q	N:0.7:0.30967742:	This is available only when P.EQ is selected for EQ Type.
+eflt	74	2	46	251	-	54	EQ 1 Frequency	F:hz:50.1:2000	This is available only when 2-band or P.EQ is selected for EQ Type.
+eflt	76	2	32	96	-	64	EQ 1 Gain	N:-12:0.375:dB	
+eflt	78	2	131	241	-	231	EQ 2 Frequency	F:hz:503.8:10100	This is available only when 2-band is selected for EQ Type.
+eflt	80	2	32	96	-	64	EQ 2 Gain	N:-12:0.375:dB	
+eflt	82	2	0	2	-	1	LFO Wave	E:Saw|Triangle|Square	
+eflt	84	2	0	1	-	1	LFO Key On Reset	E:Off|On	
+eflt	86	2	0	127	-	0	LFO Delay Time	N:0:1:	
+eflt	88	2	0	63	-	38	LFO Speed	N:0:1:	This is available only when LFO Speed Range is set to Normal.
+eflt	90	2	0	127	-	0	LFO Amplitude Modulation Depth	N:0:1:	
+eflt	92	2	0	127	-	0	LFO Pitch Modulation Depth	N:0:1:	
+eflt	94	2	0	127	-	0	LFO Filter Modulation Depth	N:0:1:	
+eflt	96	2	0	127	-	0	LFO Fade In Time	N:0:1:	
+eflt	98	2	0	5	-	0	Part LFO Phase Offset	E:+0|+90|+120|+180|+240|+270	
+eflt	100	2	0	127	-	127	Part LFO Destination 1 Depth Ratio	N:0:1:	
+eflt	102	2	0	127	-	127	Part LFO Destination 2 Depth Ratio	N:0:1:	
+eflt	104	2	0	127	-	127	Part LFO Destination 3 Depth Ratio	N:0:1:	
+eflt	106	2	0	415	-	60	LFO Extended Speed	N:0:1:	This is available only when LFO Speed Range is set to Extended
+dk	0	2	0	1	-	1	Drum Key Switch	E:Off|On	
+dk	2	2	0	25	-	0	Wave Select	E:Preset|User|Lib 1|Lib 2|Lib 3|Lib 4|Lib 5|Lib 6|Lib 7|Lib 8|Lib 9|Lib 10|Lib 11|Lib 12|Lib 13|Lib 14|Lib 15|Lib 16|Lib 17|Lib 18|Lib 19|Lib 20|Lib 21|Lib 22|Lib 23|Lib 24	
+dk	4	2	0	1	-	0	Receive Note Off	E:Off|On	
+dk	6	2	0	1	-	1	Key Assign Mode	E:Single|Multi	
+dk	8	2	0	127	-	0	Alternate Group	E:0=Off|*	
+dk	10	2	1	7620	-	5148	Wave Number	N:1:1:	
+dk	12	2	1	127	-	64	Pan	P	
+dk	14	2	0	127	-	0	Random Pan Depth	N:0:1:	
+dk	16	2	0	127	-	64	Alternate Pan Depth	P	
+dk	18	2	0	127	-	90	Drum Key Reverb Send Level	N:0:1:	
+dk	20	2	0	127	-	0	Drum Key Variation Send Level	N:0:1:	
+dk	22	2	0	2	-	0	Drum Key Connection Switch	E:Thru|InsA|InsB	
+dk	24	2	0	95	-	0	Drum Key Output Select	E:0=Main L&R|8=Off|9=USB 1&2|10=USB 3&4|11=USB 5&6|12=USB 7&8|66=USB 1|67=USB 2|68=USB 3|69=USB 4|70=USB 5|71=USB 6|72=USB 7|73=USB 8|125=Off|127=Drum	
+dk	26	2	0	127	-	127	Drum Key Level	N:0:1:	
+dk	28	2	0	127	-	64	Level Velocity Sensitivity	N:-64:1:	
+dk	30	2	0	127	-	0	AEG Attack Time	N:0:1:	
+dk	32	2	0	127	-	96	AEG Decay 1 Time	N:0:1:	
+dk	34	2	0	127	-	80	AEG Decay 2 Time	E:127=Hold|*	
+dk	36	2	0	127	-	127	AEG Decay 1 Level	N:0:1:	
+dk	38	2	16	112	-	64	Coarse Tune	N:-48:1:	
+dk	40	2	0	127	-	64	Fine Tune	N:-64:1:	
+dk	42	2	0	127	-	64	Pitch Velocity Sensitivity	N:-64:1:	
+dk	44	2	0	1023	-	1023	LPF Cutoff Frequency	N:0:1:	
+dk	46	2	0	127	-	64	LPF Cutoff Velocity Sensitivity	N:-64:1:	
+dk	48	2	0	127	-	0	LPF Resonance	N:0:1:	
+dk	50	2	0	1023	-	0	HPF Cutoff Frequency	N:0:1:	
+dk	52	2	0	5	-	0	EQ Type	E:2 Band|P.EQ|Boost6|Boost12|Boost18|Thru	
+dk	54	2	0	31	-	0	EQ Q	N:0.7:0.30967742:	
+dk	56	2	46	251	-	54	EQ 1 Frequency	F:hz:50.1:2000	This is available only when 2-band or P.EQ is selected for EQ Type.
+dk	58	2	32	96	-	64	EQ 1 Gain	N:-12:0.375:dB	
+dk	60	2	131	241	-	231	EQ 2 Frequency	F:hz:503.8:10100	This is available only when 2-band is selected for EQ Type.
+dk	62	2	32	96	-	64	EQ 2 Gain	N:-12:0.375:dB	
+fm	0	2	0	127	-	0	Random Pan Depth	N:0:1:	
+fm	2	2	0	127	-	64	Alternate Pan Depth	P	
+fm	4	2	0	127	-	64	Scaling Pan Depth	N:-64:1:	
+fm	6	2	0	127	-	0	Key On Delay Time Length	N:0:1:	This is available only when Tempo Sync is set to Off.
+fm	8	2	0	1	-	0	Key On Delay Tempo Sync Switch	E:Off|On	
+fm	10	2	5	21	-	14	Key On Delay Note Length	E:16th|8th/3|16th.|8th|4th/3|8th.|4th|2nd/3|4th.|2nd|Whole/3|2nd.|4thX4|4thX5|4thX6|4thX7|4thX8	This is available only when Tempo Sync is set to On.
+fm	12	2	0	127	-	64	Pitch Velocity Sensitivity	N:-64:1:	
+fm	14	2	0	127	-	0	Random Pitch Depth	N:0:1:	
+fm	16	2	0	127	-	96	Pitch Key Follow Sensitivity	N:-200:3.125:%	
+fm	18	2	0	127	-	60	Pitch Key Follow Sensitivity Center Note	K	
+fm	20	2	0	100	-	50	PEG Initial Level	N:-50:1:	
+fm	22	2	0	100	-	50	PEG Attack Level	N:-50:1:	
+fm	24	2	0	100	-	50	PEG Decay 1 Level	N:-50:1:	
+fm	26	2	0	100	-	50	PEG Decay 2 Level	N:-50:1:	
+fm	28	2	0	100	-	50	PEG Release Level	N:-50:1:	
+fm	30	2	0	99	-	0	PEG Attack Time	N:0:1:	
+fm	32	2	0	99	-	0	PEG Decay 1 Time	N:0:1:	
+fm	34	2	0	99	-	0	PEG Decay 2 Time	N:0:1:	
+fm	36	2	0	99	-	0	PEG Release Time	N:0:1:	
+fm	38	2	0	7	-	0	PEG Depth Velocity Sensitivity	N:0:1:	
+fm	40	2	0	3	-	0	PEG Depth	E:8 oct|2 oct|1 oct|0.5 oct	
+fm	42	2	0	7	-	0	PEG Time Key Follow Sensitivity	N:0:1:	
+fm	44	2	0	5	-	0	2nd LFO Wave	E:Triangle|Saw Down|Saw Up|Square|Sine|S/H	
+fm	46	2	0	99	-	30	2nd LFO Speed	N:0:1:	This is available only when LFO Speed Range is set to Normal.
+fm	48	2	0	3	-	0	2nd LFO Phase	E:0 deg|90 deg|180 deg|270 deg	
+fm	50	2	0	99	-	0	2nd LFO Delay Time	N:0:1:	
+fm	52	2	0	1	-	0	2nd LFO Key On Reset	E:Off|On	
+fm	54	2	0	99	-	0	2nd LFO Pitch Modulation Depth	N:0:1:	
+fm	56	2	0	99	-	0	2nd LFO Amplitude Modulation Depth	N:0:1:	
+fm	58	2	0	99	-	0	2nd LFO Filter Modulation Depth	N:0:1:	
+fm	60	2	0	87	-	68	Algorithm Number	N:1:1:	
+fm	62	2	0	7	-	0	Feedback Level	N:0:1:	
+fm	64	2	0	1	-	1	LFO Speed Range	E:Normal|Extended	
+fm	66	2	0	415	-	60	LFO Extended Speed	N:0:1:	This is available only when LFO Speed Range is set to Extended.
+fm	68	2	29	227	-	128	FM Depth	N:-99:1:	
+fm	70	2	29	227	-	128	FM Harmonics	N:-99:1:	
+fm	72	2	29	227	-	128	FM Attack	N:-99:1:	
+fm	74	2	29	227	-	128	FM Decay	N:-99:1:	
+fm	76	2	29	227	-	128	FM Sustain	N:-99:1:	
+fm	78	2	29	227	-	128	FM Release	N:-99:1:	
+fm	80	2	29	227	-	128	FM Texture	N:-99:1:	
+fflt	0	2	0	21	-	21	Filter Type	F:flt	
+fflt	2	2	0	1023	-	1023	Filter Cutoff Frequency	N:0:1:	
+fflt	4	2	0	127	-	64	Filter Cutoff Velocity Sensitivity	N:-64:1:	
+fflt	6	2	0	127	-	10	Filter Resonance/ Width	N:0:1:	Not available for LPF6+HPF 12.
+fflt	8	2	0	127	-	64	Filter Resonance Velocity Sensitivity	N:-64:1:	
+fflt	10	2	0	1023	-	0	HPF Cutoff Frequency	N:0:1:	
+fflt	12	2	0	255	-	128	Distance	N:-128:1:	This is available when Filter Type is set to Dual.
+fflt	14	2	0	255	-	255	Filter Gain	N:0:1:	
+fflt	16	2	0	127	-	0	FEG Hold Time	N:0:1:	
+fflt	18	2	0	127	-	0	FEG Attack Time	N:0:1:	
+fflt	20	2	0	127	-	0	FEG Decay 1 Time	N:0:1:	
+fflt	22	2	0	127	-	0	FEG Decay 2 Time	N:0:1:	
+fflt	24	2	0	127	-	0	FEG Release Time	N:0:1:	
+fflt	26	2	0	255	-	128	FEG Hold Level	N:-128:1:	
+fflt	28	2	0	255	-	128	FEG Attack Level	N:-128:1:	
+fflt	30	2	0	255	-	128	FEG Decay 1 Level	N:-128:1:	
+fflt	32	2	0	255	-	128	FEG Decay 2 Level	N:-128:1:	
+fflt	34	2	0	255	-	128	FEG Release Level	N:-128:1:	
+fflt	36	2	0	127	-	104	FEG Depth	N:-64:1:	
+fflt	38	2	0	4	-	4	FEG Time Velocity Sensitivity Segment	E:Attack|Atk+Dcy|Decay|Atk+Rls|All	
+fflt	40	2	0	127	-	64	FEG Time Velocity Sensitivity	N:-64:1:	
+fflt	42	2	0	127	-	64	FEG Depth Velocity Sensitivity	N:-64:1:	
+fflt	44	2	0	4	-	2	FEG Depth Velocity Sensitivity Curve	N:0:1:	
+fflt	46	2	0	127	-	64	FEG Time Key Follow Sensitivity	N:-64:1:	
+fflt	48	2	0	127	-	24	FEG Time Key Follow Sensitivity Center Note	K	
+fflt	50	2	0	127	-	74	Filter Cutoff Key Follow Sensitivity	N:-200:3.125:%	
+fflt	52	2	0	124	-	36	Filter Cutoff Scaling Break Point 1	K	BP1<BP2 <BP3<BP 4
+fflt	54	2	1	125	-	48	Filter Cutoff Scaling Break Point 2	K	BP1<BP2 <BP3<BP 4
+fflt	56	2	2	126	-	60	Filter Cutoff Scaling Break Point 3	K	BP1<BP2 <BP3<BP 4
+fflt	58	2	3	127	-	72	Filter Cutoff Scaling Break Point 4	K	BP1<BP2 <BP3<BP 4
+fflt	60	2	0	255	-	128	Filter Cutoff Scaling Offset 1	N:-128:1:	
+fflt	62	2	0	255	-	128	Filter Cutoff Scaling Offset 2	N:-128:1:	
+fflt	64	2	0	255	-	128	Filter Cutoff Scaling Offset 3	N:-128:1:	
+fflt	66	2	0	255	-	128	Filter Cutoff Scaling Offset 4	N:-128:1:	
+fflt	68	2	0	127	-	64	HPF Cutoff Key Follow Sensitivity	N:-200:3.125:%	
+fsw	0	1	0	1	-	1	Controller Set 1 Switch	E:Off|On	
+fsw	1	1	0	1	-	1	Controller Set 2 Switch	E:Off|On	
+fsw	2	1	0	1	-	1	Controller Set 3 Switch	E:Off|On	
+fsw	3	1	0	1	-	1	Controller Set 4 Switch	E:Off|On	
+fsw	4	1	0	1	-	1	Controller Set 5 Switch	E:Off|On	
+fsw	5	1	0	1	-	1	Controller Set 6 Switch	E:Off|On	
+fsw	6	1	0	1	-	1	Controller Set 7 Switch	E:Off|On	
+fsw	7	1	0	1	-	1	Controller Set 8 Switch	E:Off|On	
+fsw	8	1	0	1	-	1	Controller Set 9 Switch	E:Off|On	
+fsw	9	1	0	1	-	1	Controller Set 10 Switch	E:Off|On	
+fsw	10	1	0	1	-	1	Controller Set 11 Switch	E:Off|On	
+fsw	11	1	0	1	-	1	Controller Set 12 Switch	E:Off|On	
+fsw	12	1	0	1	-	1	Controller Set 13 Switch	E:Off|On	
+fsw	13	1	0	1	-	1	Controller Set 14 Switch	E:Off|On	
+fsw	14	1	0	1	-	1	Controller Set 15 Switch	E:Off|On	
+fsw	15	1	0	1	-	1	Controller Set 16 Switch	E:Off|On	
+fsw	16	1	0	1	-	1	Controller Set 17 Switch	E:Off|On	
+fsw	17	1	0	1	-	1	Controller Set 18 Switch	E:Off|On	
+fsw	18	1	0	1	-	1	Controller Set 19 Switch	E:Off|On	
+fsw	19	1	0	1	-	1	Controller Set 20 Switch	E:Off|On	
+fsw	20	1	0	1	-	1	Controller Set 21 Switch	E:Off|On	
+fsw	21	1	0	1	-	1	Controller Set 22 Switch	E:Off|On	
+fsw	22	1	0	1	-	1	Controller Set 23 Switch	E:Off|On	
+fsw	23	1	0	1	-	1	Controller Set 24 Switch	E:Off|On	
+fsw	24	1	0	1	-	1	Controller Set 25 Switch	E:Off|On	
+fsw	25	1	0	1	-	1	Controller Set 26 Switch	E:Off|On	
+fsw	26	1	0	1	-	1	Controller Set 27 Switch	E:Off|On	
+fsw	27	1	0	1	-	1	Controller Set 28 Switch	E:Off|On	
+fsw	28	1	0	1	-	1	Controller Set 29 Switch	E:Off|On	
+fsw	29	1	0	1	-	1	Controller Set 30 Switch	E:Off|On	
+fsw	30	1	0	1	-	1	Controller Set 31 Switch	E:Off|On	
+fsw	31	1	0	1	-	1	Controller Set 32 Switch	E:Off|On	
+fsw	32	1	0	1	-	1	Operator Key Controller Set 1 Switch	E:Off|On	
+fsw	33	1	0	1	-	1	Operator Key Controller Set 2 Switch	E:Off|On	
+fsw	34	1	0	1	-	1	Operator Key Controller Set 3 Switch	E:Off|On	
+fsw	35	1	0	1	-	1	Operator Key Controller Set 4 Switch	E:Off|On	
+fsw	36	1	0	1	-	1	LFO Box 1 Switch	E:Off|On	
+fsw	37	1	0	1	-	1	LFO Box 2 Switch	E:Off|On	
+fsw	38	1	0	1	-	1	LFO Box 3 Switch	E:Off|On	
+fop	0	2	0	1	-	1	Oscillator Key On Reset	E:Off|On	
+fop	2	2	0	1	-	0	Oscillator Frequency Mode	E:Ratio|Fixed	
+fop	4	2	0	31	-	1	Tune Coarse	N:0:1:	
+fop	6	2	0	127	-	0	Tune Fine	N:0:1:	
+fop	8	2	0	30	-	15	Detune	N:-15:1:	
+fop	10	2	0	99	-	0	Pitch Key Follow Sensitivity	N:0:1:	This is available when Oscillator Mode is set to Fixed.
+fop	12	2	0	14	-	7	Pitch Velocity Sensitivity	N:-7:1:	
+fop	14	2	0	6	-	0	Spectral Form	E:Sine|All 1|All2|Odd 1|Odd 2|Res 1|Res 2	
+fop	16	2	0	7	-	0	Spectral Skirt	N:0:1:	
+fop	18	2	0	99	-	0	Spectral Resonance	N:0:1:	
+fop	20	2	0	100	-	50	PEG Initial Level	N:-50:1:	
+fop	22	2	0	100	-	50	PEG Attack Level	N:-50:1:	
+fop	24	2	0	99	-	0	PEG Attack Time	N:0:1:	
+fop	26	2	0	99	-	0	PEG Decay Time	N:0:1:	
+fop	28	2	0	99	-	99	AEG Attack Level	N:0:1:	
+fop	30	2	0	99	-	99	AEG Decay 1 Level	N:0:1:	
+fop	32	2	0	99	-	99	AEG Decay 2 Level	N:0:1:	
+fop	34	2	0	99	-	0	AEG Release (Hold) Level	N:0:1:	
+fop	36	2	0	99	-	0	AEG Attack Time	N:0:1:	
+fop	38	2	0	99	-	0	AEG Decay 1 Time	N:0:1:	
+fop	40	2	0	99	-	0	AEG Decay 2 Time	N:0:1:	
+fop	42	2	0	99	-	40	AEG Release Time	N:0:1:	
+fop	44	2	0	99	-	0	AEG Hold Time	N:0:1:	
+fop	46	2	0	7	-	0	AEG Time Key Follow Sensitivity	N:0:1:	
+fop	48	2	0	99	-	0	Operator Level	N:0:1:	When Operator number is "7," the initial value is 00 55.
+fop	50	2	0	99	-	39	Level Scaling Break Point	F:fmkey	
+fop	52	2	0	99	-	0	Level Scaling Low Depth	N:0:1:	
+fop	54	2	0	99	-	0	Level Scaling High Depth	N:0:1:	
+fop	56	2	0	3	-	0	Level Scaling Low Curve	E:-Linear|-Exp|+Exp|+Linear	
+fop	58	2	0	3	-	0	Level Scaling High Curve	E:-Linear|-Exp|+Exp|+Linear	
+fop	60	2	0	14	-	7	Level Velocity Sensitivity	N:-7:1:	
+fop	62	2	0	7	-	3	2nd LFO Pitch Modulation Depth Offset	N:0:1:	
+fop	64	2	0	7	-	3	2nd LFO Amplitude Modulation Depth Offset	N:0:1:	
+fop	66	2	0	14	-	7	Pitch Controller Sensitivity	N:-7:1:	
+fop	68	2	0	14	-	7	Level Controller Sensitivity	N:-7:1:	
+fop	70	2	0	127	-	127	Part LFO Destination 1 Depth Ratio	N:0:1:	
+fop	72	2	0	127	-	127	Part LFO Destination 2 Depth Ratio	N:0:1:	
+fop	74	2	0	127	-	127	Part LFO Destination 3 Depth Ratio	N:0:1:	
+fop2	0	2	0	3199	-	0	Operator Ratio	I	
+fop2	2	2	0	2815	-	0	Operator Frequency	I	
+an	0	2	0	127	-	0	Random Pan Depth	N:0:1:	
+an	2	2	0	127	-	64	Alternate Pan Depth	P	
+an	4	2	0	127	-	64	Scaling Pan Depth	N:-64:1:	
+an	6	2	0	127	-	0	Key On Delay Time Length	N:0:1:	
+an	8	2	0	1	-	0	Key On Delay Tempo Sync Switch	E:Off|On	
+an	10	2	5	21	-	14	Key On Delay Note Length	E:16th|8th/3|16th.|8th|4th/3|8th.|4th|2nd/3|4th.|2nd|Whole/3|2nd.|4thX4|4thX5|4thX6|4thX7|4thX8	
+an	12	2	0	2	-	0	Unison	E:Off|2|4	
+an	14	2	0	15	-	0	Unison Detune	N:0:1:	
+an	16	2	0	15	-	0	Unison Spread	N:0:1:	
+an	18	2	1	1	-	1	reserved	I	
+an	20	2	0	3	-	0	OSC Reset	E:Off|Phase|Tune|Full	
+an	22	2	0	127	-	64	Voltage Drift	N:0:1:	
+an	24	2	0	200	-	100	Ageing	N:-100:1:	
+an	26	2	0	255	-	0	Pitch EG Attack Time	N:0:1:	
+an	28	2	0	255	-	160	Pitch EG Decay Time	N:0:1:	
+an	30	2	0	511	-	0	Pitch EG Sustain Level	N:0:1:	
+an	32	2	0	255	-	115	Pitch EG Release Time	N:0:1:	
+an	34	2	1	511	-	256	Pitch EG Time Velocity Sensitivity	N:-255:1:	
+an	36	2	0	4	-	2	Pitch LFO Wave	E:Saw|Square|Triangle|Sine|Random	
+an	38	2	0	415	-	208	Pitch LFO Speed	N:0:1:	
+an	40	2	0	1	-	0	Pitch LFO Key On Reset	E:Off|On	
+an	42	2	0	15	-	0	Pitch LFO Phase	E:0|30|45|60|90|120|135|150|180|210|225|240|270|300|315|330	
+an	44	2	0	127	-	0	Pitch LFO Delay Time	N:0:1:	
+an	46	2	0	214	-	0	Pitch LFO Fade In Time	N:0:1:	
+an	48	2	0	127	-	64	Noise Generator Tone	N:0:1:	
+an	50	2	0	1	-	0	Noise Generator Out Select	E:Filter|Amp	
+an	52	2	0	511	-	0	Noise Generator Out Level	N:0:1:	
+an	54	2	1	511	-	256	Noise Generator Out Level Velocity Sensitivity	N:-255:1:	
+an	56	2	0	255	-	0	Filter Cutoff EG Attack Time	N:0:1:	
+an	58	2	0	255	-	160	Filter Cutoff EG Decay Time	N:0:1:	
+an	60	2	0	511	-	0	Filter Cutoff EG Sustain Level	N:0:1:	
+an	62	2	0	255	-	160	Filter Cutoff EG Release Time	N:0:1:	
+an	64	2	1	511	-	256	Filter Cutoff EG Time Velocity Sensitivity	N:-255:1:	
+an	66	2	0	4	-	2	Filter Cutoff LFO Wave	E:Saw|Square|Triangle|Sine|Random	
+an	68	2	0	415	-	208	Filter Cutoff LFO Speed	N:0:1:	
+an	70	2	0	1	-	0	Filter Cutoff LFO Key On Reset	E:Off|On	
+an	72	2	0	15	-	0	Filter Cutoff LFO Phase	E:0|30|45|60|90|120|135|150|180|210|225|240|270|300|315|330	
+an	74	2	0	127	-	0	Filter Cutoff LFO Delay Time	N:0:1:	
+an	76	2	0	214	-	0	Filter Cutoff LFO Fade In Time	N:0:1:	
+an	78	2	0	511	-	431	Amplitude Level	N:0:1:	
+an	80	2	1	511	-	256	Amplitude Level Velocity Sensitivity	N:-255:1:	
+an	82	2	1	255	-	128	Amplitude Level LFO Depth	N:-127:1:	
+an	84	2	0	127	-	0	Amplitude Level Key Follow	N:0:1:	
+an	86	2	0	80	-	0	Amplitude Saturator Drive	N:0.0:0.75:dB	
+an	88	2	0	255	-	0	Amplitude EG Attack Time	N:0:1:	
+an	90	2	0	255	-	160	Amplitude EG Decay Time	N:0:1:	
+an	92	2	0	511	-	511	Amplitude EG Sustain Level	N:0:1:	
+an	94	2	0	255	-	115	Amplitude EG Release Time	N:0:1:	
+an	96	2	1	511	-	256	Amplitude EG Time Velocity Sensitivity	N:-255:1:	
+an	98	2	0	4	-	2	Amplitude LFO Wave	E:Saw|Square|Triangle|Sine|Random	
+an	100	2	0	415	-	208	Amplitude LFO Speed	N:0:1:	
+an	102	2	0	1	-	0	Amplitude LFO Key On Reset	E:Off|On	
+an	104	2	0	15	-	0	Amplitude LFO Phase	E:0|30|45|60|90|120|135|150|180|210|225|240|270|300|315|330	
+an	106	2	0	127	-	0	Amplitude LFO Delay Time	N:0:1:	
+an	108	2	0	214	-	0	Amplitude LFO Fade In Time	N:0:1:	
+aosw	0	1	0	1	-	1	Oscillator Controller Set 1 Switch	E:Off|On	
+aosw	1	1	0	1	-	1	Oscillator Controller Set 2 Switch	E:Off|On	
+aosw	2	1	0	1	-	1	Oscillator Controller Set 3 Switch	E:Off|On	
+aosw	3	1	0	1	-	1	Oscillator Controller Set 4 Switch	E:Off|On	
+aosw	4	1	0	1	-	1	Oscillator Controller Set 5 Switch	E:Off|On	
+aosw	5	1	0	1	-	1	Oscillator Controller Set 6 Switch	E:Off|On	
+aosw	6	1	0	1	-	1	Oscillator Controller Set 7 Switch	E:Off|On	
+aosw	7	1	0	1	-	1	Oscillator Controller Set 8 Switch	E:Off|On	
+aosw	8	1	0	1	-	1	Oscillator Controller Set 9 Switch	E:Off|On	
+aosw	9	1	0	1	-	1	Oscillator Controller Set 10 Switch	E:Off|On	
+aosw	10	1	0	1	-	1	Oscillator Controller Set 11 Switch	E:Off|On	
+aosw	11	1	0	1	-	1	Oscillator Controller Set 12 Switch	E:Off|On	
+aosw	12	1	0	1	-	1	Oscillator Controller Set 13 Switch	E:Off|On	
+aosw	13	1	0	1	-	1	Oscillator Controller Set 14 Switch	E:Off|On	
+aosw	14	1	0	1	-	1	Oscillator Controller Set 15 Switch	E:Off|On	
+aosw	15	1	0	1	-	1	Oscillator Controller Set 16 Switch	E:Off|On	
+aosw	16	1	0	1	-	1	Oscillator Controller Set 17 Switch	E:Off|On	
+aosw	17	1	0	1	-	1	Oscillator Controller Set 18 Switch	E:Off|On	
+aosw	18	1	0	1	-	1	Oscillator Controller Set 19 Switch	E:Off|On	
+aosw	19	1	0	1	-	1	Oscillator Controller Set 20 Switch	E:Off|On	
+aosw	20	1	0	1	-	1	Oscillator Controller Set 21 Switch	E:Off|On	
+aosw	21	1	0	1	-	1	Oscillator Controller Set 22 Switch	E:Off|On	
+aosw	22	1	0	1	-	1	Oscillator Controller Set 23 Switch	E:Off|On	
+aosw	23	1	0	1	-	1	Oscillator Controller Set 24 Switch	E:Off|On	
+aosw	24	1	0	1	-	1	Oscillator Controller Set 25 Switch	E:Off|On	
+aosw	25	1	0	1	-	1	Oscillator Controller Set 26 Switch	E:Off|On	
+aosw	26	1	0	1	-	1	Oscillator Controller Set 27 Switch	E:Off|On	
+aosw	27	1	0	1	-	1	Oscillator Controller Set 28 Switch	E:Off|On	
+aosw	28	1	0	1	-	1	Oscillator Controller Set 29 Switch	E:Off|On	
+aosw	29	1	0	1	-	1	Oscillator Controller Set 30 Switch	E:Off|On	
+aosw	30	1	0	1	-	1	Oscillator Controller Set 31 Switch	E:Off|On	
+aosw	31	1	0	1	-	1	Oscillator Controller Set 32 Switch	E:Off|On	
+aosw	32	1	0	1	-	1	Oscillator Key Controller Set 1 Switch	E:Off|On	
+aosw	33	1	0	1	-	1	Oscillator Key Controller Set 2 Switch	E:Off|On	
+aosw	34	1	0	1	-	1	Oscillator Key Controller Set 3 Switch	E:Off|On	
+aosw	35	1	0	1	-	1	Oscillator Key Controller Set 4 Switch	E:Off|On	
+aosw	36	1	0	1	-	1	LFO Box 1 Switch	E:Off|On	
+aosw	37	1	0	1	-	1	LFO Box 2 Switch	E:Off|On	
+aosw	38	1	0	1	-	1	LFO Box 3 Switch	E:Off|On	
+aosc	0	2	0	4	-	0	Oscillator Wave	E:Saw1|Saw2|Square|Triangle|Sine	
+aosc	2	2	0	6	-	3	Oscillator Octave	E:64'|32'|16'|8'|4'|2'|1'	
+aosc	4	2	0	1008	-	504	Oscillator Pitch	N:-1200:2.3809524:	
+aosc	6	2	0	494	-	247	Oscillator Pitch EG Depth	N:-4800:19.433198:	
+aosc	8	2	1	511	-	256	Oscillator Pitch EG Depth Velocity Sensitivity	N:-255:1:	
+aosc	10	2	0	494	-	247	Oscillator Pitch LFO Depth	N:-4800:19.433198:	
+aosc	12	2	0	192	-	0	Oscillator Self Sync Pitch	N:0:25:cent	
+aosc	14	2	1	511	-	256	Oscillator Self Sync Pitch Velocity Sensitivity	N:-255:1:	
+aosc	16	2	64	448	-	256	Oscillator Self Sync EG Depth	N:-4800:25:cent	
+aosc	18	2	64	448	-	256	Oscillator Self Sync LFO Depth	N:-4800:25:cent	
+aosc	20	2	0	255	-	128	Oscillator Pulse Width	F:pw	
+aosc	22	2	1	511	-	256	Oscillator Pulse Width Velocity Sensitivity	N:-255:1:	
+aosc	24	2	1	255	-	128	Oscillator Pulse Width EG Depth	N:-127:1:	
+aosc	26	2	1	255	-	128	Oscillator Pulse Width LFO Depth	N:-127:1:	
+aosc	28	2	0	255	-	0	Oscillator Wave Shaper	N:0:1:	This is not available when Wave is set to Square.
+aosc	30	2	1	511	-	256	Oscillator Wave Shaper Velocity Sensitivity	N:-255:1:	This is not available when Wave is set to Square.
+aosc	32	2	1	255	-	128	Oscillator Wave Shaper EG Depth	N:-127:1:	This is not available when Wave is set to Square.
+aosc	34	2	1	255	-	128	Oscillator Wave Shaper LFO Depth	N:-127:1:	This is not available when Wave is set to Square.
+aosc	36	2	0	255	-	0	Oscillator FM Level	N:0:1:	Not available for OSC3
+aosc	38	2	1	511	-	256	Oscillator FM Level Velocity Sensitivity	N:-255:1:	Not available for OSC3
+aosc	40	2	0	255	-	0	Oscillator Ring Level	N:0:1:	Not available for OSC3
+aosc	42	2	1	511	-	256	Oscillator Ring Level Velocity Sensitivity	N:-255:1:	Not available for OSC3
+aosc	44	2	0	1	-	0	Oscillator Out Select	E:Filter|Amp	
+aosc	46	2	0	1	-	0	Oscillator Out Invert Enable	E:Off|On	
+aosc	48	2	0	511	-	511	Oscillator Out Level	N:0:1:	
+aosc	50	2	1	511	-	256	Oscillator Out Level Velocity Sensitivity	N:-255:1:	
+aosc	52	2	0	255	-	0	Oscillator EG Attack Time	N:0:1:	
+aosc	54	2	0	255	-	160	Oscillator EG Decay Time	N:0:1:	
+aosc	56	2	0	511	-	0	Oscillator EG Sustain Level	N:0:1:	
+aosc	58	2	0	255	-	160	Oscillator EG Release Time	N:0:1:	
+aosc	60	2	0	4	-	2	Oscillator LFO Wave	E:Saw|Square|Triangle|Sine|Random	
+aosc	62	2	0	415	-	208	Oscillator LFO Speed	N:0:1:	
+aosc	64	2	0	1	-	0	Oscillator LFO Key On Reset	E:Off|On	
+aosc	66	2	0	15	-	0	Oscillator LFO Phase	E:0|30|45|60|90|120|135|150|180|210|225|240|270|300|315|330	
+aosc	68	2	0	127	-	0	Oscillator LFO Delay Time	N:0:1:	
+aosc	70	2	0	214	-	0	Oscillator LFO Fade In Time	N:0:1:	
+aosc	72	2	0	127	-	127	Part LFO Destination 1 Depth Ratio	N:0:1:	
+aosc	74	2	0	127	-	127	Part LFO Destination 2 Depth Ratio	N:0:1:	
+aosc	76	2	0	127	-	127	Part LFO Destination 3 Depth Ratio	N:0:1:	
+afsw	0	1	0	1	-	1	Filter Controller Box1 Switch	E:Off|On	
+afsw	1	1	0	1	-	1	Filter Controller Box2 Switch	E:Off|On	
+afsw	2	1	0	1	-	1	Filter Controller Box3 Switch	E:Off|On	
+afsw	3	1	0	1	-	1	Filter Controller Box4 Switch	E:Off|On	
+afsw	4	1	0	1	-	1	Filter Controller Box5 Switch	E:Off|On	
+afsw	5	1	0	1	-	1	Filter Controller Box6 Switch	E:Off|On	
+afsw	6	1	0	1	-	1	Filter Controller Box7 Switch	E:Off|On	
+afsw	7	1	0	1	-	1	Filter Controller Box8 Switch	E:Off|On	
+afsw	8	1	0	1	-	1	Filter Controller Box9 Switch	E:Off|On	
+afsw	9	1	0	1	-	1	Filter Controller Box10 Switch	E:Off|On	
+afsw	10	1	0	1	-	1	Filter Controller Box11 Switch	E:Off|On	
+afsw	11	1	0	1	-	1	Filter Controller Box12 Switch	E:Off|On	
+afsw	12	1	0	1	-	1	Filter Controller Box13 Switch	E:Off|On	
+afsw	13	1	0	1	-	1	Filter Controller Box14 Switch	E:Off|On	
+afsw	14	1	0	1	-	1	Filter Controller Box15 Switch	E:Off|On	
+afsw	15	1	0	1	-	1	Filter Controller Box16 Switch	E:Off|On	
+afsw	16	1	0	1	-	1	Filter Controller Box17 Switch	E:Off|On	
+afsw	17	1	0	1	-	1	Filter Controller Box18 Switch	E:Off|On	
+afsw	18	1	0	1	-	1	Filter Controller Box19 Switch	E:Off|On	
+afsw	19	1	0	1	-	1	Filter Controller Box20 Switch	E:Off|On	
+afsw	20	1	0	1	-	1	Filter Controller Box21 Switch	E:Off|On	
+afsw	21	1	0	1	-	1	Filter Controller Box22 Switch	E:Off|On	
+afsw	22	1	0	1	-	1	Filter Controller Box23 Switch	E:Off|On	
+afsw	23	1	0	1	-	1	Filter Controller Box24 Switch	E:Off|On	
+afsw	24	1	0	1	-	1	Filter Controller Box25 Switch	E:Off|On	
+afsw	25	1	0	1	-	1	Filter Controller Box26 Switch	E:Off|On	
+afsw	26	1	0	1	-	1	Filter Controller Box27 Switch	E:Off|On	
+afsw	27	1	0	1	-	1	Filter Controller Box28 Switch	E:Off|On	
+afsw	28	1	0	1	-	1	Filter Controller Box29 Switch	E:Off|On	
+afsw	29	1	0	1	-	1	Filter Controller Box30 Switch	E:Off|On	
+afsw	30	1	0	1	-	1	Filter Controller Box31 Switch	E:Off|On	
+afsw	31	1	0	1	-	1	Filter Controller Box32 Switch	E:Off|On	
+afsw	32	1	0	1	-	1	Filter Key Controller Box1 Switch	E:Off|On	
+afsw	33	1	0	1	-	1	Filter Key Controller Box2 Switch	E:Off|On	
+afsw	34	1	0	1	-	1	Filter Key Controller Box3 Switch	E:Off|On	
+afsw	35	1	0	1	-	1	Filter Key Controller Box4 Switch	E:Off|On	
+afsw	36	1	0	1	-	1	LFO Box 1 Switch	E:Off|On	
+afsw	37	1	0	1	-	1	LFO Box 2 Switch	E:Off|On	
+afsw	38	1	0	1	-	1	LFO Box 3 Switch	E:Off|On	
+aflt	0	2	0	10	-	1	Filter Type	E:Thru|LPF24|LPF18|LPF12|LPF6|HPF24|HPF18|HPF12|HPF6|BPF12|BPF6	
+aflt	2	2	0	1023	-	1023	Filter Cutoff	N:0:1:	
+aflt	4	2	1	511	-	256	Filter Cutoff Velocity Sensitivity	N:-255:1:	
+aflt	6	2	64	448	-	256	Filter Cutoff EG Depth	N:-9600:50:cent	
+aflt	8	2	1	511	-	256	Filter Cutoff EG Depth Velocity Sensitivity	N:-255:1:	
+aflt	10	2	64	448	-	256	Filter Cutoff LFO Depth	N:-9600:50:cent	
+aflt	12	2	0	5	-	0	Filter Cutoff Key Follow	E:Off|1/3|1/2|2/3|1|2 [oct]	
+aflt	14	2	0	255	-	0	Filter Resonance	N:0:1:	Not available for LPF6 and HPF6.
+aflt	16	2	1	511	-	256	Filter Resonance Velocity Sensitivity	N:-255:1:	Not available for LPF6 and HPF6.
+aflt	18	2	0	80	-	0	Filter Saturator Drive	N:0.0:0.75:dB	
+aflt	20	2	1	511	-	256	Filter Saturator Drive Velocity Sensitivity	N:-255:1:	
+aflt	22	2	32	96	-	64	Filter Out Level	N:-12:0.375:dB	
+aflt	24	2	0	127	-	127	Part LFO Destination 1 Depth Ratio	N:0:1:	
+aflt	26	2	0	127	-	127	Part LFO Destination 2 Depth Ratio	N:0:1:	
+aflt	28	2	0	127	-	127	Part LFO Destination 3 Depth Ratio	N:0:1:	
+afold	0	2	0	255	-	0	Modifier Wave Folder	N:0:1:	
+afold	2	2	1	511	-	256	Modifier Wave Folder Velocity Sensitivity	N:-255:1:	
+afold	4	2	1	255	-	128	Modifier Wave Folder EG Depth	N:-127:1:	
+afold	6	2	1	255	-	128	Modifier Wave Folder LFO Depth	N:-127:1:	
+afold	8	2	0	255	-	128	Modifier Wave Folder Texture	N:0:1:	
+afold	10	2	0	1	-	1	Modifier Wave Folder Type	E:Soft|Hard	
+afold	12	2	0	255	-	0	Modifier EG Attack Time	N:0:1:	
+afold	14	2	0	255	-	160	Modifier EG Decay Time	N:0:1:	
+afold	16	2	0	511	-	0	Modifier EG Sustain Level	N:0:1:	
+afold	18	2	0	255	-	160	Modifier EG Release Time	N:0:1:	
+afold	20	2	1	511	-	256	Modifier EG Time Velocity Sensitivity	N:-255:1:	
+afold	22	2	0	4	-	2	Modifier LFO Wave	E:Saw|Square|Triangle|Sine|Random	
+afold	24	2	0	415	-	208	Modifier LFO Speed	N:0:1:	
+afold	26	2	0	1	-	0	Modifier LFO Key On Reset	E:OFF|ON	
+afold	28	2	0	15	-	0	Modifier LFO Phase	E:0|30|45|60|90|120|135|150|180|210|225|240|270|300|315|330	
+afold	30	2	0	127	-	0	Modifier LFO Delay Time	N:0:1:	
+afold	32	2	0	214	-	0	Modifier LFO Fade In Time	N:0:1:	
+an2	0	2	1	511	-	256	Oscillator 1 Ring / FM	F:ringfm	
+an2	2	2	1	511	-	256	Oscillator 2 Ring / FM	F:ringfm	

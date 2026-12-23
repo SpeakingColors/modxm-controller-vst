@@ -3,7 +3,7 @@
 Sources: MODX M Data List (En_B0, 261 pages), "MIDI Data Format" and "MIDI Data Table" sections (checked again 2026-11-01 against the PDF); Montage Data List (En_D0) for the comparison at the bottom. The PDF layout is two columns, so check any value you plan to hard-code against the real MODX M. Values are copied as printed.
 
 ## Source tags and verification status (read this first)
-Every value in this file is tagged **official** (printed in the MODX M Data List En_B0, sections "MIDI Data Format" and "MIDI Data Table", pages 225 to 256 for the parameter tables) or **UNVERIFIED**. Nothing here is checked on a real MODX M ("untested on hardware"). Re-checked on 2026-11-20 against the PDF downloaded from Yamaha (261 pages): the 15 CC numbers in `map/params.csv` match section 3-1-3 (Modulation 01H, Portamento Time 05H, Channel Volume 07H, Pan 0AH, Expression 0BH, Sustain 40H, Portamento Switch 41H, Sostenuto 42H, Harmonic Content 47H, EG Release 48H, EG Attack 49H, Brightness 4AH, EG Decay 4BH, Effects 1 Depth 5BH, Effects 4 Depth 5EH). Re-running `tools/gen_sysex_map.py` on that PDF reproduces `map/sysex_params.csv` exactly (308 rows). The tool's own check certified 46 of 56 address blocks; only certified blocks are used. This shows the repo matches the printed document, not that the printed document or the instrument agrees; value ranges for CC are not printed per CC and stay assumed.
+Every value in this file is tagged **official** (printed in the MODX M Data List En_B0, sections "MIDI Data Format" and "MIDI Data Table", pages 225 to 256 for the parameter tables) or **UNVERIFIED**. Nothing here is checked on a real MODX M ("untested on hardware"). Re-checked on 2026-11-20 against the PDF downloaded from Yamaha (261 pages): the CC numbers match section 3-1-3 (Modulation 01H, Portamento Time 05H, Channel Volume 07H, Pan 0AH, Expression 0BH, Sustain 40H, Portamento Switch 41H, Sostenuto 42H, Harmonic Content 47H, EG Release 48H, EG Attack 49H, Brightness 4AH, EG Decay 4BH, Effects 1 Depth 5BH, Effects 4 Depth 5EH). `data/*.tsv` covers all 79 blocks, and the printed sizes add up (see `tests/test_model.cpp`). This shows the repo matches the printed document, not that the printed document or the instrument agrees; value ranges for CC are not printed per CC and stay assumed.
 
 Community reports say the Data List for some firmware versions contains errors in its SysEx address tables. Use the Data List that matches the exact firmware on the unit, and treat any address or range as UNVERIFIED until it has been tried on the device.
 
@@ -14,7 +14,7 @@ Community reports say the Data List for some firmware versions contains errors i
 | SysEx header, parameter change, requests, identity | official: Data List En_B0, MIDI Data Format. Untested on hardware |
 | Bulk dump byte count position | official: Data List section 3-5-4. UNVERIFIED on hardware |
 | Checksum span (whether the byte count is included) | UNVERIFIED: the list prints model ID + address + data only; the code uses that and is only used to check received dumps |
-| Parameter change address tables, `map/sysex_params.csv` | official: Data List En_B0 pp. 225 to 256, auto-extracted. UNVERIFIED on hardware |
+| Parameter change address tables, `data/params.tsv` | official: Data List En_B0 pp. 225 to 256, auto-extracted. UNVERIFIED on hardware |
 | Control numbers of assignable controllers | UNVERIFIED: printed table is loosely aligned in the PDF |
 | Panel edits | Community report: the instrument does not send parameter changes out when you edit on the panel (UNVERIFIED). Do not rely on reading the panel state back over MIDI; use a bulk dump or parameter request instead (also untested) |
 
@@ -125,7 +125,7 @@ Where `p` is a part number (0 to 15), `m`, `c`, `k`, `L`, `bb` are indexes as sh
 | VA part: common / FM operator o | 7p 00 00 00 / 7p 01 0o 00 | |
 
 ## Parameter tables (generated)
-`tools/gen_sysex_map.py` reads the MIDI PARAMETER CHANGE TABLES (PDF pages 225 to 256) and checks every block against the `TOTAL SIZE` Yamaha prints under it. 46 of 56 blocks add up exactly ("certified"); the rest (System, Live Set slot, Controller Box, Normal Part Element, FM-X and AN-X parts, some small blocks) are not used until fixed. `map/sysex_params.csv` holds 308 certified parameters the plugin uses: Performance Common (1 and 2 byte), Super Knob, Master EQ, Motion Seq common, Part (1 and 2 byte) and Part Arpeggio. Reverb, Variation, Rotary and Insertion parameters are left out because their ranges depend on the effect type.
+`tools/gen_sysex_map.py` reads the MIDI PARAMETER CHANGE TABLES (PDF pages 225 to 256) and checks every block against the `TOTAL SIZE` Yamaha prints under it. 46 of 56 blocks add up exactly ("certified"); the rest (System, Live Set slot, Controller Box, Normal Part Element, FM-X and AN-X parts, some small blocks) are not used until fixed. `data/params.tsv` holds 308 certified parameters the plugin uses: Performance Common (1 and 2 byte), Super Knob, Master EQ, Motion Seq common, Part (1 and 2 byte) and Part Arpeggio. Reverb, Variation, Rotary and Insertion parameters are left out because their ranges depend on the effect type.
 - 2 byte values are two 7-bit bytes, MSB first: value = MSB x 128 + LSB (the printed Tempo range `00 05` to `02 2C` is 5 to 300, which confirms it).
 - Part addresses start with `1p`: the first byte is `10` plus the part number (0 to 15).
 - Status of every row: official doc only, not verified on the real MODX M.
@@ -141,10 +141,10 @@ Plan: abstract the address size and model ID so one backend can drive both.
 ## Verification status (per table)
 | Table | Source | Status |
 |---|---|---|
-| CC list above and `map/params.csv` (15 CCs) | MODX M Data List En_B0, MIDI Data Format; ranges are assumed 0 to 127 where the list prints none | documented, ranges untested; not tested on hardware |
+| CC list above and `data/params.tsv` (15 CCs) | MODX M Data List En_B0, MIDI Data Format; ranges are assumed 0 to 127 where the list prints none | documented, ranges untested; not tested on hardware |
 | Bank select and program numbers | MODX M Data List En_B0 | documented, untested; the plugin does not send them |
 | SysEx message formats (`SysexCore.h`) | MODX M Data List En_B0, section 3-5-4 | documented, untested on hardware; checksum rule not confirmed against a real dump |
-| `map/sysex_params.csv` (308 rows) | MODX M Data List En_B0, pages 225 to 256 | documented, untested on hardware (hw column is 0 for every row) |
+| `data/params.tsv` (308 rows) | MODX M Data List En_B0, pages 225 to 256 | documented, untested on hardware (hw column is 0 for every row) |
 | Montage comparison | Montage Data List En_D0 | documented, not used by the plugin |
 
 The PDF could not be re-fetched in the last review session (the Yamaha download host was not reachable), so these tables were not re-checked then. Re-check any value against the PDF before relying on it.

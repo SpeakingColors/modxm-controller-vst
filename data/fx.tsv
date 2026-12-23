@@ -1,0 +1,1415 @@
+T	0	---	No Effect	RV-----	0
+T	0	---	Thru	--ABDO-	0
+T	131	REVERB	HD Hall	R------	0
+P	1	Reverb Time	0	69	T:4
+P	2	Room Size	0	4	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	High Damp Frequency	34	60	T:3
+P	6	High Ratio	0	10	N:0:0.1:
+P	13	EQ Low Frequency	1	34	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	59	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Large Hall|Medium Hall|Bright Hall|Warm|Small
+T	128	REVERB	REV-X Hall	R------	0
+P	1	Reverb Time	0	69	T:23
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	6	Room Size	0	31	N:0:1:
+P	7	High Ratio	1	10	N:0.1:0.1:
+P	8	Low Ratio	1	14	N:0.1:0.1:
+P	9	Decay	0	63	N:0:1:
+S	Basic|Small Hall|Clean|Church|Bright Hall
+T	129	REVERB	R3 Hall	R------	0
+P	1	Reverb Time	0	69	T:4
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	11	Reverb Delay	0	127	T:5
+P	12	Density	0	4	N:0:1:
+P	13	ER/Rev Balance	1	127	F:bal:E:R
+P	14	Feedback High Damp	1	10	N:0.1:0.1:
+P	15	Feedback Level	1	127	N:-63:1:
+S	Basic|Large Hall|Backstage|Ballad|Light
+T	130	REVERB	SPX Hall	RVABD--	0
+P	1	Reverb Time	0	69	T:4
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	63	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Reverb Delay	0	63	T:5
+P	12	Density	0	4	N:0:1:
+P	13	ER/Rev Balance	1	127	F:bal:E:R
+P	14	Feedback High Damp	1	10	N:0.1:0.1:
+P	15	Feedback Level	1	127	N:-63:1:
+S	Basic|Large Hall|Backstage|Light|Gymnasium
+T	147	REVERB	HD Room	R------	0
+P	1	Reverb Time	0	69	T:4
+P	2	Room Size	0	4	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	High Damp Frequency	34	60	T:3
+P	6	High Ratio	0	10	N:0:0.1:
+P	13	EQ Low Frequency	1	34	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	59	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Small|Medium|Large|Presence|Warm|Open
+T	144	REVERB	REV-X Room	R------	0
+P	1	Reverb Time	0	69	T:24
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	6	Room Size	0	31	N:0:1:
+P	7	High Ratio	1	10	N:0.1:0.1:
+P	8	Low Ratio	1	14	N:0.1:0.1:
+P	9	Decay	0	63	N:0:1:
+S	Basic|Basement|Garage|Bedroom
+T	145	REVERB	R3 Room	R------	0
+P	1	Reverb Time	0	69	T:4
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	11	Reverb Delay	0	127	T:5
+P	12	Density	0	4	N:0:1:
+P	13	ER/Rev Balance	1	127	F:bal:E:R
+P	14	Feedback High Damp	1	10	N:0.1:0.1:
+P	15	Feedback Level	1	127	N:-63:1:
+S	Basic|Open|Wide|Tight
+T	146	REVERB	SPX Room	RVABD--	0
+P	1	Reverb Time	0	69	T:4
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	63	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Reverb Delay	0	63	T:5
+P	12	Density	0	4	N:0:1:
+P	13	ER/Rev Balance	1	127	F:bal:E:R
+P	14	Feedback High Damp	1	10	N:0.1:0.1:
+P	15	Feedback Level	1	127	N:-63:1:
+S	Basic|Open|Wide|Tight
+T	161	REVERB	HD Plate	R------	0
+P	1	Reverb Time	0	69	T:4
+P	2	Plate Type	0	2	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	High Damp Frequency	34	60	T:3
+P	6	High Ratio	0	10	N:0:0.1:
+P	13	EQ Low Frequency	1	34	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	59	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Large Plate|Medium Plate|Bright Plate|Warm Plate|Rattle Plate
+T	160	REVERB	R3 Plate	R------	0
+P	1	Reverb Time	0	69	T:4
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	11	Reverb Delay	0	127	T:5
+P	12	Density	0	4	N:0:1:
+P	13	ER/Rev Balance	1	127	F:bal:E:R
+P	14	Feedback High Damp	1	10	N:0.1:0.1:
+P	15	Feedback Level	1	127	N:-63:1:
+S	Basic|Bright Vocal|Smooth Vocal|Short Bright|Metal Splash
+T	176	REVERB	SPX Stage	RVABD--	0
+P	1	Reverb Time	0	69	T:4
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	63	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Reverb Delay	0	63	T:5
+P	12	Density	0	4	N:0:1:
+P	13	ER/Rev Balance	1	127	F:bal:E:R
+P	14	Feedback High Damp	1	10	N:0.1:0.1:
+P	15	Feedback Level	1	127	N:-63:1:
+S	Basic|Small|Large|Warm|Presence
+T	192	REVERB	Space Simulator	R------	0
+P	1	Reverb Time	0	69	T:4
+P	2	Diffusion	0	10	N:0:1:
+P	3	Initial Delay	0	127	T:5
+P	4	HPF Cutoff Frequency	0	52	T:3
+P	5	LPF Cutoff Frequency	34	60	T:3
+P	6	Width	0	104	T:11
+P	7	Height	0	104	T:11
+P	8	Depth	0	104	T:11
+P	9	Wall Vary	0	30	N:0:1:
+P	11	Reverb Delay	0	127	T:5
+P	12	Density	0	4	N:0:1:
+P	13	ER/Rev Balance	1	127	F:bal:E:R
+P	14	Feedback High Damp	1	10	N:0.1:0.1:
+P	15	Feedback Level	1	127	N:-63:1:
+P	16	Space Type	0	1	N:0:1:
+S	Tunnel|Basement|Canyon|White Room|Small Room|Live Room|Three Walls
+T	208	REVERB	Gated Reverb	-VABD--	0
+P	1	Type	0	1	E:TypeA|TypeB
+P	2	Room Size	0	127	T:6
+P	3	Diffusion	0	10	N:0:1:
+P	4	Initial Delay	0	127	T:5
+P	5	Feedback Level	1	127	N:-63:1:
+P	6	HPF Cutoff Frequency	0	52	T:3
+P	7	LPF Cutoff Frequency	34	60	T:3
+P	10	Dry/Wet	1	127	F:drywet
+P	11	Liveness	0	10	N:0:1:
+P	12	Density	0	3	N:0:1:
+P	13	Feedback High Damp	1	10	N:0.1:0.1:
+S	Gated Reverb 1|Gated Reverb 2|Gate Delay 1|Gate Delay 2
+T	216	REVERB	Reverse Reverb	-VABD--	0
+P	1	Type	0	1	E:TypeA|TypeB
+P	2	Room Size	0	127	T:6
+P	3	Diffusion	0	10	N:0:1:
+P	4	Initial Delay	0	127	T:5
+P	5	Feedback Level	1	127	N:-63:1:
+P	6	HPF Cutoff Frequency	0	52	T:3
+P	7	LPF Cutoff Frequency	34	60	T:3
+P	10	Dry/Wet	1	127	F:drywet
+P	11	Liveness	0	10	N:0:1:
+P	12	Density	0	3	N:0:1:
+P	13	Feedback High Damp	1	10	N:0.1:0.1:
+S	Basic|Long|Short|Rvs Delay 1|Rvs Delay 2
+T	224	REVERB	Shimmer Reverb	R------	0
+P	1	Shimmer Gain	0	536	T:70
+P	2	Shimmer Feedback	0	990	N:0:0.001:
+P	3	Pitch 1	0	48	N:-24:1:
+P	4	Fine 1	0	200	N:-100:1:
+P	5	Pitch 2	0	48	N:-24:1:
+P	6	Fine 2	0	200	N:-100:1:
+P	7	Pitch 1/Pitch 2 Balance	0	1000	F:bal:A:B
+P	8	Pitch 1 & Pitch 2 Panning	0	1000	N:0:1:
+P	9	Cross-Feedback	0	1000	N:0:0.001:
+P	11	Shimmer LPF fc	120	248	T:39
+P	12	Shimmer HPF fc	8	168	T:39
+P	13	Pitch 1 & Pitch 2 Delay Offset	0	1000	N:0:0.001:
+P	14	Reverb Time	0	280	T:71
+P	15	Pre-Delay	0	965	T:72
+P	16	Diffusion	100	1000	N:0.1:0.001:
+P	17	Size	0	10	N:0:1:
+P	18	Color	0	1000	N:0:0.001:
+P	19	Mod Depth	0	1000	N:0:0.001:
+P	20	Mod Speed	100	1000	N:0.1:0.001:
+P	21	AM Depth	0	1000	N:0:0.001:
+P	22	AM Frequency	4	1023	T:73
+P	23	AM Waveform	0	6	E:tri|sin|squre|saw (up)|saw (down)|s&h|smooth s&h
+P	24	AM LR Phase	0	1	E:0 degree|180 degree
+S	Basic|Ambient|AM|Mod Reverb
+T	256	DELAY	Cross Delay	-VABD--	0
+P	1	Delay Time L>R	1	16383	N:0.1:0.1:ms
+P	2	Delay Time R>L	1	16383	N:0.1:0.1:ms
+P	3	Feedback Level	1	127	N:-63:1:
+P	4	Input Select	0	4	E:L|R|L&R|L-MODE2|R-MODE2
+P	5	Feedback High Damp	1	10	N:0.1:0.1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Basic|Short|Long|Very Long
+T	272	DELAY	Tempo Cross Delay	-VABD--	0
+P	1	Delay Time L>R	0	19	T:13
+P	2	Delay Time R>L	0	19	T:13
+P	3	Feedback Level	1	127	N:-63:1:
+P	4	Input Select	0	4	E:L|R|L&R|L-MODE2|R-MODE2
+P	5	Feedback High Dump	1	10	N:0.1:0.1:
+P	6	Lag	1	127	N:-63:1:ms
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	1/8 & 1/32D|1/16 Echo|1/8T & 1/4T|1/16T Echo|1/4 Echo|Dotted 1/8 Echo|1/8 Echo|Triplet Echo|1/2 Echo
+T	288	DELAY	Tempo Delay Mono	-VABD--	0
+P	1	Delay Time	0	19	T:13
+P	2	Feedback Level	1	127	N:-63:1:
+P	3	Feedback High Damp	1	10	N:0.1:0.1:
+P	4	L/R Diffusion	1	127	N:-63:1:ms
+P	5	Lag	1	127	N:-63:1:ms
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	1/4T L/R Diff|1/8T L/R Diff|1/4 Echo|1/4 Mono|Dotted 1/8 Echo|1/8 Echo|Dotted 1/8 Mono|1/8 Mono|Triplet Echo|Triplet Mono|Analog Delay
+T	296	DELAY	Tempo Delay Stereo	-VABD--	0
+P	1	Delay Time	0	19	T:13
+P	2	Feedback Level	1	127	N:-63:1:
+P	3	Feedback High Dump	1	10	N:0.1:0.1:
+P	4	L/R Diffusion	1	127	N:-63:1:ms
+P	5	Lag	1	127	N:-63:1:ms
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	1/4T L/R Diff|1/8T L/R Diff|1/4 Echo|Dotted 1/8 Echo|1/8 Echo|Triplet Echo
+T	304	DELAY	Control Delay	-VABD--	0
+P	1	Delay Time	1	14860	N:0.1:0.1:ms
+P	2	Delay transition rate	1	48	N:1:1:
+P	3	Feedback Level	1	127	N:-63:1:
+P	4	Feedback High Damp	1	10	N:0.1:0.1:
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Control Type	0	1	E:Normal|Scratch
+S	Basic|Transition Slow|Transition Fast
+T	320	DELAY	Delay Lr	-VABD-M	0
+P	1	Delay Time L	1	16383	N:0.1:0.1:ms
+P	2	Delay Time R	1	16383	N:0.1:0.1:ms
+P	3	Feedback Time 1	1	16383	N:0.1:0.1:ms
+P	4	Feedback Time 2	1	16383	N:0.1:0.1:ms
+P	5	Feedback Level	1	127	N:-63:1:
+P	6	Feedback High Damp	1	10	N:0.1:0.1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Basic|Doubling|Short|Fast|Long|Very Long|Analog Delay
+T	336	DELAY	Delay Lcr	-VABD--	0
+P	1	Delay Time L	1	16383	N:0.1:0.1:ms
+P	2	Delay Time R	1	16383	N:0.1:0.1:ms
+P	3	Delay Time C	1	16383	N:0.1:0.1:ms
+P	4	Feedback Time	1	16383	N:0.1:0.1:ms
+P	5	Feedback Level	1	127	N:-63:1:
+P	6	Delay Level C	0	127	N:0:1:
+P	7	Feedback High Damp	1	10	N:0.1:0.1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Bright|Warm|Bounce|Analog Delay
+T	352	DELAY	Analog Delay Retro	-VABD--	0
+P	1	Delay Time	0	127	T:41
+P	2	Feedback Level	0	127	N:0:1:
+P	3	Delay Input Level	0	127	N:0:1:
+P	4	Type	0	4	T:43
+P	10	Dry/Wet Balance	1	127	F:drywet
+S	Mellow|Magical Dawn|Reel to Reel|Bright Dub|Magical Dusk|Deep|Lo-Fi Echo|Oil|Dark Room|Smokey Dub
+T	360	DELAY	Analog Delay Modern	-VABD--	0
+P	1	Delay Time	0	127	T:42
+P	2	Feedback Level	0	127	N:0:1:
+P	3	Delay Input Level	0	127	N:0:1:
+P	4	Type	0	4	T:44
+P	10	Dry/Wet Balance	1	127	F:drywet
+S	Urban|Soft Rock|Reel to Reel|Dub Long|Bucket Rev|Clear Black|Dub Short|Lo-Fi Echo|Dark Room|New Wave
+T	384	CHORUS	G Chorus	-VABD--	0
+P	1	LFO Speed	0	127	T:1
+P	3	PM Depth	0	127	N:0:1:
+P	4	Feedback Level	1	127	N:-63:1:
+P	5	Delay Offset	0	127	T:2
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry / Wet Balance	1	127	F:drywet
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+P	15	Input Mode	0	1	E:Mono|Stereo
+S	Basic|Fast|Deep|Mist|Bright
+T	400	CHORUS	2 Modulator	-VABD--	0
+P	1	LFO Speed	0	127	T:1
+P	2	AM Depth	0	127	N:0:1:
+P	3	PM Depth	0	127	N:0:1:
+P	4	Feedback Level	1	127	N:-63:1:
+P	5	Delay Offset	0	127	T:2
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry / Wet Balance	1	127	F:drywet
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+P	15	Input Mode	0	1	E:Mono|Stereo
+S	Basic|Fast|Deep|Mist|Multi|Panning Mod|Vibrator|Wonder|Shimmer
+T	416	CHORUS	SPX Chorus	-VABD--	0
+P	1	LFO Speed	0	127	T:1
+P	2	LFO Depth	0	127	N:0:1:
+P	3	Feedback Level	1	127	N:-63:1:
+P	4	Delay Offset	0	127	T:2
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+P	15	Input Mode	0	1	E:Mono|Stereo
+S	Basic|Fast|Deep|Slow|Flangy
+T	432	CHORUS	Symphonic	-VABD--	0
+P	1	LFO Speed	0	127	T:1
+P	2	LFO Depth	0	127	N:0:1:
+P	3	Delay Offset	0	127	T:2
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+S	Basic|Fast|Deep|Slow|Analog
+T	448	CHORUS	Ensemble Detune	-VABD--	0
+P	1	Detune	14	114	N:-50:1:cent
+P	2	Initial Delay Lch	0	127	T:2
+P	3	Initial Delay Rch	0	127	T:2
+P	4	Spread	0	63	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	EQ Low Frequency	4	40	T:3
+P	12	EQ Low Gain	52	76	N:-12:1:dB
+P	13	EQ High Frequency	28	58	T:3
+P	14	EQ High Gain	52	76	N:-12:1:dB
+S	Basic|Soft Wide|Deep Wide|Stereo Sim
+T	464	CHORUS	GS1 Ensemble & Tremolo	-VABD--	0
+P	1	Ensemble LFO Depth	0	200	N:0:1:
+P	2	Ensemble LFO Speed	1	200	T:74
+P	3	Ensemble Pan	0	100	N:0:1:
+P	4	Ensemble BBD Drive	0	100	N:0:1:
+P	5	Ensemble Dry/Wet	0	100	N:0:1:
+P	6	Tremolo On/Off	0	1	E:Off|On
+P	7	Tremolo Phase	0	1	E:Normal|Invert
+P	8	Tremolo LFO Depth	0	100	T:74
+P	9	Tremolo LFO Speed	1	200	N:0:0.1:Hz
+S	Basic|Ens with Trm|Mono|Chorus
+T	512	FLANGER	VCM Flanger	-VABD--	0
+P	1	Speed	0	235	T:20
+P	2	Manual	0	127	N:0:1:
+P	3	Depth	0	127	N:0:1:
+P	4	Feedback	0	127	N:0:1:
+P	5	Type	0	2	N:1:1:
+P	6	Spread	0	127	N:0:1:
+P	7	Mix	0	127	N:0:1:
+S	Basic|Jet|Deep Mod 1|Deep Mod 2|Mad Mod
+T	528	FLANGER	Classic Flanger	-VABD--	0
+P	1	LFO Speed	0	127	T:1
+P	2	LFO Depth	0	127	N:0:1:
+P	3	LFO Wave	0	2	E:Triangle|Sine|Random
+P	4	Delay Offset	0	139	T:18
+P	5	Feedback Level	0	200	N:-100:1:%
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+P	14	Modulation Phase	0	16	T:19
+P	15	Feedback High Damp	1	10	N:0.1:0.1:
+P	16	Analog Feel	0	10	N:0:1:
+S	Basic|Flange Chorus|Psychedelic|Jet
+T	544	FLANGER	Tempo Flanger	-VABD--	0
+P	1	LFO Speed	5	29	T:13
+P	2	LFO Depth	0	127	N:0:1:
+P	3	Feedback Level	1	127	N:-63:1:
+P	4	Delay Offset	0	127	T:2
+P	5	LFO Phase Reset	0	2	E:Off (free run)|Key On Reset|SEQ Start Reset
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+P	14	LFO Phase Difference	4	124	N:-180:3:deg
+S	Deep Mod|Flange Chorus|Metallic|Psychedelic|Jet
+T	560	FLANGER	Dynamic Flanger	-VABD--	1
+P	1	Sensitivity	0	127	N:0:1:
+P	2	Delay Offset	0	127	N:0:1:
+P	3	Feedback Level	1	127	N:-63:1:
+P	4	Attack Time	0	127	T:15
+P	5	Release Time	0	127	T:16
+P	6	Release Curve	0	127	N:0:1:
+P	7	Direction	0	1	E:Up|Down
+P	8	Dyna Threshold Level	0	127	N:0:1:
+P	9	Dyna Level Offset	0	127	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	12	Side Chain Input Level	0	127	T:45
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Follow|Reverse|Distorted|Sync
+T	520	FLANGER	Control Flanger	-VABD--	0
+P	1	Flanger Control	0	127	N:0:1:
+P	2	Lower Range	0	127	N:0:1:
+P	3	Upper Range	0	127	N:0:1:
+P	4	Feedback	0	127	N:0:1:
+P	5	Type	0	2	N:1:1:
+P	6	Spread	0	127	N:0:1:
+P	7	Mix	0	127	N:0:1:
+S	Comb 1|Comb 2|Comb 3
+T	640	PHASER	VCM Phaser Mono	-VABD--	0
+P	1	Speed	0	252	T:21
+P	2	Manual	0	127	N:0:1:
+P	3	Depth	0	127	N:0:1:
+P	4	Feedback	0	127	N:0:1:
+P	5	Stage	0	5	E:4|6|8|10|12|16
+P	6	Mode	0	2	E:1|2|3
+P	7	Color	0	127	N:0:1:
+S	Stage 4|Stage 6|Stage 8|Stage 10|Stage 12|Stage 16|E.Piano|Orange 90|Two Phase|Deep Six|Deep Eight|Lite Eight|Deep Sweeper|Orange 100|Red Twelve|Blue Sixteen|Clavi 1|Clavi 2|E.Guitar 1|E.Guitar 2|E.Guitar 3|Vibrato 1|Vibrato 2|Vibrato 3|Ambience 1|Ambience 2
+T	656	PHASER	VCM Phaser Stereo	-VABD--	0
+P	1	Speed	0	252	T:21
+P	2	Manual	0	127	N:0:1:
+P	3	Depth	0	127	N:0:1:
+P	4	Feedback	0	127	N:0:1:
+P	5	Stage	0	3	E:4|6|8|10
+P	6	Mode	0	1	E:1|2
+P	7	Color	0	127	N:0:1:
+P	8	Spread	0	127	N:0:1:
+S	Stage 4|Stage 6|Stage 8|Stage 10|Deep Sweeper|E.Piano 1|E.Piano 2|Clavi 1|Clavi 2|E.Guitar 1|E.Guitar 2|E.Guitar 3|Deep Six|Deep Eight|Vibrato 1|Vibrato 2|Vibrato 3|Ambience 1|Ambience 2
+T	672	PHASER	Tempo Phaser	-VABD--	0
+P	1	LFO Speed	5	29	T:13
+P	2	LFO Depth	0	127	N:0:1:
+P	3	Phase Shift Offset	0	127	N:0:1:
+P	4	Feedback Level	1	127	N:-63:1:
+P	5	LFO Phase Reset	0	2	E:Off (free run)|Key On Reset|SEQ Start Reset
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Stage	4	22	N:4:1:
+P	12	Diffusion	0	1	E:Mono|Stereo
+S	Stage 4|Stage 6|Stage 8|Stage 10|Stage 12|Stage 18
+T	688	PHASER	Dynamic Phaser	-VABD--	1
+P	1	Sensitivity	0	127	N:0:1:
+P	2	Dyna Level Offset	0	127	N:0:1:
+P	3	Feedback Level	1	127	N:-63:1:
+P	4	Attack Time	0	127	T:15
+P	5	Release Time	0	127	T:16
+P	6	Release Curve	0	127	N:0:1:
+P	7	Direction	0	1	E:up|down
+P	8	Dyna Threshold Level	0	127	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Stage	4	6	E:4|5|6
+P	12	Side Chain Input Level	0	127	T:45
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Up|Down|Follow|Reverse|Light
+T	664	PHASER	Control Phaser	-VABD--	0
+P	1	Phase Control	0	127	N:0:1:
+P	2	Lower Range	0	127	N:0:1:
+P	3	Upper Range	0	127	N:0:1:
+P	4	Feedback	0	127	N:0:1:
+P	5	Stage	0	3	E:4|6|8|10
+P	6	Mode	0	1	E:1|2
+P	7	Color	0	127	N:0:1:
+P	8	Spread	0	127	N:0:1:
+S	Stage 4|Stage 6|Stage 8|Stage 10
+T	768	TOREMOLO&ROTARY	Auto Pan	-VABD--	0
+P	1	LFO Speed	0	127	T:1
+P	2	L/R Depth	0	127	N:0:1:
+P	3	F/R Depth	0	127	N:0:1:
+P	4	Pan Direction	0	5	E:L<>R|L>>R|L<<R|L turn|R turn|L/R
+P	5	LFO Wave	0	28	N:0:1:
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+P	15	Input Mode	0	1	E:Mono|Stereo
+S	E.Piano|Smooth|Oval|Right Turn|Super Slow
+T	784	TOREMOLO&ROTARY	Tremolo	-VABD--	0
+P	1	LFO Speed	0	127	T:1
+P	2	AM Depth	0	127	N:0:1:
+P	3	PM Depth	0	127	N:0:1:
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	11	EQ Mid Frequency	14	54	T:3
+P	12	EQ Mid Gain	52	76	N:-12:1:dB
+P	13	EQ Mid Width	1	120	N:0.1:0.1:
+P	14	LFO Phase difference	4	124	N:-180:3:deg
+P	15	Input Mode	0	1	E:Mono|Stereo
+S	Fast|Slow|Super Fast|Stereo Vibrato|Spring|Relax
+T	800	TOREMOLO&ROTARY	Rotary Speaker 1	-VABD--	0
+P	1	Rotor Speed Slow	0	63	T:1
+P	2	Horn Speed Slow	0	63	T:1
+P	3	Rotor Speed Fast	64	127	T:1
+P	4	Horn Speed Fast	64	127	T:1
+P	5	Rotor Slow/Fast Time	0	127	N:0:1:
+P	6	Horn Slow/Fast Time	0	127	N:0:1:
+P	7	Drive Rotor	0	127	N:0:1:
+P	8	Drive Horn	0	127	N:0:1:
+P	9	Rotor/Horn Balance	1	127	F:bal:R:H
+P	11	EQ Low Frequency	4	40	T:3
+P	12	EQ Low Gain	52	76	N:-12:1:dB
+P	13	EQ High Frequency	28	58	T:3
+P	14	EQ High Gain	52	76	N:-12:1:dB
+P	15	Mic L-R Angle	0	60	N:0:3:deg
+P	16	Speed Control	0	1	E:Slow|Fast
+S	Basic|Horn Mic|Light|Heavy Rotor|Fast First
+T	816	TOREMOLO&ROTARY	Rotary Speaker 2	-VABD--	0
+P	1	Speed Control	0	1	E:Slow|Fast
+P	2	Drive	0	100	N:0:0.1:
+P	3	Tone	0	100	N:0:0.1:
+P	4	Rotor/Horn Balance	1	127	F:bal:R:H
+P	5	Output Level	0	127	N:0:1:
+P	6	Mic L-R Angle	0	3	E:0deg|90deg|120deg|180deg
+P	7	Input Level	52	76	N:-6:0.5:dB
+P	8	Modulation Depth	0	63	N:0:1:
+P	11	Horn Acceleration	14	127	T:49
+P	12	Horn Deceleration	14	127	T:49
+P	13	Rotor Speed Slow	0	127	T:56
+P	14	Horn Speed Slow	0	127	T:57
+P	15	Rotor Speed Fast	1	127	T:58
+P	16	Horn Speed Fast	1	127	T:59
+P	17	Rotor Acceleration	14	127	T:49
+P	18	Rotor Deceleration	14	127	T:49
+S	Clean and Wide|Vintage Mono|Slow and Dirty|Full Drive|Broken Motors
+T	832	TOREMOLO&ROTARY	VCM Rotary Speaker Classic	-----O-	0
+P	1	Drive	0	127	N:0:1:
+P	2	Tone	0	127	N:0:1:
+P	3	Speed Control	0	2	E:Slow|Stop|Fast
+P	4	Rotor Speed Slow	1	127	T:65
+P	5	Horn Speed Slow	1	127	T:66
+P	6	Rotor Speed Fast	1	127	T:67
+P	7	Horn Speed Fast	1	127	T:68
+P	8	Rotor Level	0	127	N:0:1:
+P	9	Horn Level	0	127	N:0:1:
+P	11	Rotor Acceleration	14	127	T:49
+P	12	Horn Acceleration	14	127	T:49
+P	13	Rotor Deceleration	14	127	T:49
+P	14	Horn Deceleration	14	127	T:49
+P	15	Mic L-R Angle	0	60	N:0:3:deg
+P	16	Background Noise Level	0	127	N:0:1:
+P	17	Background Noise Off/On	0	1	E:Off|On
+S	Basic|Warm|Bright
+T	833	TOREMOLO&ROTARY	VCM Rotary Speaker Overdrive	-----O-	0
+P	1	Drive	0	127	N:0:1:
+P	2	Tone	0	127	N:0:1:
+P	3	Speed Control	0	2	E:Slow|Stop|Fast
+P	4	Rotor Speed Slow	1	127	T:65
+P	5	Horn Speed Slow	1	127	T:66
+P	6	Rotor Speed Fast	1	127	T:67
+P	7	Horn Speed Fast	1	127	T:68
+P	8	Rotor Level	0	127	N:0:1:
+P	9	Horn Level	0	127	N:0:1:
+P	11	Rotor Acceleration	14	127	T:49
+P	12	Horn Acceleration	14	127	T:49
+P	13	Rotor Deceleration	14	127	T:49
+P	14	Horn Deceleration	14	127	T:49
+P	15	Mic L-R Angle	0	60	N:0:3:deg
+P	16	Background Noise Level	0	127	N:0:1:
+P	17	Background Noise Off/On	0	1	E:Off|On
+S	Basic|Warm|Bright
+T	834	TOREMOLO&ROTARY	VCM Rotary Speaker Studio	-----O-	0
+P	1	Drive	0	127	N:0:1:
+P	2	Tone	0	127	N:0:1:
+P	3	Speed Control	0	2	E:Slow|Stop|Fast
+P	4	Rotor Speed Slow	1	127	T:65
+P	5	Horn Speed Slow	1	127	T:66
+P	6	Rotor Speed Fast	1	127	T:67
+P	7	Horn Speed Fast	1	127	T:68
+P	8	Rotor Level	0	127	N:0:1:
+P	9	Horn Level	0	127	N:0:1:
+P	11	Rotor Acceleration	14	127	T:49
+P	12	Horn Acceleration	14	127	T:49
+P	13	Rotor Deceleration	14	127	T:49
+P	14	Horn Deceleration	14	127	T:49
+P	15	Mic L-R Angle	0	60	N:0:3:deg
+P	16	Background Noise Level	0	127	N:0:1:
+P	17	Background Noise Off/On	0	1	E:Off|On
+S	Basic|Warm|Bright
+T	896	DISTORTION	Amp Simulator 1	-VABD--	0
+P	1	Overdrive	0	100	N:0:1:%
+P	2	Device	0	4	E:Transistor|Vintage Tube|Distortion1|Distortion2|Fuzz
+P	3	Speaker Type	0	5	E:Flat|Stack|Combo|Twin|Radio|Megaphone
+P	4	Presence	0	20	N:-10:1:
+P	5	Output Level	0	100	N:0:1:%
+P	10	Dry/Wet Balance	1	127	F:drywet
+S	Stack 1|Stack 2|Twin Boost|Old Amp|Transistor|Modern|US-Clean|J-Clean|Fuzz|Small Blues|Buzzy Bottom|Beat Crunch|Beat Drive
+T	912	DISTORTION	Amp Simulator 2	-VABD--	0
+P	1	Overdrive	0	127	N:0:1:
+P	2	AMP Type	0	6	E:Off|Stack|Combo|Tube|Crunch|Hi Gain|British
+P	3	LPF Cutoff Frequency	34	60	T:3
+P	4	Output Level	0	127	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+S	Stack 1|Stack 2|Combo|Crunch|Hi Gain|British|Tube Drive|Tube Clean
+T	928	DISTORTION	Comp Distortion	-VABD--	0
+P	1	Overdrive	0	127	N:0:1:
+P	2	EQ Low Frequency	4	40	T:3
+P	3	EQ Low Gain	52	76	N:-12:1:dB
+P	4	LPF Cutoff Frequency	34	60	T:3
+P	5	Output Level	0	127	N:0:1:
+P	7	EQ Mid Frequency	14	54	T:3
+P	8	EQ Mid Gain	52	76	N:-12:1:dB
+P	9	EQ Mid Width	1	120	N:0.1:0.1:
+P	10	Dry / Wet Balance	1	127	F:drywet
+P	11	Edge	0	127	N:0:1:
+P	12	Attack	0	19	T:8
+P	13	Release	0	15	T:9
+P	14	Threshold	79	121	N:-48:1:dB
+P	15	Ratio	0	7	T:10
+S	Basic|Booster|School Boy|Detroit|Long Lead|80s Clean
+T	944	DISTORTION	Comp Distortion Delay	-VABD-M	0
+P	1	Overdrive	0	100	N:0:1:%
+P	2	Device	0	4	E:Transistor|Vintage Tube|Distortion1|Distortion2|Fuzz
+P	3	Speaker Type	0	5	E:Flat|Stack|Combo|Twin|Radio|Megaphone
+P	4	Presence	0	20	N:-10:1:
+P	5	Output Level	0	100	N:0:1:%
+P	6	Delay Time L	1	16383	N:0.1:0.1:ms
+P	7	Delay Time R	1	16383	N:0.1:0.1:ms
+P	8	Feedback Time	1	16383	N:0.1:0.1:ms
+P	9	Feedback Level	1	127	N:-63:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Delay Mix	0	127	N:0:1:
+P	12	Feedback High Damp	1	10	N:0.1:0.1:
+P	13	Compress	79	121	N:-48:1:dB
+S	Hard 1|Hard 2|Grunge|Voodoo|Texas|Rockabilly|LA Session|Thin Techno
+T	960	DISTORTION	US Combo	-VABD--	0
+P	1	Gain Boost	0	1	E:Low|High
+P	2	Volume	0	100	N:0:0.1:
+P	3	Low Cut	0	100	N:0:0.1:
+P	4	Mid Cut	0	100	N:0:0.1:
+P	5	Mid Width	0	100	N:0:0.1:
+P	6	Mid Sweep	0	100	N:0:0.1:
+P	7	High Cut	0	100	N:0:0.1:
+P	8	Balance	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	10	T:30
+P	12	Speaker Air	0	2	N:0:1:
+P	13	Mic Position	0	1	E:Center|Edge
+P	14	Presence	0	100	N:0:0.1:
+S	Twin|Rich Clean|Thin Clean|Crunch
+T	961	DISTORTION	Jazz Combo	-VABD--	0
+P	1	Panning	0	100	N:0:0.1:
+P	2	Volume	0	100	N:0:0.1:
+P	3	Distortion	0	100	E:0=Off|*0.1
+P	4	Bass	0	100	N:0:0.1:
+P	5	Middle	0	100	N:0:0.1:
+P	6	Treble	0	100	N:0:0.1:
+P	7	High Treble	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	10	T:30
+P	12	Speaker Air	0	2	N:0:1:
+P	13	Mic Position	0	1	E:Center|Edge
+P	14	Chorus	0	2	E:Off|Chorus|Vib
+P	15	Vib Speed	0	100	N:0:0.1:
+P	16	Depth	0	100	N:0:0.1:
+S	Basic|Warm Chorus|Vibrato|Keyboard Amp|Kbd Amp Dist 1|Kbd Amp Dist 2
+T	962	DISTORTION	US High Gain	-VABD--	0
+P	1	Type	0	5	T:35
+P	2	Gain	0	100	N:0:0.1:
+P	4	Bass	0	100	N:0:0.1:
+P	5	Middle	0	100	N:0:0.1:
+P	6	Treble	0	100	N:0:0.1:
+P	7	Presence	0	100	N:0:0.1:
+P	8	Master Volume	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	10	T:30
+P	12	Speaker Air	0	2	N:0:1:
+P	13	Mic Position	0	1	E:Center|Edge
+S	Dirty|Riff|Burn|Solo
+T	963	DISTORTION	British Lead	-VABD--	0
+P	1	Type	0	2	E:Crunch|Hi-Gain|Lead
+P	2	Preamp	0	100	N:0:0.1:
+P	3	Tone Shift	0	2	E:Normal|Loose|Tight
+P	4	Bass	0	100	N:0:0.1:
+P	5	Middle	0	100	N:0:0.1:
+P	6	Treble	0	100	N:0:0.1:
+P	7	Presence	0	100	N:0:0.1:
+P	8	Master Volume	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	10	T:30
+P	12	Speaker Air	0	2	N:0:1:
+P	13	Mic Position	0	1	E:Center|Edge
+S	Dirty|Drive|Gainer|Hard
+T	964	DISTORTION	Multi FX	-VABD--	0
+P	1	Comp. Sustain	0	100	E:0=Off|*0.1
+P	2	Wah SW	0	7	T:33
+P	3	Wah Pedal	0	127	N:0:1:
+P	4	Dist SW	0	7	T:34
+P	5	Dist Drive	0	100	N:0:0.1:
+P	6	Dist EQ	0	8	T:35
+P	7	Dist Tone	0	100	N:0:0.1:
+P	8	Dist Presence	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	12	T:31
+P	12	LFO Speed	0	127	T:36
+P	13	Phaser SW	0	4	T:37
+P	14	Delay SW	0	16	T:38
+P	15	Delay Ctrl	0	127	N:0:1:
+P	16	Delay Time	0	127	N:0:1:
+S	Distortion Solo|Distortion Basic|Overdrive Chorus|Crunch Wah|Oldies Delay|Vintage Echo
+T	965	DISTORTION	Small Stereo	-VABD--	0
+P	1	Comp. SW	0	1	E:Off|On
+P	2	Comp. Sustain	0	100	N:0:0.1:
+P	3	Comp. Level	0	100	N:0:0.1:
+P	4	Dist Type	1	7	T:34
+P	5	Dist Drive	0	100	N:0:0.1:
+P	6	Dist EQ	0	8	T:35
+P	7	Dist Tone	0	100	N:0:0.1:
+P	8	Dist Presence	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	12	T:31
+S	Distortion|Overdrive|Vintage Amp|Heavy Dist
+T	966	DISTORTION	British Combo	-VABD--	0
+P	1	Mode	0	1	E:Bright|Top Boost
+P	2	Normal	0	100	N:0:0.1:
+P	3	Brilliant	0	100	N:0:0.1:
+P	4	Bass	0	100	N:0:0.1:
+P	6	Treble	0	100	N:0:0.1:
+P	7	Cut	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	10	T:30
+P	12	Speaker Air	0	2	N:0:1:
+P	13	Mic Position	0	1	E:Center|Edge
+S	Classic|Top Boost|Custom|Heavy
+T	967	DISTORTION	British Legend	-VABD--	0
+P	1	Sensitivity	0	1	E:High|Low
+P	2	Preamp	0	100	N:0:0.1:
+P	4	Bass	0	100	N:0:0.1:
+P	5	Middle	0	100	N:0:0.1:
+P	6	Treble	0	100	N:0:0.1:
+P	7	Presence	0	100	N:0:0.1:
+P	8	Master Volume	0	100	N:0:0.1:
+P	9	Output Level	0	127	N:0:1:
+P	11	Speaker Type	0	10	T:30
+P	12	Speaker Air	0	2	N:0:1:
+P	13	Mic Position	0	1	E:Center|Edge
+S	Blues|Heavy 1|Heavy 2|Clean|Dirty Clean
+T	1024	COMPRESSOR	VCM Compressor 376	-VABD-M	1
+P	1	Input Level	0	200	T:25
+P	2	Output Level	0	200	T:25
+P	3	Ratio	0	4	E:2|4|8|12|20
+P	4	Attack	0	200	T:26
+P	5	Release	0	200	T:27
+P	11	Side Chain Input Level	0	127	T:45
+S	Basic|Comp Sustainer|60s Drum Kit|Natural Kick|Old Piano|Valve Tone Bass|Hard Basic|Fast Atk + Boost|Soft Atk + Boost|Attack & Tight|Hard Atk + Boost|Vocal Comp 117x|Unplugged|Attack Comp|Punchy Master|Pinched
+T	1040	COMPRESSOR	Classic Compressor	-VABD--	1
+P	1	Attack	0	19	T:8
+P	2	Release	0	15	T:9
+P	3	Threshold	79	121	N:-48:1:dB
+P	4	Ratio	0	7	T:10
+P	5	Output Level	0	127	N:0:1:
+P	11	Side Chain Input Level	0	127	T:45
+S	Basic|Attack|For Vintage Keys|Pack Comp|Gate|TightPopRhythm|Cutting Comp|Basic Bass|Old Record Piano
+T	1056	COMPRESSOR	Multi Band Comp	-VABD-M	1
+P	1	Low Attack	0	29	T:8
+P	2	Low Threshold	73	121	N:-54:1:dB
+P	3	Low Ratio	0	7	T:10
+P	4	Low Gain	0	55	T:14
+P	5	Mid Attack	0	29	T:8
+P	6	Mid Threshold	73	121	N:-54:1:dB
+P	7	Mid Ratio	0	7	T:10
+P	8	Mid Gain	0	55	T:14
+P	9	High Attack	0	29	T:8
+P	10	High Threshold	73	121	N:-54:1:dB
+P	11	High Ratio	0	7	T:10
+P	12	High Gain	0	55	T:14
+P	13	Divide Freq Low	0	124	T:28
+P	14	Divide Freq High	0	124	T:28
+P	15	Common Release	0	23	T:9
+P	16	Side Chain Input Level	0	127	T:45
+S	Basic|Maximizer|Wild|Attacky|Hard|Hip Club|Slap Bass (ch)
+T	1072	COMPRESSOR	Uni Comp Down	-VABD-M	1
+P	1	Threshold	0	120	N:-60:0.5:dB
+P	2	Knee	0	8	N:0:1:
+P	3	Attack	0	127	T:50
+P	4	Release	0	127	T:51
+P	5	Ratio	0	127	T:52
+P	6	Side Chain EQ Switch	0	1	E:Off|On
+P	7	Side Chain EQ Q	0	126	T:53
+P	8	Side Chain EQ Frequency	0	127	T:54
+P	9	Side Chain EQ Gain	0	120	N:-30:0.5:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Output Level	0	120	N:-20:0.5:dB
+P	12	Make Up Gain	0	120	N:-20:0.5:dB
+P	13	Post-comp HPF	0	127	T:55
+P	14	Clipper	0	100	E:0=Off|*
+P	15	Clipper Source	0	1	E:Dry+Wet|Wet
+P	17	Side Chain Input Level	0	127	T:45
+S	Basic|Warm|Bright|Sat Comp|Comp + Hard Clip|Master
+T	1080	COMPRESSOR	Uni Comp Up	-VABD-M	1
+P	1	Threshold	0	120	N:-60:0.5:dB
+P	2	Knee	0	8	N:0:1:
+P	3	Attack	0	127	T:50
+P	4	Release	0	127	T:51
+P	5	Ratio	0	127	T:52
+P	6	Side Chain EQ Switch	0	1	E:Off|On
+P	7	Side Chain EQ Q	0	126	T:53
+P	8	Side Chain EQ Frequency	0	127	T:54
+P	9	Side Chain EQ Gain	0	120	N:-30:0.5:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Output Level	0	120	N:-20:0.5:dB
+P	12	Make Up Gain	0	80	N:-20:0.5:dB
+P	13	Post-comp HPF	0	127	T:55
+P	14	Clipper	0	100	E:0=Off|*
+P	15	Clipper Source	0	1	E:Dry+Wet|Wet
+P	16	Gain Limit	0	120	N:0:0.1:dB
+P	17	Side Chain Input Level	0	127	T:45
+S	Basic|Warm|Bright|Sat Comp|Comp + Hard Clip|Master
+T	1088	COMPRESSOR	Parallel Comp	-VABD-M	0
+P	1	Type	0	4	E:Natural|Rich|Punchy|Electronic|Loud
+P	2	Compression	0	100	N:0:1:
+P	3	Texture	0	100	N:0:1:
+P	4	Output Level	0	120	N:-18:0.3:dB
+P	5	Input Level	0	120	N:-18:0.3:dB
+S	Natural|Rich|Punchy|Electronic|Loud|Natural for Mst|Rich for Master|Punchy for Mst|ElectronicForMst|Loud for Master
+T	1104	COMPRESSOR	M/S EQ Compressor	-VABD-M	0
+P	1	M/S Balance	0	200	F:bal:M:S
+P	2	Mid Gain	0	127	T:45
+P	3	Side Gain	0	127	T:45
+P	4	Stereo Expander	0	10	E:0=Bypass|*
+P	5	Compressor Type	0	12	E:Off|Natural|Smooth|Attack|Loud|Hard|Limiter|CompSat1|CompSat2|CompSat3|LimitSat1|LimitSat2|LimitSat3
+P	6	Mid Threshold	0	120	N:-60:0.5:dB
+P	7	Mid Compressor Curve	0	100	N:0:1:
+P	8	Mid Makeup Gain	0	80	N:-20:0.5:dB
+P	9	Side Threshold	0	120	N:-60:0.5:dB
+P	10	Side Compressor Curve	0	100	N:0:1:
+P	11	Side Makeup Gain	0	80	N:-20:0.5:dB
+P	12	M/S EQ Position	0	7	E:Pre/Pre|Pre/Post|Post/Pre|Post/Post|Pre/PreLC|Pre/PstLC|Pst/PreLC|Pst/PstLC
+P	13	Mid EQ Low Frequency	0	224	T:39
+P	14	Mid EQ Low Gain	20	380	N:-18:0.1:dB
+P	15	Mid EQ Low Q	0	140	F:qexp:LSF:0.1:16
+P	16	Mid EQ High Frequency	112	240	T:39
+P	17	Mid EQ High Gain	20	380	N:-18:0.1:dB
+P	18	Mid EQ High Q	0	140	F:qexp:HSF:0.1:16
+P	19	Side EQ Low Frequency	0	224	T:39
+P	20	Side EQ Low Gain	20	380	N:-18:0.1:dB
+P	21	Side EQ Low Q	0	140	F:qexp:LSF:0.1:16
+P	22	Side EQ High Frequency	112	240	T:39
+P	23	Side EQ High Gain	20	380	N:-18:0.1:dB
+P	24	Side EQ High Q	0	140	F:qexp:HSF:0.1:16
+S	Wide Side|Mid Punchy|Natural|Attack|Loud|Comp Sat|Limit Sat|Lo-Fi Limiter|Master Comp
+T	1280	WAH	VCM Auto Wah	-VABD--	0
+P	1	Speed	0	254	T:22
+P	2	Lower Range	0	127	N:0:1:
+P	3	Upper Range	0	127	N:0:1:
+P	4	Resonance Offset	40	88	N:-12:0.5:
+P	5	LFO Wave	0	1	E:Sin|Trp
+P	6	Type	0	3	E:High|Mid|Low|Bass
+P	7	Overdrive	0	80	N:0:0.5:dB
+P	8	Output	24	84	N:-20:0.5:dB
+S	Clean Mid|Clean High|Clean Low|Clean Bass|Overdrive Mid|Overdrive High|Overdrive Low|Overdrive Bass
+T	1296	WAH	VCM Touch Wah	-VABD--	0
+P	1	Sensitivity	0	127	N:0:1:
+P	2	Lower Range	0	127	N:0:1:
+P	3	Upper Range	0	127	N:0:1:
+P	4	Resonance Offset	40	88	N:-12:0.5:
+P	5	Direction	0	1	E:Up|Down
+P	6	Type	0	3	E:High|Mid|Low|Bass
+P	7	Overdrive	0	80	N:0:0.5:dB
+P	8	Output	24	84	N:-20:0.5:dB
+P	11	Attack Offset	59	69	N:-5:1:
+S	Clean Mid|Clean High|Clean Low|Clean Bass|Overdrive Mid|Overdrive High|Overdrive Low|Overdrive Bass|Follow|Hi Q|For Bass|Reverse
+T	1312	WAH	VCM Pedal Wah	-VABD--	0
+P	1	Pedal Control	0	127	N:0:1:
+P	2	Lower Range	0	127	N:0:1:
+P	3	Upper Range	0	127	N:0:1:
+P	4	Resonance Offset	40	88	N:-12:0.5:
+P	5	Direction	0	1	E:Up|Down
+P	6	Type	0	3	E:High|Mid|Low|Bass
+P	7	Overdrive	0	80	N:0:0.5:dB
+P	8	Output	24	84	N:-20:0.5:dB
+S	Clean Mid|Clean High|Clean Low|Clean Bass|Overdrive Mid|Overdrive High|Overdrive Low|Overdrive Bass
+T	1408	LO-FI	Lo-fi	-VABD-M	0
+P	1	Sampling Frequency Control	0	127	T:12
+P	2	Word Length	1	127	N:1:1:
+P	3	Output Level	0	42	N:-6:1:dB
+P	4	Pre-LPF Cutoff Frequency	10	60	T:3
+P	5	Filter Type	0	5	E:Thru|PowerBass|Radio|Telephone|Clean|Low
+P	6	Pre-LPF Resonance	10	120	N:1:0.1:
+P	7	Bit Assign	0	6	N:0:1:
+P	8	Emphasis	0	1	E:Off|On
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	15	Input Mode	0	1	E:Mono|Stereo
+S	Lo-Fi|Old Phone|Overload|Max Lo-Fi
+T	1424	LO-FI	Noisy	-VABD--	0
+P	1	Mod Depth	0	10	N:0:1:
+P	2	Mod Speed	0	127	N:0:1:
+P	3	Mod Feedback	1	127	N:-63:1:
+P	4	Mod Mix Balance	1	127	N:1:1:
+P	5	Drive	0	127	N:0:1:
+P	6	AM Speed	0	127	T:1
+P	7	AM Depth	0	127	N:0:1:
+P	8	LPF Cutoff Frequency	34	60	T:3
+P	9	LPF Resonance	10	120	N:1:0.1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	EQ Frequency	14	54	T:3
+P	12	EQ Gain	52	76	N:-12:1:dB
+P	13	EQ Width	10	120	N:1:0.1:
+S	Nz Drive|Soft Nz Tremolo|Nz Rotary 1|Nz Rotary 2|Noisy|Tremolo Noise|Fuzz Noise
+T	1440	LO-FI	Digital Turntable	-VABD--	0
+P	1	Click Density	0	5	N:0:1:
+P	2	Click Level	0	127	N:0:1:
+P	3	Noise Tone	0	6	N:0:1:
+P	4	Noise Mod Speed	0	127	T:1
+P	5	Noise Mod Depth	0	127	N:0:1:
+P	6	Dry Send to Noise	0	127	N:0:1:
+P	7	Noise LPF Cutoff Frequency	34	60	T:3
+P	8	Noise LPF Q	10	120	N:1:0.1:
+P	9	Noise Level	0	127	N:0:1:
+P	11	Dry Level	0	127	N:0:1:
+P	12	Dry LPF Cutoff Frequency	34	60	T:3
+S	Digi Nz|78 rpm|45 rpm|331/3 rpm|Old Record 1|Old Record 2|Short Wave Radio
+T	1456	LO-FI	Bit Crusher	-VABD-M	0
+P	1	Sample Rate	0	16383	N:0:0.0061038882:
+P	2	Bit	1	16	N:1:1:
+P	3	Crush Type	0	1	E:Soft|Hard
+P	4	Input Level	1	127	T:47
+P	5	M/S	0	1	E:Off|On
+P	6	Side Sample Rate	0	16383	N:0:0.0061038882:
+P	7	Side Bit	1	16	N:1:1:
+P	8	Sample Rate Link	0	100	N:-1:0.02:
+P	9	Bit Link	0	100	N:-1:0.02:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Output Level	1	127	T:47
+S	Hard|Soft|12-bit Sampler|Mid-Side 1|Mid-Side 2|Mid-Side 3|2-bit Dist
+T	1536	TECH	Ring Modulator	-VABD-M	1
+P	1	OSC Frequency Coarse	0	127	T:17
+P	2	OSC Frequency Fine	0	127	N:0:1:
+P	3	LFO Wave	0	1	E:Tri|Sine
+P	4	LFO Depth	0	127	N:0:1:
+P	5	LFO Speed	0	127	T:1
+P	6	HPF Cutoff Frequency	0	52	T:3
+P	7	LPF Cutoff Frequency	34	60	T:3
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	12	Modulator Input Level	0	127	T:45
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Basic|Slow|Tremolo|Crazy
+T	1544	TECH	CS Ring Modulator	-VABD-M	0
+P	1	Attack	0	100	N:0.001:0.09999:s
+P	2	Decay/Release	0	100	N:0.001:0.09999:s
+P	3	Depth	0	400	N:-1:0.005:
+P	4	Speed	0	1024	F:hz:0.2:2000
+P	5	Modulation	0	100	N:0:0.01:
+P	6	Stereoize	0	100	N:-1:0.02:
+P	7	Luster	0	100	N:-1:0.02:
+P	8	Drive	0	100	N:0:1:
+P	9	Output Level	0	120	N:-24:0.25:dB
+P	11	EG Mode	0	1	E:Attack-Decay|Riser
+P	12	EG Depth Mode	0	1	E:Normal|Deep
+P	13	EG Key On Reset	0	1	E:Off|On
+S	Up & Down|Bounce|Oval Tremolo|Tremoriser|Change Tremolo|Stable|Rotator|Under Tone
+T	1552	TECH	Dynamic Ring Modulator	-VABD--	1
+P	1	Sensitivity	0	127	N:0:1:
+P	2	HPF Cutoff Frequency	0	52	T:3
+P	3	LPF Cutoff Frequency	34	60	T:3
+P	4	Attack Time	0	127	T:15
+P	5	Release Time	0	127	T:16
+P	6	Release Curve	0	127	N:0:1:
+P	7	Direction	0	1	E:Up|Down
+P	8	Dyna Threshold Level	0	127	N:0:1:
+P	9	Dyna Level Offset	0	127	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	12	Side Chain Input Level	0	127	T:45
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Basic|Metallic|Sputter|Sharp Edge
+T	1568	TECH	Dynamic Filter	-VABD-M	1
+P	1	Filter Type	0	5	E:LPF (12dB)|LPF (18dB)|LPF (24dB)|HPF|BPF|BEF
+P	2	Sensitivity	0	127	N:0:1:
+P	3	Dyna Level Offset	0	127	N:0:1:
+P	4	Resonance	0	127	N:-16:1:
+P	5	Attack Time	0	127	T:15
+P	6	Release Time	0	127	T:16
+P	7	Release Curve	0	127	N:0:1:
+P	8	Direction	0	1	E:up|down
+P	9	Dyna Threshold Level	0	127	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	12	Side Chain Input Level	0	127	T:45
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Basic|High Pass|Low Pass|Squish
+T	1584	TECH	Auto Synth	-VABD--	0
+P	1	Mod Speed	0	127	N:0:1:
+P	2	Mod Wave Type	0	3	E:TypeA|TypeB|TypeC|TypeD
+P	3	Mod Depth	0	127	N:0:1:
+P	4	Mod Depth Offset R	1	127	N:-63:1:
+P	5	HPF Cutoff Frequency	0	52	T:3
+P	6	LPF Cutoff Frequency	34	60	T:3
+P	7	Delay Time	1	3700	N:0.1:0.1:ms
+P	8	Delay Time Offset R	0	884	N:0:1:
+P	9	Delay Level	0	127	N:0:1:
+P	10	Dry Mix Level	0	127	N:0:1:
+P	11	Feedback Level	1	127	N:-63:1:
+P	12	FB Level Offset R	1	127	N:-63:1:
+P	13	AM Speed	0	127	T:1
+P	14	AM Wave	0	3	E:Tri|Sine|Saw Up|Saw Down
+P	15	AM Depth	0	127	N:0:1:
+P	16	AM Inverse R	0	1	E:Normal|Inverse
+S	Nz Mod Delay 1|Nz Mod Delay 2|Nz Mod Delay 3|Nz Mod Delay 4|Echo|Space Walking|Robot Delay
+T	1592	TECH	Spiralizer P	-VABD-M	0
+P	1	Spiral Speed	1	255	T:60
+P	2	Filter Offset	0	127	K
+P	3	Feedback	0	127	N:0:1:
+P	4	Spiral Step Mode	0	2	E:Continuous|Semitone|Scale
+P	5	Spiral Step Semitones	0	11	N:1:1:semi
+P	6	Spiral Step Scale Type	0	2	E:Maj|Min (Natural)|Min (Harmonic)
+P	7	Spiral Sync	0	1	E:Step|Octave
+P	8	Offset Transition Rate	1	62	N:1:1:
+P	9	Spiral Step Transition Rate	0	14	T:61
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	16	Spiral Switch	0	1	E:Off|On
+S	Basic|Step 1|Scale|Step 2|Slow
+T	1593	TECH	Tempo Spiralizer P	-VABD-M	0
+P	1	Spiral Speed	0	19	T:13
+P	2	Filter Offset	0	127	K
+P	3	Feedback	0	127	N:0:1:
+P	4	Spiral Step Mode	0	2	E:Continuous|Semitone|Scale
+P	5	Spiral Step Semitones	0	11	N:1:1:semi
+P	6	Spiral Step Scale Type	0	2	E:Maj|Min (Natural)|Min (Harmonic)
+P	7	Spiral Sync	0	1	E:Step|Octave
+P	8	Offset Transition Rate	1	62	N:1:1:
+P	9	Spiral Step Transition Rate	0	14	T:61
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	15	Direction	0	1	E:Up|Down
+P	16	Spiral Switch	0	1	E:Off|On
+S	Basic|Step 1|Scale|Step 2|Slow
+T	1594	TECH	Spiralizer F	-VABD-M	0
+P	1	Spiral Speed	1	255	T:60
+P	2	Filter Offset	0	127	K
+P	3	Feedback	0	127	N:0:1:
+P	4	Spiral Step Mode	0	2	E:Continuous|Semitone|Scale
+P	5	Spiral Step Semitones	0	11	N:1:1:semi
+P	6	Spiral Step Scale Type	0	2	E:Maj|Min (Natural)|Min (Harmonic)
+P	7	Spiral Sync	0	1	E:Step|Octave
+P	8	Offset Transition Rate	1	62	N:1:1:
+P	9	Spiral Step Transition Rate	0	14	T:61
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	16	Spiral Switch	0	1	E:Off|On
+S	Basic|Step 1|Scale|Step 2|Slow
+T	1595	TECH	Tempo Spiralizer F	-VABD-M	0
+P	1	Spiral Speed	0	19	T:13
+P	2	Filter Offset	0	127	K
+P	3	Feedback	0	127	N:0:1:
+P	4	Spiral Step Mode	0	2	E:Continuous|Semitone|Scale
+P	5	Spiral Step Semitones	0	11	N:1:1:semi
+P	6	Spiral Step Scale Type	0	2	E:Maj|Min (Natural)|Min (Harmonic)
+P	7	Spiral Sync	0	1	E:Step|Octave
+P	8	Offset Transition Rate	1	62	N:1:1:
+P	9	Spiral Step Transition Rate	0	14	T:61
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	15	Direction	0	1	E:Up|Down
+P	16	Spiral Switch	0	1	E:Off|On
+S	Basic|Step 1|Scale|Step 2|Slow
+T	1600	TECH	Isolator	-VABD-M	0
+P	1	On/Off Switch	0	1	E:On|Off
+P	2	Low Level	0	127	N:-64:1:
+P	3	Mid Level	0	127	N:-64:1:
+P	4	High Level	0	127	N:-64:1:
+P	5	Low Mute	0	1	E:Off|On
+P	6	Mid Mute	0	1	E:Off|On
+P	7	High Mute	0	1	E:Off|On
+S	Lo/Hi Boost|Hi Cut|Lo Only|Mid Only|Lo Cut|Near|Flat
+T	1616	TECH	Slice	-VABD-M	0
+P	1	Divide Type	5	11	T:13
+P	2	Gate Time	0	100	N:0:1:%
+P	3	Pan AEG Type	0	4	E:A|B|C|D|E
+P	4	Pan AEG Min Level	0	127	N:0:1:
+P	5	Pan Depth	1	127	N:-63:1:
+P	6	Divide Min Level	0	127	N:0:1:
+P	7	Pan Type	0	9	E:A|B|C|D|E|F|G|H|I|J
+P	8	Drive	0	127	N:0:1:
+P	9	AEG Phase	0	15	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Phase Reset	0	2	E:Off (free run)|KeyOnReset|SEQ Start Reset
+P	13	EQ Low Frequency	4	40	T:3
+P	14	EQ Low Gain	52	76	N:-12:1:dB
+P	15	EQ High Frequency	28	58	T:3
+P	16	EQ High Gain	52	76	N:-12:1:dB
+S	Basic|Slice Beat|8th Pan|16th Mute|Rock
+T	1632	TECH	Tech Modulation	-VABD--	0
+P	1	Mod Speed	0	127	N:0:1:
+P	2	Mod Depth	0	127	N:0:1:
+P	3	Mod Gain	52	76	N:-12:1:dB
+P	4	Mod Mix Balance	1	127	F:drywet
+P	5	Pre Mod HPF Cutoff Frequency	0	52	T:3
+P	6	Mod LPF Cutoff Frequency	34	60	T:3
+P	7	Mod LPF Resonance	10	120	N:1:0.1:
+P	8	Delay Time	1	7400	N:0.1:0.1:ms
+P	9	Delay Time Offset R	0	884	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Feedback Level	1	127	N:-63:1:
+P	12	FB Level Offset R	1	127	N:-63:1:
+P	13	Feedback High Damp	1	10	N:0.1:0.1:
+P	14	FB Hi Damp Offset R	1	19	N:-0.9:0.1:
+S	Mod Chase|Mod Dub|Star Train|Numerator|Active Dist|Astonish|Drift Armor
+T	1576	TECH	Control Filter	-VABD--	0
+P	1	Filter Type	0	4	E:LPF (12dB)|LPF (18dB)|LPF (24dB)|HPF|BPF
+P	2	Cutoff Frequency Control	0	127	N:0:1:
+P	3	Resonance	0	127	N:0:1:
+P	4	Filter Output Level	52	76	N:-12:1:dB
+P	10	Dry/Wet Balance	1	127	F:drywet
+S	LPF12|LPF18|LPF24|BPF|HPF
+T	1648	TECH	Vinyl Break	-VAB--M	0
+P	1	Break	0	1	E:Off|On
+P	2	Speed	0	4	E:Fast|Middle|Slow|Vinyl Stop|Power Off
+P	3	Speed Adjust	0	120	N:30:-0.5:%
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Output Level	1	127	T:47
+S	Fast|Middle|Slow|Vinyl Stop|Power off
+T	1656	TECH	Beat Repeat Even	-VAB--M	0
+P	1	Repeat	0	1	E:Off|On
+P	2	Length	0	8	E:1/256|1/128|1/64|1/32|1/16|1/8|1/4|1/2|1/1
+P	3	Freeze	0	1	E:Off|On
+P	4	Gate Time	0	100	N:0:1:%
+P	5	Attack Time	0	100	N:0:1:%
+P	6	Release Time	0	100	N:0:1:%
+P	7	Play Speed	1	127	N:-1:0.015873016:
+P	8	Pitch Sweep	1	127	N:-63:1:
+P	9	Time Sweep	1	127	N:-63:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Filter Type	0	2	E:Thru|LPF|HPF
+P	12	Cutoff Frequency	0	127	T:46
+P	13	Resonance	0	127	N:0:0.1:
+P	14	Output Level	1	127	T:47
+P	15	Random	0	1	E:Off|On
+P	16	Retrigger Cycle	0	2	E:1Beat|1/2Beat|1/4Beat
+P	17	Retrigger Gate Time	0	100	N:0:1:%
+P	18	Retrigger Attack Time	0	100	N:0:1:%
+P	19	Retrigger Release Time	0	100	N:0:1:%
+P	20	Retrigger Quantize	0	1	E:Off|On
+P	21	Length Change Quantize	0	4	E:1Beat|1/2Beat|1/4Beat|1/8Beat|Off
+S	1/16 x 4|1/16 x 4 Rev.|Trans Gate|Trans Gate + HPF|Pitch Sweep|PitchSweep+HPF|Slow Attack Echo|Broken
+T	1657	TECH	Beat Repeat Triplet	-VAB--M	0
+P	1	Repeat	0	1	E:Off|On
+P	2	Length	0	8	E:1/256T|1/128T|1/64T|1/32T|1/16T|1/8T|1/4T|1/2T|1/1T
+P	3	Freeze	0	1	E:Off|On
+P	4	Gate Time	0	100	N:0:1:%
+P	5	Attack Time	0	100	N:0:1:%
+P	6	Release Time	0	100	N:0:1:%
+P	7	Play Speed	1	127	N:-1:0.015873016:
+P	8	Pitch Sweep	1	127	N:-63:1:
+P	9	Time Sweep	1	127	N:-63:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Filter Type	0	2	E:Thru|LPF|HPF
+P	12	Cutoff Frequency	0	127	T:46
+P	13	Resonance	0	127	N:0:0.1:
+P	14	Output Level	1	127	T:47
+P	15	Random	0	1	E:Off|On
+P	16	Retrigger Cycle	0	2	E:1Beat|1/2Beat|1/4Beat
+P	17	Retrigger Gate Time	0	100	N:0:1:%
+P	18	Retrigger Attack Time	0	100	N:0:1:%
+P	19	Retrigger Release Time	0	100	N:0:1:%
+P	20	Retrigger Quantize	0	1	E:Off|On
+P	21	Length Change Quantize	0	4	E:1Beat|1/2Beat|1/4Beat|1/8Beat|Off
+S	Triplet x 4|Triplet x 4 Rev.|Trans Gate|Trans Gate + HPF|Pitch Sweep|PitchSweep+HPF|Slow Attack Echo|Broken
+T	1658	TECH	Beat Repeat Even+triplet	-VAB--M	0
+P	1	Repeat	0	1	E:Off|On
+P	2	Length	0	16	N:0:1:
+P	3	Freeze	0	1	E:Off|On
+P	4	Gate Time	0	100	N:0:1:%
+P	5	Attack Time	0	100	N:0:1:%
+P	6	Release Time	0	100	N:0:1:%
+P	7	Play Speed	1	127	N:-1:0.015873016:
+P	8	Pitch Sweep	1	127	N:-63:1:
+P	9	Time Sweep	1	127	N:-63:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Filter Type	0	2	E:Thru|LPF|HPF
+P	12	Cutoff Frequency	0	127	T:46
+P	13	Resonance	0	127	N:0:0.1:
+P	14	Output Level	1	127	T:47
+P	15	Random	0	1	E:Off|On
+P	16	Retrigger Cycle	0	2	E:1Beat|1/2Beat|1/4Beat
+P	17	Retrigger Gate Time	0	100	N:0:1:%
+P	18	Retrigger Attack Time	0	100	N:0:1:%
+P	19	Retrigger Release Time	0	100	N:0:1:%
+P	20	Retrigger Quantize	0	1	E:Off|On
+P	21	Length Change Quantize	0	4	E:1Beat|1/2Beat|1/4Beat|1/8Beat|Off
+S	1/16 x 4|1/16 x 4 Rev.|Trans Gate|Trans Gate + HPF|Pitch Sweep|PitchSweep+HPF|Slow Attack Echo|Broken
+T	1659	TECH	Beat Repeat Free	-VAB--M	0
+P	1	Repeat	0	1	E:Off|On
+P	2	Length	0	127	T:48
+P	3	Freeze	0	1	E:Off|On
+P	4	Gate Time	0	100	N:0:1:%
+P	5	Attack Time	0	100	N:0:1:%
+P	6	Release Time	0	100	N:0:1:%
+P	7	Play Speed	1	127	N:-1:0.015873016:
+P	8	Pitch Sweep	1	127	N:-63:1:
+P	9	Time Sweep	1	127	N:-63:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Filter Type	0	2	E:Thru|LPF|HPF
+P	12	Cutoff Frequency	0	127	T:46
+P	13	Resonance	0	127	N:0:0.1:
+P	14	Output Level	1	127	T:47
+P	15	Random	0	1	E:Off|On
+P	16	Retrigger Cycle	0	2	E:1Beat|1/2Beat|1/4Beat
+P	17	Retrigger Gate Time	0	100	N:0:1:%
+P	18	Retrigger Attack Time	0	100	N:0:1:%
+P	19	Retrigger Release Time	0	100	N:0:1:%
+P	20	Retrigger Quantize	0	1	E:Off|On
+P	21	Length Change Quantize	0	4	E:1Beat|1/2Beat|1/4Beat|1/8Beat|Off
+S	1/16 x 4|1/16 x 4 Rev.|Trans Gate|Trans Gate + HPF|Pitch Sweep|PitchSweep+HPF|Slow Atk Echo|Broken|Quintuplet
+T	1664	MISC	VCM EQ 501	-VABD--	0
+P	1	EQ1 (LSH) Frequency	12	84	T:28
+P	2	EQ1 (LSH) Gain	60	300	N:-12:0.1:dB
+P	3	EQ2 Q	0	60	T:29
+P	4	EQ2 Frequency	20	124	T:28
+P	5	EQ2 Gain	0	360	N:-18:0.1:dB
+P	6	EQ3 Q	0	60	T:29
+P	7	EQ3 Frequency	20	124	T:28
+P	8	EQ3 Gain	0	360	N:-18:0.1:dB
+P	9	EQ4 Q	0	60	T:29
+P	10	EQ4 Frequency	20	124	T:28
+P	11	EQ4 Gain	0	360	N:-18:0.1:dB
+P	12	EQ5 (HSH) Frequency	60	124	T:28
+P	13	EQ5 (HSH) Gain	60	300	N:-12:0.1:dB
+P	14	Output Level	60	300	N:-12:0.1:dB
+S	Basic|Bright|Warm|Lo/Hi Boost|Mid Boost|Loud|Dance SD/BD|Radio Speaker|Flat
+T	1672	MISC	Presence	-VABD-M	0
+P	1	Presence	0	100	N:0:1:
+P	2	Texture	0	100	N:0:1:
+P	3	Output Level	0	120	N:-6:0.1:dB
+S	Natural|Heavy|Bright
+T	1680	MISC	Harmonic Enhancer	-VABD--	0
+P	1	HPF Cutoff Frequency	28	58	T:3
+P	2	Drive	0	127	N:0:1:
+P	3	Mix Level	0	127	N:0:1:
+S	Presence|Edge|High Edge|Mid Edge
+T	1688	MISC	Stereophonic Optimizer	-VABD--	0
+P	1	Low Subband Gain Lch	5801	7801	N:-14:0.01:dB
+P	2	Low Subband Gain Rch	5801	7801	N:-14:0.01:dB
+P	3	Mid1 Subband Gain Lch	5801	7801	N:-14:0.01:dB
+P	4	Mid1 Subband Gain Rch	5801	7801	N:-14:0.01:dB
+P	5	Mid2 Subband Gain Lch	5801	7801	N:-14:0.01:dB
+P	6	Mid2 Subband Gain Rch	5801	7801	N:-14:0.01:dB
+P	7	Mid3 Subband Gain Lch	5801	7801	N:-14:0.01:dB
+P	8	Mid3 Subband Gain Rch	5801	7801	N:-14:0.01:dB
+P	9	High Subband Gain Lch	5801	7801	N:-14:0.01:dB
+P	10	High Subband Gain Rch	5801	7801	N:-14:0.01:dB
+P	11	Width Low	0	100	N:0:0.01:
+P	12	Width Mid1	0	100	N:0:0.01:
+P	13	Width Mid2	0	100	N:0:0.01:
+P	14	Width Mid3	0	100	N:0:0.01:
+P	15	Width High	0	100	N:0:0.01:
+P	16	On/Off Switch	0	1	E:Off|On
+S	Focus|Bottom|Top|Center|Acoustic Piano|Drum|EP Tremolo|Organ|Sax
+T	1696	MISC	Talking Modulator	-VABD--	0
+P	1	Vowel	0	4	E:a|i|u|e|o
+P	2	Move Speed	1	62	N:1:1:
+P	3	Drive	0	127	N:0:1:
+P	4	Output Level	0	127	N:0:1:
+S	Basic|Slow
+T	1704	MISC	Wave Folder	-VABD-M	0
+P	1	Fold	0	1000	N:0:0.001:
+P	2	Fold Type	0	1	E:Soft|Hard
+P	3	LFO Depth	0	127	N:0:1:
+P	4	LFO Speed	0	1023	T:62
+P	5	LFO Shape	0	100	N:-50:1:
+P	9	Input Level	0	120	N:-40:0.5:dB
+P	10	Dry/Wet	1	127	F:drywet
+P	11	Output Level	0	120	N:-40:0.5:dB
+P	12	SEQ Depth	0	127	N:0:1:
+P	13	SEQ Clock	0	15	T:63
+P	14	SEQ Pattern	0	9	T:64
+P	15	SEQ Variation	0	100	N:0:1:
+P	16	SEQ Phase Reset	0	3	E:OFF|Key On|Seq Start|Seq Start + Bar
+S	Soft 1|Soft 2|Hard 1|Hard 2|SEQ+LFO 01|SEQ+LFO 02|SEQ+LFO 03|SEQ+LFO 04|SEQ+LFO 05|SEQ+LFO 06|SEQ+LFO 07|SEQ+LFO 08|SEQ+LFO 09|SEQ+LFO 10|Saturator 1|Saturator 2|Saturator 3|Saturator 4
+T	1705	MISC	VCM Mini Filter	-VABD-M	0
+P	1	Cutoff Frequency	0	10000	N:0:0.01:
+P	2	Resonance	0	500	N:0:0.002:
+P	4	Type	0	1	E:LPF|HPF
+P	5	Texture	0	2	E:Retro|Standard|Modern
+P	9	Input Level	0	120	N:-36:0.5:dB
+P	10	Dry/Wet	1	127	F:drywet
+P	11	Output Level	0	120	N:-40:0.5:dB
+S	1970s LPF|1980s LPF|Modern LPF|1970s HPF|1980s HPF|Modern HPF
+T	1706	MISC	VCM Mini Booster	-VABD-M	0
+P	1	EQ Frequency	0	10000	N:0:0.01:
+P	2	Resonance	0	500	N:0:0.002:
+P	3	Gain	0	100	N:0:0.2:dB
+P	4	Type	0	1	E:Low Shelf|High Shelf
+P	5	Texture	0	2	E:Retro|Standard|Modern
+P	9	Input Level	0	120	N:-36:0.5:dB
+P	11	Output Level	0	120	N:-40:0.5:dB
+S	1970s High Boost|1980s High Boost|ModernHighBoost|1970s Low Boost|1980s Low Boost|Modern LowBoost
+T	1712	MISC	Damper Resonance	-VABD--	0
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	16	Damper Control	0	127	N:0:1:
+S	Basic|String Reso|Short|Long
+T	1728	MISC	Pitch Change	-VABD--	0
+P	1	Pitch 1	40	88	N:-24:1:
+P	2	Fine 1	14	114	N:-50:1:
+P	3	Initial Delay 1	0	127	T:7
+P	4	Feedback Level 1	1	127	N:-63:1:
+P	5	Pitch 2	40	88	N:-24:1:
+P	6	Fine 2	14	114	N:-50:1:
+P	7	Initial Delay 2	0	127	T:7
+P	8	Feedback Level 2	1	127	N:-63:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Pan 1	1	127	P
+P	12	Output Level 1	0	127	N:0:1:
+P	13	Pan 2	1	127	P
+P	14	Output Level 2	0	127	N:0:1:
+S	Detune|Oct Echo|Octaver|Plus 4th|Minus 4th|Oval|Step Up|Step Down
+T	1744	MISC	Early Reflection	-VABD--	0
+P	1	Type	0	5	E:S-hall|L-hall|Random|Reverse|Plate|Spring
+P	2	Room Size	0	127	T:6
+P	3	Diffusion	0	10	N:0:1:
+P	4	Initial Delay	0	127	T:5
+P	5	Feedback Level	1	127	N:-63:1:
+P	6	HPF Cutoff Frequency	0	52	T:3
+P	7	LPF Cutoff Frequency	34	60	T:3
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Liveness	0	10	N:0:1:
+P	12	Density	0	3	N:0:1:
+P	13	Feedback High Damp	1	10	N:0.1:0.1:
+S	Close|Far|Reverse|Gate|70s Gate
+T	1760	MISC	Vocoder	-VABD--	1
+P	1	Formant Shift	62	66	E:-2|-1|0|+1|+2
+P	2	Formant Offset	1	127	N:-63:1:
+P	3	Vocoder Attack	0	29	F:time:1:200
+P	4	Vocoder Release	0	23	F:time:10:3000
+P	5	Mic Output Gate Switch	0	1	E:Off|On
+P	7	HPF Cutoff Frequency	27	58	T:3
+P	8	HPF Output Level	0	127	N:0:1:
+P	10	Dry/Wet Balance	1	127	F:drywet
+P	11	Mic Input Level	0	127	T:45
+P	12	Inst Level	0	127	N:0:1:
+P	13	Noise Level	0	127	N:0:1:
+P	14	Output Level	0	127	N:0:1:
+P	15	BPF1 Gain	46	82	N:-18:1:dB
+P	16	BPF2 Gain	46	82	N:-18:1:dB
+P	17	BPF3 Gain	46	82	N:-18:1:dB
+P	18	BPF4 Gain	46	82	N:-18:1:dB
+P	19	BPF5 Gain	46	82	N:-18:1:dB
+P	20	BPF6 Gain	46	82	N:-18:1:dB
+P	21	BPF7 Gain	46	82	N:-18:1:dB
+P	22	BPF8 Gain	46	82	N:-18:1:dB
+P	23	BPF9 Gain	46	82	N:-18:1:dB
+P	24	BPF10 Gain	46	82	N:-18:1:dB
+S	Basic|Fast|Slow
+T	1776	MISC	Noise Gate+comp+eq	-VABD--	0
+P	1	Comp Attack	0	19	T:8
+P	2	Comp Release	0	15	T:9
+P	3	Comp Threshold	79	121	N:-48:1:dB
+P	4	Comp Ratio	0	7	T:10
+P	5	Comp Output Level	0	127	N:0:1:
+P	6	EQ Low Frequency	4	40	T:3
+P	7	EQ Low Gain	52	76	N:-12:1:dB
+P	8	EQ High Frequency	28	58	T:3
+P	9	EQ High Gain	52	76	N:-12:1:dB
+P	11	Noise Gate Attack	0	19	N:1:2.0526316:ms
+P	12	Noise Gate Release	0	15	F:time:10:680
+P	13	Noise Gate Threshold	54	97	N:-73:1:dB
+P	14	EQ Mid Frequency	14	54	T:3
+P	15	EQ Mid Gain	52	76	N:-12:1:dB
+P	16	EQ Mid Width	1	120	N:0.1:0.1:
+S	Basic|Soft Comp|Hard Comp|Limiter

@@ -1,18 +1,54 @@
-# Intro
-MODX M Controller sends and receives the MIDI messages (CC and NRPN) of the Yamaha MODX M, so you can control the synth from your DAW, automate it, and see its settings change in the plugin. It is an early build: the editor is a searchable list of every control.
+# What it is
+MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from your DAW. The sound is made by the synth; the plugin shows and changes everything in it, both ways, and can bring the synth's USB sound into the track. Free, open source, no accounts, no telemetry.
 
-# Quick start
-- On the Yamaha MODX M, turn on MIDI CC receive and transmit (and NRPN where the device has the option).
-- Insert the plugin on a MIDI track whose output goes to the Yamaha MODX M, and send the track's MIDI to the device. Set the plugin's MIDI channel to the one the device listens on.
-- Move a value in the list: the matching message is sent to the device. Turn a knob on the device: the value moves in the plugin.
-- Use the group menu and the search box to find a control. Send all sends every value to the device at once.
-- Every control is an automatable parameter in your DAW.
+# First time
+- On the synth: Utility, Settings, Advanced, MIDI Receive Bulk: On. Connect it by USB and switch it on.
+- Close Yamaha's Expanded Softsynth Plugin and MODX Connect. In your DAW's MIDI settings, switch every MODX M port off. On Windows a port belongs to one program at a time.
+- Load MODX M Controller as an instrument. It finds the synth by itself: the dot at the top turns green and the sound on the synth appears in the window.
+- Play the track: notes, bend and controllers go to the synth. Its USB sound comes back into the same track.
+- Click the status at the top for ports, USB sound and options. If nothing answers, that drawer lists what to check.
+- Before the first store, use Transfer (the two arrows), "Back up everything".
+
+# Working with controls
+- Drag up and down. Shift is fine. The wheel steps. Double click types a value. Ctrl click goes back to the default.
+- Right click: type, default, automate this in the DAW, learn a MIDI controller, and on menus the full list.
+- Envelopes, EQs and filters: drag the round points. On an EQ point the wheel changes the width.
+- Undo and redo are at the top. Transfer, "Hear the original" swaps between your edits and the sound as it was loaded.
+- Hover any control for its full name, range and address.
+
+# Home
+- Top strip: returns, volume, portamento, arpeggio and motion sequencer masters, the eight scenes (right click to edit one).
+- Part list: click a part to edit it, double click its name for another sound, right click to copy, exchange, save, start from scratch or delete. The plus adds a sound.
+- Right side: the sound of the selected part, with tabs for Sound, Arp and Motion. The little arrow buttons open the full settings below.
+- Lower half: the green bar chooses what it shows. Every setting of the synth is in one of these places.
+- Elements, operators and oscillators have Mute and Solo for listening. They do not change the sound that is saved.
+
+# Risers and long envelopes
+- Pitch panel, "Riser...". The first choice sets the bend wheel to 4 octaves down and 2 up: start with the wheel down and sweep up, by hand or with pitch bend automation.
+- The long envelopes use one step of Motion Sequencer lane 4, synced to the tempo, on Pitch, Cutoff or Volume over 1, 2, 4, 8 or 16 bars. It runs while a note is held. Control Assign, Ratio, sets how far it goes.
+
+# Super Knob, Knob Auto, Scenes
+- Super Knob: the switches choose which of the eight knobs follow it; blue is the value with the knob at the left, green at the right, orange in the middle when Mid Position is on.
+- Knob Auto: a step sequencer that moves the Super Knob.
+- Scenes: a scene only recalls what is switched on under Memory.
+
+# Smart Morph
+- Blend parts: put two to four sounds of the same engine on parts 9 to 12, then drag the dot. Part 1 becomes a live mix of them. "Fill 9 to 12 from part 1" gives you a start.
+- Super Knob path: the route the Super Knob takes over a map that was learned on the synth itself. The map travels with the sound.
+
+# Sounds and banks
+- Library (or the magnifier): all presets, the five user banks, and the sounds you saved here. Filter by type, search by name, star your favourites.
+- Read a user bank once and its sounds stay in your library, also without the synth.
+- Store writes the sound into a user place, asks first, then reads it back to be sure.
+- Files are plain SysEx (.syx). Drop one on the window to open it.
+
+# In the DAW
+- 588 lanes always mean the same control: Super Knob, knobs, scene, mix and tone of all 16 parts. 128 more are free: right click any control, "Automate this in the DAW", and the lane takes its name.
+- The sound is saved in the project. When you open the project it goes to the synth again (option "Send the project's sound when it opens"). Nothing stored in the synth is touched.
+- Tempo: click PERF or DAW next to the tempo.
+- MPE: the synth has no MPE of its own. Right click a part, "MPE: spread this part over 8 parts". Each note then plays its own copy, with its own bend and pressure. The synth bends 24 semitones at most.
 
 # Honest status
-- The map has 15 entries (Channel messages). It was written from the maker's documentation, nothing was invented.
-- None of the 15 controls has been tested on the real device. Every control is marked "not tested on hardware yet" in the list. A range that the documentation does not print is assumed to be 0 to 127 and is marked that way.
-- No SysEx and no patch librarian yet. Nothing is sent that is not in the map.
-- Incoming messages from the device are consumed by the plugin and never echoed back. At most 16 values are sent per audio block so the device is not flooded.
-
-# Window
-- Resize by dragging any edge or corner; the shape stays the same. Hover a control for its address (CC or NRPN number).
+- The addresses, ranges and names come from Yamaha's public Data List. The logic is tested against a simulated synth made from that list, in pluginval, and in the real window.
+- It has not been tried on a real MODX M yet. Expect surprises, keep a backup, and report what does not work.
+- Not possible: samples of your own (the synth does not take them over MIDI), user curves, and learning a new Smart Morph map from the plugin.

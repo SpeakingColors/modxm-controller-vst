@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MODX M Controller, mockup</title>
+<style>
+@font-face{font-family:RC;font-weight:400;src:url(@F400@)}@font-face{font-family:RC;font-weight:500;src:url(@F500@)}@font-face{font-family:RC;font-weight:700;src:url(@F700@)}
+html,body{margin:0;height:100%;background:#050507;overflow:hidden}#w{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}canvas{display:block;touch-action:none;outline:none}
+.h{position:absolute;z-index:2}.hn,.hs{left:8px;right:8px;height:8px;cursor:ns-resize}.hn{top:-4px}.hs{bottom:-4px}.he,.hw{top:8px;bottom:8px;width:8px;cursor:ew-resize}.hw{left:-4px}.he{right:-4px}.c{width:14px;height:14px}.ca{left:-5px;top:-5px;cursor:nwse-resize}.cb{right:-5px;top:-5px;cursor:nesw-resize}.cc{left:-5px;bottom:-5px;cursor:nesw-resize}.cd{right:-5px;bottom:-5px;cursor:nwse-resize}
+#l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a9adb8;font:500 16px RC,sans-serif}
+</style></head><body><div id="l">Loading the window...</div><div id="w"><canvas id="c" tabindex="0" aria-label="MODX M Controller window"></canvas><i class="h hn"></i><i class="h hs"></i><i class="h he"></i><i class="h hw"></i><i class="h c ca"></i><i class="h c cb"></i><i class="h c cc"></i><i class="h c cd"></i></div>
+<script>
+const W=1508,H=870,CK=34,C=document.getElementById('c'),PIC=[],SRC=["@WL@","@WR@","@CAT@"];let X=C.getContext('2d'),Z=1,ok=false,memo={},fonts={};
+SRC.forEach((s,i)=>{PIC[i]=new Image();PIC[i].src=s});
+function col(c){c>>>=0;return memo[c]||(memo[c]='rgba('+(c>>16&255)+','+(c>>8&255)+','+(c&255)+','+((c>>>24)/255).toFixed(3)+')')}
+function font(z,b){const k=z*8+b;return fonts[k]||(fonts[k]=(b==2?700:b==1?500:400)+' '+z+'px RC,sans-serif')}
+function size(z){Z=Math.max(.3,Math.min(3,z));const r=devicePixelRatio||1;C.width=Math.round(W*Z*r);C.height=Math.round(H*Z*r);C.style.width=W*Z+'px';C.style.height=H*Z+'px';if(ok)paint()}
+function fit(){size(Math.min(innerWidth/W,innerHeight/H,1.6))}
+function paint(){const s=C.width/W;X.setTransform(s,0,0,s,0,0);for(const [i,x] of [[0,0],[1,W-CK]])if(PIC[i].complete)X.drawImage(PIC[i],x,0,CK,H);X.translate(CK,0);Module._m_draw()}
+function ready(){ok=true;document.getElementById('l').remove();document.fonts.ready.then(()=>{fit();loop()})}
+function loop(t){if(!document.hidden&&Module._m_tick(performance.now()))paint();requestAnimationFrame(loop)}
+const at=e=>{const r=C.getBoundingClientRect();return[(e.clientX-r.left)/Z-CK,(e.clientY-r.top)/Z]};let n=0,lt=0,lx=0,ly=0;
+C.addEventListener('pointerdown',e=>{if(!ok)return;C.focus();C.setPointerCapture(e.pointerId);const[x,y]=at(e),q=performance.now();n=q-lt<350&&Math.hypot(x-lx,y-ly)<6?n+1:1;lt=q;lx=x;ly=y;if((x<0||x>W-2*CK)&&n>1){size(1);return}Module._m_mouse(0,x,y,e.shiftKey,e.ctrlKey||e.metaKey,e.button==2,n);paint()});
+C.addEventListener('pointermove',e=>{if(!ok)return;const[x,y]=at(e);Module._m_mouse(1,x,y,e.shiftKey,e.ctrlKey,0,0)});
+for(const k of['pointerup','pointercancel'])C.addEventListener(k,()=>ok&&Module._m_mouse(2,0,0,0,0,0,0));C.addEventListener('contextmenu',e=>e.preventDefault());
+C.addEventListener('wheel',e=>{if(!ok)return;e.preventDefault();const[x,y]=at(e);Module._m_wheel(x,y,-e.deltaY)},{passive:false});
+addEventListener('keydown',e=>{if(!ok)return;const k=e.key=='Backspace'?8:e.key=='Enter'?13:e.key=='Escape'?27:e.key.length==1&&!e.ctrlKey&&!e.metaKey?e.key.charCodeAt(0):0;if(k&&Module._m_key(k))e.preventDefault()});
+document.querySelectorAll('.h').forEach(h=>h.addEventListener('pointerdown',e=>{h.setPointerCapture(e.pointerId);const z=Z,d=Math.max(20,Math.hypot((e.clientX-innerWidth/2)/W,(e.clientY-innerHeight/2)/H)*1000);const m=q=>size(z*Math.hypot((q.clientX-innerWidth/2)/W,(q.clientY-innerHeight/2)/H)*1000/d);h.onpointermove=m;h.onpointerup=()=>h.onpointermove=null}));
+var Module={};
+</script>
+<script>@JS@</script></body></html>

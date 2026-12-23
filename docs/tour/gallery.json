@@ -1,58 +1,93 @@
 [
  {
-  "title": "MODX M6 controller · Home",
+  "title": "Home: the whole performance",
   "img": "gallery_1.png",
-  "file": "MODX.dc.html",
-  "w": 1588,
-  "h": 1266
+  "file": "",
+  "w": 1508,
+  "h": 870
  },
  {
-  "title": "MODX M6 controller · AWM2",
+  "title": "AWM2 part: elements, filter, envelopes",
   "img": "gallery_2.png",
-  "file": "MODX_AWM2.dc.html",
-  "w": 1588,
-  "h": 762
+  "file": "",
+  "w": 1508,
+  "h": 870
  },
  {
-  "title": "MODX M6 controller · FM-X",
+  "title": "Drum part: one sample per key",
   "img": "gallery_3.png",
-  "file": "MODX_FMX.dc.html",
-  "w": 1588,
-  "h": 911
+  "file": "",
+  "w": 1508,
+  "h": 870
  },
  {
-  "title": "MODX M6 controller · AN-X",
+  "title": "FM-X part: operators and algorithm",
   "img": "gallery_4.png",
-  "file": "MODX_ANX.dc.html",
-  "w": 1588,
-  "h": 707
+  "file": "",
+  "w": 1508,
+  "h": 870
  },
  {
-  "title": "MODX M6 controller · Effects",
+  "title": "AN-X part: oscillators, folder, filters",
   "img": "gallery_5.png",
-  "file": "MODX_FX.dc.html",
-  "w": 1588,
-  "h": 978
+  "file": "",
+  "w": 1508,
+  "h": 870
  },
  {
-  "title": "MODX M6 controller · Motion & Arp",
+  "title": "Algorithm browser with chain and carrier filter",
   "img": "gallery_6.png",
-  "file": "MODX_Motion.dc.html",
-  "w": 1588,
-  "h": 717
+  "file": "",
+  "w": 1508,
+  "h": 870
  },
  {
-  "title": "MODX M6 controller · Smart Morph",
+  "title": "Super Knob and Control Assign",
   "img": "gallery_7.png",
-  "file": "MODX_Morph.dc.html",
-  "w": 1588,
-  "h": 805
+  "file": "",
+  "w": 1508,
+  "h": 870
  },
  {
-  "title": "MODX M6 controller · Library",
+  "title": "Knob Auto",
   "img": "gallery_8.png",
-  "file": "MODX_Library.dc.html",
-  "w": 1588,
-  "h": 686
+  "file": "",
+  "w": 1508,
+  "h": 870
+ },
+ {
+  "title": "Scenes",
+  "img": "gallery_9.png",
+  "file": "",
+  "w": 1508,
+  "h": 870
+ },
+ {
+  "title": "Smart Morph: blend four sounds",
+  "img": "gallery_10.png",
+  "file": "",
+  "w": 1508,
+  "h": 870
+ },
+ {
+  "title": "Effects at a glance",
+  "img": "gallery_11.png",
+  "file": "",
+  "w": 1508,
+  "h": 870
+ },
+ {
+  "title": "Library",
+  "img": "gallery_12.png",
+  "file": "",
+  "w": 1508,
+  "h": 870
+ },
+ {
+  "title": "Output",
+  "img": "gallery_13.png",
+  "file": "",
+  "w": 1508,
+  "h": 870
  }
 ]

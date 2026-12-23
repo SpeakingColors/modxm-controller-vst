@@ -1,9 +1,9 @@
-MODX M Controller install, remove and use
+MODX M Controller install, remove and use (works fully offline)
 =====================================================
 
 Windows
-  Run windows\ModxMController-Setup.exe. It installs two things: the VST3 plugin for your DAW
-  (C:\Program Files\Common Files\VST3, fixed location, all users) and the standalone app plus manual
+  Run windows\ModxMController-Setup.exe. It installs the VST3 and CLAP plugins for your DAW
+  (C:\Program Files\Common Files\VST3 and CLAP, fixed locations, all users) and the standalone app plus manual
   (C:\Program Files\Studio 87\MODX M Controller, the folder the installer asks about).
   Windows may show a blue "unknown publisher" screen because the installer is not signed:
   click "More info", then "Run anyway".
@@ -23,10 +23,19 @@ Linux, DAW installed as a Flatpak (for example Bitwig, Reaper or Ardour from Fla
 
 Linux, DAW installed natively
   Extract linux/ModxMController-linux-vst3.tar.gz into ~/.vst3  (create the folder if needed), then rescan plugins.
-  Remove: delete the "MODX M Controller.vst3" folder from ~/.vst3.
+  For CLAP (Bitwig): extract linux/ModxMController-linux-clap.tar.gz into ~/.clap. Use one of the two, not both.
+  Remove: delete "MODX M Controller.vst3" from ~/.vst3 and "MODX M Controller.clap" from ~/.clap.
 
 
-Settings: this plugin has no preset files. Its values are saved inside your DAW project.
-Manual: ModxMController-manual.pdf (what every control does, and the honest status of the MIDI map).
-Checksums: SHA256SUMS.
+First time with the synth
+  1. MODX M: Utility > Settings > Advanced > MIDI Receive Bulk: On. Connect it by USB and switch it on.
+  2. Close Yamaha's plugin and MODX Connect. In your DAW's MIDI settings, switch every MODX M port off (Windows gives a port to one program only).
+  3. Load "MODX M Controller" as an instrument. It finds the synth by itself; the green dot at the top says Connected.
+  A DAW installed as a Flatpak needs access to MIDI devices (Flatseal: "All devices").
+
+Your files: the sounds you save and the banks you read are in
+  Windows: %APPDATA%\Studio 87\MODX M Controller
+  macOS:   ~/Library/Application Support/Studio 87/MODX M Controller
+  Linux:   ~/.config/Studio 87/MODX M Controller   (Flatpak DAW: ~/.var/app/<DAW id>/config/...)
+Manual: ModxMController-manual.pdf. Checksums: SHA256SUMS.
 Licence: AGPL-3.0-or-later (see LICENSE). Free to use, copy and change.

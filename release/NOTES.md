@@ -1,0 +1,13 @@
+**The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
+
+- **Instrument plugin** (VST3 and CLAP) plus a standalone app. It opens the synth's USB MIDI and USB sound by itself, so it also works in DAWs that block SysEx, such as Ableton Live
+- **Everything can be edited**: all 1645 parameters of AWM2, Drum, FM-X and AN-X parts, 104 effect types, EQs, envelopes, Motion Sequencer, arpeggios, control assign, scenes, Super Knob, Knob Auto, Live Set, system settings
+- **Both ways**: what you turn on the synth moves in the window, and the other way round
+- **Sounds**: browse and search all presets and user banks, load a single part, favourites, read and back up banks, store with a read-back check, files, undo and compare
+- **Automation**: 588 fixed lanes, and 128 free ones for any other control (right click, "Automate this in the DAW"). "Learn" links a knob of any MIDI controller
+- **Total recall**: the sound is saved in the DAW project and sent to the synth when you open it
+- **More than the original**: algorithm browser with a chain and carrier filter, long tempo-synced envelopes and risers of 1 to 16 bars, blending four sounds with a dot, MPE by spreading a part over several parts, spectrum and loudness page
+
+**Honest status:** tested against a simulated MODX M built from Yamaha's own Data List, in pluginval and in a real window. **Not tested on a real MODX M yet.** Back up your user banks first (Transfer, "Back up everything").
+
+On the synth: Utility > Settings > Advanced > MIDI Receive Bulk: On. Close Yamaha's own plugin and MODX Connect while you use this one. One zip with installers, manual and INSTALL.txt. Free and open source, not made or endorsed by Yamaha.

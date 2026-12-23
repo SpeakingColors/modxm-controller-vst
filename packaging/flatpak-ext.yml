@@ -18,9 +18,11 @@ modules:
     build-commands:
       - git clone --depth 1 --branch 8.0.16-security https://github.com/juce-framework/JUCE.git third_party/JUCE
       - cmake -S . -B _b -G Ninja -DCMAKE_BUILD_TYPE=Release
-      - cmake --build _b --parallel 2 --target ModxMController_VST3
+      - cmake --build _b --parallel 2 --target ModxMController_VST3 ModxMController_CLAP
       - mkdir -p /app/extensions/Plugins/ModxMController/vst3
       - cp -r "$(find _b -type d -name '*.vst3' | head -1)" /app/extensions/Plugins/ModxMController/vst3/
+      - mkdir -p /app/extensions/Plugins/ModxMController/clap
+      - cp "$(find _b -name '*.clap' | head -1)" /app/extensions/Plugins/ModxMController/clap/
     sources:
       - type: dir
         path: .

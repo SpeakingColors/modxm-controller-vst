@@ -1,47 +1,53 @@
 cmake_minimum_required(VERSION 3.22)
-project(ModxMController VERSION 0.2.1 LANGUAGES C CXX)
+project(ModxMController VERSION 0.3.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Pure C++ core and its tests (no JUCE needed): ctest, or `sh tests/run.sh`
+# The sound model, the logic and the window are pure C++; their tests need no JUCE: ctest, or `sh tests/run.sh`
 enable_testing()
-add_executable(core_test tests/test_core.cpp)
-add_test(NAME core COMMAND core_test ${CMAKE_SOURCE_DIR}/map/params.csv)
-add_executable(sysex_test tests/test_sysex.cpp)
-add_test(NAME sysex COMMAND sysex_test)
-add_executable(sysexmap_test tests/test_sysexmap.cpp)
-add_test(NAME sysexmap COMMAND sysexmap_test ${CMAKE_SOURCE_DIR}/map/sysex_params.csv)
+add_executable(model_test tests/test_model.cpp)
+add_test(NAME model COMMAND model_test ${CMAKE_SOURCE_DIR}/data)
+add_executable(ui_test tests/test_ui.cpp)
+add_test(NAME ui COMMAND ui_test ${CMAKE_SOURCE_DIR}/data 3000)
+add_executable(resampler_test tests/test_resampler.cpp)
+add_test(NAME resampler COMMAND resampler_test)
 
 # The plugin needs JUCE. CI clones it into third_party/JUCE.
 if(EXISTS ${CMAKE_SOURCE_DIR}/third_party/JUCE/CMakeLists.txt)
     add_subdirectory(third_party/JUCE)
     include(FetchContent)
-    FetchContent_Declare(cat_ui GIT_REPOSITORY https://github.com/SpeakingColors/cat-ui GIT_TAG c247023b9e61e1eda3de6f1da8170f08c4376501)
-    FetchContent_MakeAvailable(cat_ui)
+    # CLAP version of the plugin (MIT licensed wrapper), pinned to one commit
+    FetchContent_Declare(clap_juce GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions GIT_TAG cacbc07d54a86f35c2c4430ab37cdb57b6b746da)
+    FetchContent_MakeAvailable(clap_juce)
 
-    juce_add_binary_data(ModxMControllerData SOURCES map/params.csv map/sysex_params.csv assets/fonts/RobotoCondensed-Regular.ttf assets/fonts/RobotoCondensed-Medium.ttf assets/fonts/RobotoCondensed-Bold.ttf)
+    file(GLOB MODXM_DATA ${CMAKE_SOURCE_DIR}/data/*.tsv ${CMAKE_SOURCE_DIR}/assets/fonts/*.ttf ${CMAKE_SOURCE_DIR}/assets/wood/*.jpg)
+    juce_add_binary_data(ModxMControllerData SOURCES ${MODXM_DATA} assets/icon.svg)
     set_target_properties(ModxMControllerData PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
     juce_add_plugin(ModxMController
         COMPANY_NAME "Studio 87"
         PLUGIN_MANUFACTURER_CODE Stu8
         PLUGIN_CODE Mx01
+        BUNDLE_ID com.studio87.modxmcontroller
+        ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
         FORMATS VST3 Standalone
         PRODUCT_NAME "MODX M Controller"
-        IS_MIDI_EFFECT TRUE
+        IS_SYNTH TRUE
+        IS_MIDI_EFFECT FALSE
         NEEDS_MIDI_INPUT TRUE
         NEEDS_MIDI_OUTPUT TRUE
-        VST3_CATEGORIES Tools
+        VST3_CATEGORIES Instrument External
         COPY_PLUGIN_AFTER_BUILD FALSE)
     target_sources(ModxMController PRIVATE src/Plugin.cpp)
     target_include_directories(ModxMController PRIVATE src)
     target_compile_definitions(ModxMController PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
-    target_link_libraries(ModxMController PRIVATE ModxMControllerData cat_ui::cat_ui juce::juce_audio_utils juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+    target_link_libraries(ModxMController PRIVATE ModxMControllerData juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
+    clap_juce_extensions_plugin(TARGET ModxMController CLAP_ID "com.studio87.modxmcontroller" CLAP_FEATURES instrument synthesizer)
 
-    # Dev tool: renders the Home page offscreen for the mockup comparison (build with --target render_home)
-    juce_add_console_app(render_home PRODUCT_NAME render_home)
-    target_sources(render_home PRIVATE tools/render_home.cpp)
-    target_include_directories(render_home PRIVATE src)
-    target_compile_definitions(render_home PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
-    target_link_libraries(render_home PRIVATE cat_ui::cat_ui juce::juce_gui_basics juce::juce_recommended_config_flags)
+    # The real plugin and window against the pretend synth: build with --target plugin_test, run with xvfb-run
+    juce_add_console_app(plugin_test PRODUCT_NAME plugin_test NEEDS_CURL FALSE)
+    target_sources(plugin_test PRIVATE tests/test_plugin.cpp)
+    target_include_directories(plugin_test PRIVATE src)
+    target_compile_definitions(plugin_test PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JucePlugin_Name="MODX M Controller" JucePlugin_VersionString="test" JucePlugin_IsSynth=1 JucePlugin_WantsMidiInput=1 JucePlugin_ProducesMidiOutput=1)
+    target_link_libraries(plugin_test PRIVATE ModxMControllerData juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
 endif()

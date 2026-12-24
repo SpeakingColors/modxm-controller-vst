@@ -55,7 +55,7 @@ public:
     {
         if (k == "name") return now_.str("name", {}); if (k == "message") return clock - messageAt < (messageBad ? 9000 : 4500) || busyJob() ? message : std::string();
         if (k == "status") return chk.stage ? "Checking..." : job.kind == Job::Bank ? "Reading bank" : busyJob() ? "Reading..." : online ? out.size() > 60 ? "Sending..." : "Connected" : platInfo("status", a); if (k == "device") return std::to_string(device + 1); if (k == "tempo") return std::to_string(int(std::lround(tempo)));
-        return platInfo(k, a);
+        if (k == "scannote") return scanNote; return platInfo(k, a);
     }
     float num(const std::string& k, int a = 0) override
     {
@@ -263,7 +263,7 @@ private:
     void noAnswer()
     {
         const Job j = job; if (j.kind == Job::Sure) { job = {}; return; } if (j.kind == Job::Bank) { if (!bankGot && ++bankMiss >= 4) { job = {}; writing = 0; backup = -1; say("The synth does not send its stored sounds. Nothing was read or changed. Check MIDI Receive Bulk and the device number.", true); return; } nextInBank(); return; }
-        if (j.kind == Job::Kinds && j.tries >= 1) { job = {}; if (!online || ++scanMiss >= 3) { scanning = false; saveKinds(); say(online ? "The synth does not send its presets. Please run Check the synth and send the report." : "The synth is not connected. The reading goes on where it stopped when you start it again.", true); } else scanSkip.insert(j.no); return; } if (j.kind == Job::Check) { checkDump(false); return; } if (j.tries < 1) { again(false); job.broken = j.broken; return; } job = {};
+        if (j.kind == Job::Kinds && j.tries >= 1) { job = {}; if (!online || ++scanMiss >= 3) { scanning = false; saveKinds(); scanNote = online ? "The synth does not send its presets. Please run Check the synth and send the report." : "The synth is not connected. The reading goes on where it stopped when you start it again."; say(scanNote, true); } else scanSkip.insert(j.no); return; } if (j.kind == Job::Check) { checkDump(false); return; } if (j.tries < 1) { again(false); job.broken = j.broken; return; } job = {};
         if (j.broken && (j.kind == Job::Read || j.kind == Job::Part)) { say("The synth answered, but the data could not be read. Please run Check the synth and send the report.", true); return; }
         if (j.kind == Job::Verify) say("The synth did not send the sound back, so it could not be checked. Turn MIDI Receive Bulk on (Utility, Settings, Advanced).", true);
         else if (j.kind == Job::Old) noOldCopy(); else say(online ? "The synth did not send the sound. Check MIDI Receive Bulk and the device number." : "The synth is not connected", true);
@@ -386,14 +386,14 @@ public:
     void saveKinds() { platform("kinds", 0, 0, {}); }
     std::string kindText() const { std::string s = "MODX M preset types 1\n"; for (size_t i = 0; i < kinds.size(); ++i) if (kinds[i] >= 0) s += std::to_string(i + 1) + "\t" + std::to_string(kinds[i]) + "\n"; return s; }
     void kindText(const std::string& s) { const auto l = split(s, '\n'); if (l.empty() || l[0].compare(0, 21, "MODX M preset types 1") != 0) return; for (size_t i = 1; i < l.size(); ++i) { const int no = std::atoi(l[i].c_str()) - 1; const auto t = l[i].find('\t'); if (t == std::string::npos || no < 0 || size_t(no) >= kinds.size()) continue; const int k = std::atoi(l[i].c_str() + t); if ((k & 15) == 0 || k >> 4 < 1 || k >> 4 > 16) continue; kindsKnown += kinds[size_t(no)] < 0; kinds[size_t(no)] = k; } }
-    void scan() { if (scanning) { scanning = false; if (job.kind == Job::Kinds) job = {}; saveKinds(); say("Stopped. What was read is kept."); return; } if (!online) { say("The synth is not connected", true); return; } scanning = true; scanMiss = scanDone = 0; scanSkip.clear(); scanFrom = clock; say("Reading what kind of sound each preset is. You can go on playing."); }
+    void scan() { if (scanning) { scanning = false; if (job.kind == Job::Kinds) job = {}; saveKinds(); say("Stopped. What was read is kept."); return; } if (!online) { scanNote = "The synth is not connected, so the types could not be read."; say(scanNote, true); return; } scanNote.clear(); scanning = true; scanMiss = scanDone = 0; scanSkip.clear(); scanFrom = clock; say("Reading what kind of sound each preset is. You can go on playing."); }
     void nextKind()
     {
         for (size_t i = 0; i < kinds.size(); ++i) if (kinds[i] < 0 && !scanSkip.count(int(i))) { start(Job::Kinds, addr4(kHeader, 0, int(i) / 128, int(i) % 128), 1500); job.no = int(i); return; }
         scanning = false; saveKinds(); say(kindsKnown == int(kinds.size()) ? "Done: the type of every preset is known" : "Done: " + std::to_string(kindsKnown) + " of " + std::to_string(kinds.size()) + " presets are known");
     }
     float scanLeft() const { if (!scanning || scanDone < 8) return -1; return float((clock - scanFrom) / scanDone * double(int(kinds.size()) - kindsKnown - int(scanSkip.size())) / 1000); }
-    bool scanning = false; int scanMiss = 0, scanDone = 0, kindsKnown = 0; double scanFrom = 0; std::set<int> scanSkip; std::vector<int> kinds;
+    std::string scanNote; bool scanning = false; int scanMiss = 0, scanDone = 0, kindsKnown = 0; double scanFrom = 0; std::set<int> scanSkip; std::vector<int> kinds;
     int kindAt(int no) override { return no >= 0 && size_t(no) < kinds.size() ? kinds[size_t(no)] : -1; }
 private:
     void favour(const std::string& n) { if (n.empty()) return; if (!favs.erase(n)) favs.insert(n); platform("favs", 0, 0, {}); }

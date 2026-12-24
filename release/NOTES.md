@@ -1,5 +1,8 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.5**
+- Clicking a synthesis filter starts the reading of the preset types by itself, and an empty list always says why it is empty.
+
 **New in 0.3.4: see and filter the synthesis**
 - Every sound in the list shows what it is made of: AWM2 (samples), AN-X (analog), FM-X or drums. Filter by it, and by one part or several.
 - Yamaha prints no list of this, so press "Read the type of every preset from the synth" once. It runs in the background, can be stopped, goes on where it was, and is remembered. Nothing on the synth is changed.

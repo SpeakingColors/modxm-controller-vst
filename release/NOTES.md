@@ -1,5 +1,10 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.4: see and filter the synthesis**
+- Every sound in the list shows what it is made of: AWM2 (samples), AN-X (analog), FM-X or drums. Filter by it, and by one part or several.
+- Yamaha prints no list of this, so press "Read the type of every preset from the synth" once. It runs in the background, can be stopped, goes on where it was, and is remembered. Nothing on the synth is changed.
+- New option "Double click resets a control": turns double click (type a value) and Ctrl click (back to the default) round, for every project.
+
 **New in 0.3.3: reads a real MODX M**
 - Whole sounds, banks and storing: the length number in Yamaha's dumps also counts the address, which their list does not say. Older versions took every answer of a real synth for damaged ("The synth did not send the sound").
 - "Check the synth" now also writes down the raw answers, and tries smaller questions when the whole sound does not come.
@@ -27,6 +32,6 @@
 - **Total recall**: the sound is saved in the DAW project and sent to the synth when you open it
 - **More than the original**: algorithm browser with a chain and carrier filter, long tempo-synced envelopes and risers of 1 to 16 bars, blending four sounds with a dot, MPE by spreading a part over several parts, spectrum and loudness page
 
-**Honest status:** tested against a simulated MODX M built from Yamaha's own Data List, in pluginval and in a real window. **First contact with a real MODX M6 (firmware 3.00): presets, notes, sound and single values work; reading whole sounds is fixed in this version but not confirmed on the synth yet.** Back up your user banks first (Transfer, "Back up everything").
+**Honest status:** tested against a simulated MODX M built from Yamaha's own Data List, in pluginval and in a real window. **On a real MODX M6 (firmware 3.00) so far: presets, notes, USB sound, single values and reading a whole sound with its parts and loading a preset into a part work. Storing and reading the preset types are not confirmed there yet.** Back up your user banks first (Transfer, "Back up everything").
 
 On the synth: Utility > Settings > Advanced > MIDI Receive Bulk: On. Close Yamaha's own plugin and MODX Connect while you use this one. One zip with installers, manual and INSTALL.txt. Free and open source, not made or endorsed by Yamaha.

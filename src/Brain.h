@@ -26,7 +26,7 @@ class Brain : public Host
 {
 public:
     using Mem = std::map<uint32_t, Bytes>;
-    explicit Brain(const Data& data) : d(data), now_(data), orig(data) {}
+    explicit Brain(const Data& data) : d(data), now_(data), orig(data) { kinds.assign(data.perfs.size(), -1); }
     Outbox out; bool compareOn = false, follow = true, autoread = true, notes = true, mpe = false; int device = 0, mpeBase = 0, mpeCount = 0;
     double clock = 0; std::vector<Ref> visible; bool online = false; float cpuGap = 2;
 
@@ -53,15 +53,15 @@ public:
 
     std::string info(const std::string& k, int a = 0) override
     {
-        if (k == "name") return now_.str("name", {}); if (k == "message") return clock - messageAt < (messageBad ? 9000 : 4500) || (job.kind && job.kind != Job::Sure) ? message : std::string();
-        if (k == "status") return chk.stage ? "Checking..." : job.kind == Job::Bank ? "Reading bank" : job.kind && job.kind != Job::Sure ? "Reading..." : online ? out.size() > 60 ? "Sending..." : "Connected" : platInfo("status", a); if (k == "device") return std::to_string(device + 1); if (k == "tempo") return std::to_string(int(std::lround(tempo)));
+        if (k == "name") return now_.str("name", {}); if (k == "message") return clock - messageAt < (messageBad ? 9000 : 4500) || busyJob() ? message : std::string();
+        if (k == "status") return chk.stage ? "Checking..." : job.kind == Job::Bank ? "Reading bank" : busyJob() ? "Reading..." : online ? out.size() > 60 ? "Sending..." : "Connected" : platInfo("status", a); if (k == "device") return std::to_string(device + 1); if (k == "tempo") return std::to_string(int(std::lround(tempo)));
         return platInfo(k, a);
     }
     float num(const std::string& k, int a = 0) override
     {
         if (k == "undo") return float(done.size()); if (k == "redo") return float(undone.size()); if (k == "edited") return edited; if (k == "message") return messageBad; if (k == "compare") return compareOn; if (k == "online") return online ? 1.f : platNum("online", a); if (k == "solo") return float(solo >> a & 1); if (k == "opmute") return float(opMute >> a & 1); if (k == "opsolo") return float(opSolo >> a & 1);
-        if (k == "asked") return clock < askedUntil; if (k == "filebank") return float(fileBank.size()); if (k == "busy") return (job.kind != 0 && job.kind != Job::Sure) || chk.stage || writing || out.size() > 60; if (k == "progress") return chk.stage ? chk.progress() : job.kind == Job::Bank ? float(places.size() ? bankAt : 0) / float(std::max(size_t(1), places.size())) : sending && out.size() ? 1 - float(out.size()) / float(sending) : 0; if (k == "temposync") return tempoSync; if (k == "fav") return favs.count(info("name")) > 0; if (k == "favs") return float(favs.size()); if (k.compare(0, 6, "isfav:") == 0) return favs.count(k.substr(6)) > 0;
-        if (k == "follow") return follow; if (k == "autoread") return autoread; if (k == "notes") return notes; if (k == "mpe") return mpe; return platNum(k, a);
+        if (k == "asked") return clock < askedUntil; if (k == "filebank") return float(fileBank.size()); if (k == "busy") return busyJob() || chk.stage || writing || out.size() > 60; if (k == "progress") return chk.stage ? chk.progress() : job.kind == Job::Bank ? float(places.size() ? bankAt : 0) / float(std::max(size_t(1), places.size())) : sending && out.size() ? 1 - float(out.size()) / float(sending) : 0; if (k == "temposync") return tempoSync; if (k == "fav") return favs.count(info("name")) > 0; if (k == "favs") return float(favs.size()); if (k.compare(0, 6, "isfav:") == 0) return favs.count(k.substr(6)) > 0;
+        if (k == "follow") return follow; if (k == "autoread") return autoread; if (k == "notes") return notes; if (k == "mpe") return mpe; if (k == "kindsknown") return float(kindsKnown); if (k == "scanning") return scanning; if (k == "scanleft") return scanLeft(); return platNum(k, a);
     }
     void cmd(const std::string& c, int a = 0, int b = 0, const std::string& s = {}) override
     {
@@ -80,7 +80,7 @@ public:
         else if (c == "envelope") longEnvelope(a, b, s);
         else if (c == "morph") { morphX = float(a) / 1000; morphY = float(b) / 1000; if (!morphing) { morphing = true; morphBefore = std::make_shared<Mem>(now_.mem); } blend(); } else if (c == "morphend") { if (morphing) push({ {}, morphBefore, std::make_shared<Mem>(now_.mem) }); morphing = false; }
         else if (c == "morphfill") edit([&] { const Perf t = now_; for (int i = 8; i < 12; ++i) now_.copyPart(t, 0, i); }, -1, true); else if (c == "morphclear") edit([&] { for (int i = 8; i < 12; ++i) erase(i); }, -1, true);
-        else if (c == "sound") play(a, s); else if (c == "loadpart") toPart(a, b & 15, b >> 4); else if (c == "step") step(a);
+        else if (c == "sound") play(a, s); else if (c == "scanpresets") scan(); else if (c == "loadpart") toPart(a, b & 15, b >> 4); else if (c == "step") step(a);
         else if (c == "fav") { favour(info("name")); } else if (c == "favname") favour(s);
         else if (c == "readbank") { backup = -1; writing = 0; startBank(a); } else if (c == "backup") { backup = 0; writing = 0; startBank(0); } else if (c == "check") startCheck();
         else if (c == "store") store(a, b); else if (c == "save") saveBytes(info("name"), flat(now_.dump(device, 4, 0, 0))); else if (c == "savepart") saveBytes(now_.str("pname", { uint8_t(a) }) + " (part)", flat(now_.partDump(device, a, 0)));
@@ -125,11 +125,12 @@ public:
         if (job.kind && clock > job.deadline) { if (!job.got.empty()) finish(false); else noAnswer(); }
         if (writing == 2 && out.size() == 0 && clock > writeAt) { writing = 3; startBank(writeBank, places); }
         if (writing == 2 && out.size() > 0) writeAt = clock + 800;
-        if (checkWanted && (!job.kind || job.kind == Job::Sure) && !writing) startCheck(); if (chk.stage) tickCheck();
-        if (readAt > 0 && clock > readAt && (!job.kind || job.kind == Job::Sure) && !writing && !chk.stage) { readAt = 0; read(); } if (fxAt > 0 && clock > fxAt) { fxAt = 0; const auto& b = d.blocks[size_t(now_.par(fxRef.param).block)]; ask(b.key.c_str(), fxRef.i, 4); }
+        if (checkWanted && !busyJob() && !writing) startCheck(); if (chk.stage) tickCheck();
+        if (readAt > 0 && clock > readAt && !busyJob() && !writing && !chk.stage) { readAt = 0; read(); } if (fxAt > 0 && clock > fxAt) { fxAt = 0; const auto& b = d.blocks[size_t(now_.par(fxRef.param).block)]; ask(b.key.c_str(), fxRef.i, 4); }
+        if (scanning && !job.kind && !writing && !chk.stage && !checkWanted && readAt <= 0 && verifyAt <= 0 && out.size() == 0 && clock > quietUntil) nextKind();
         if (verifyAt > 0 && clock > verifyAt && out.size() == 0) { verifyAt = 0; start(Job::Verify, addr4(kHeader, 1, vBank, vNo), 3000); }
         if (tempoSync && std::lround(tempo) != sentTempo && tempo > 0) { sentTempo = int(std::lround(tempo)); const Ref r = ref("com2", "Tempo"); set(r, sentTempo); }
-        if (out.size() == 0) sending = 0; pollLeft -= ms; if ((!job.kind || job.kind == Job::Sure) && !chk.stage && out.size() < 3 && pollLeft <= 0) poll();
+        if (out.size() == 0) sending = 0; pollLeft -= ms; if (!busyJob() && !chk.stage && out.size() < 3 && pollLeft <= 0) poll();
     }
     void setTempo(double t) { tempo = t; }
     // Sounds from files: every performance found in it. Returns how many.
@@ -163,7 +164,8 @@ public:
     Ref locate(uint32_t a4) const { Ref r; const int bi = now_.blockAt(a4 >> 7); if (bi < 0) return r; const int off = int(a4 & 127); for (int id : d.blocks[size_t(bi)].params) if (now_.par(id).off == off) { r.param = id; break; } if (!r.ok()) return r; idxOf(bi, a4 >> 7, r.i); return r; }
 private:
     struct Step { std::vector<std::pair<Ref, std::pair<int, int>>> v; std::shared_ptr<Mem> a, b; };
-    struct Job { enum { None, Read, Bank, Verify, Part, Old, Check, Sure }; int kind = 0, bank = 0, no = 0, part = 0, from = 0, tries = 0; bool open = false, broken = false, skip = false, hadPrev = false; uint32_t head = 0, want = 0; double deadline = 0, sent = 0; Mem got, prev; } job;
+    bool busyJob() const { return job.kind && job.kind != Job::Sure && job.kind != Job::Kinds; }   // the last two run in the background and give way to everything
+    struct Job { enum { None, Read, Bank, Verify, Part, Old, Check, Sure, Kinds }; int kind = 0, bank = 0, no = 0, part = 0, from = 0, tries = 0; bool open = false, broken = false, skip = false, hadPrev = false; uint32_t head = 0, want = 0; double deadline = 0, sent = 0; Mem got, prev; } job;
     // ---- user curves and tunings: they live in the synth, not in a sound ----
     static bool isOwn(const std::string& k) { return k == "curve" || k == "cvname" || k == "mtune" || k == "mtname"; }
     void putOwn(const char* k, int off, int u, int v) { Ref r; r.param = d.find(k, off); r.i.u = uint8_t(u); if (!r.ok()) return; now_.set(r, now_.par(r.param).clamp(v)); sendParam(r); }
@@ -261,7 +263,7 @@ private:
     void noAnswer()
     {
         const Job j = job; if (j.kind == Job::Sure) { job = {}; return; } if (j.kind == Job::Bank) { if (!bankGot && ++bankMiss >= 4) { job = {}; writing = 0; backup = -1; say("The synth does not send its stored sounds. Nothing was read or changed. Check MIDI Receive Bulk and the device number.", true); return; } nextInBank(); return; }
-        if (j.kind == Job::Check) { checkDump(false); return; } if (j.tries < 1) { again(false); job.broken = j.broken; return; } job = {};
+        if (j.kind == Job::Kinds && j.tries >= 1) { job = {}; if (!online || ++scanMiss >= 3) { scanning = false; saveKinds(); say(online ? "The synth does not send its presets. Please run Check the synth and send the report." : "The synth is not connected. The reading goes on where it stopped when you start it again.", true); } else scanSkip.insert(j.no); return; } if (j.kind == Job::Check) { checkDump(false); return; } if (j.tries < 1) { again(false); job.broken = j.broken; return; } job = {};
         if (j.broken && (j.kind == Job::Read || j.kind == Job::Part)) { say("The synth answered, but the data could not be read. Please run Check the synth and send the report.", true); return; }
         if (j.kind == Job::Verify) say("The synth did not send the sound back, so it could not be checked. Turn MIDI Receive Bulk on (Utility, Settings, Advanced).", true);
         else if (j.kind == Job::Old) noOldCopy(); else say(online ? "The synth did not send the sound. Check MIDI Receive Bulk and the device number." : "The synth is not connected", true);
@@ -271,6 +273,7 @@ private:
         if (job.kind == Job::Check) { checkDump(whole); return; }
         bool live = false; for (auto& b : job.got) live = live || !Perf::isPerf(b.first); if (live) { if (job.broken) say("The page came in damaged. Read it again.", true); else for (auto& b : job.got) if (!Perf::isPerf(b.first)) now_.mem[b.first] = b.second; job = {}; return; }
         const int h1 = int(job.head >> 14 & 127), h2 = int(job.head >> 7 & 127), h3 = int(job.head & 127); if (job.got.empty()) { if (job.kind) noAnswer(); else job = {}; return; }
+        if (job.kind == Job::Kinds) { if ((job.broken || !whole) && job.tries < 2) { again(false); return; } const Job j = job; job = {}; if (j.broken) { scanSkip.insert(j.no); return; } scanMiss = 0; ++scanDone; learnKind(j.no, j.got); if (scanDone % 64 == 0) saveKinds(); return; }
         const bool twice = job.kind == Job::Bank || job.kind == Job::Old || job.kind == Job::Sure, single = !job.kind && h1 == 4 && h2 == 1, odd = job.broken || !whole || (twice && !(job.hadPrev && job.prev == job.got)) || (!single && lacking(job.got));   // pieces lost on the way: ask again, and only believe what comes the same twice
         if (odd && !(job.kind && !job.broken && job.hadPrev && job.prev == job.got))
         {
@@ -289,7 +292,7 @@ private:
         }
         if (j.kind == Job::Part) { Perf t(d); t.mem = j.got; if (t.engine(j.from) == Engine::None) { say("That sound has no part " + std::to_string(j.from + 1), true); return; } edit([&] { now_.copyPart(t, j.from, j.part); }, j.part, true); say("Loaded into part " + std::to_string(j.part + 1)); return; }
         if (j.kind == Job::Sure) { if (j.got != shown && only(now_.mem) == shown && !compareOn) load(j.got, false); shown.clear(); return; }
-        if (j.kind == Job::Read || (h1 == 4 && h2 == 0 && h3 == 0)) { load(j.got, false); if (j.kind) say("Read " + info("name")); start(Job::Sure, addr4(kHeader, 4, 0, 0), 3000); job.prev = j.got; job.hadPrev = true; shown = j.got; return; }   // seen at once, then read once more to be sure nothing got lost
+        if (j.kind == Job::Read || (h1 == 4 && h2 == 0 && h3 == 0)) { load(j.got, false); if (j.kind) say("Read " + info("name")); if (curBank == 0 && curNo >= 0 && size_t(curNo) < d.perfs.size() && d.perfs[size_t(curNo)].name == info("name") && kinds[size_t(curNo)] < 0) { learnKind(curNo, j.got); saveKinds(); } start(Job::Sure, addr4(kHeader, 4, 0, 0), 3000); job.prev = j.got; job.hadPrev = true; shown = j.got; return; }   // seen at once, then read once more to be sure nothing got lost
         if (h1 == 4 && h2 == 1) { Perf t(d); t.mem = j.got; now_.copyPart(t, h3, h3); notifyAll(); }
     }
     void startBank(int b, std::vector<int> at = {}) { if (!online) { writing = 0; say("The synth is not connected", true); return; } if (at.empty()) for (int i = 0; i < 128; ++i) at.push_back(i); places = std::move(at); bankAt = 0; bankGot = bankBad = bankMiss = 0; bankWait = 2500; job = {}; job.kind = Job::Bank; job.bank = b; nextInBank(); }
@@ -312,7 +315,7 @@ private:
     void noOldCopy() { noCopy = true; askedUntil = clock + 9000; say("The synth does not show what is stored there, so there is no safety copy. Click Store again to go on without one.", true); }
     void store(int b, int n)
     {
-        if (!online) { say("The synth is not connected", true); return; } if (!complete || !now_.mem.count(d.blocks[size_t(d.blockByKey.at("com1"))].addr({}))) { say("There is no complete sound here yet. Read one from the synth first.", true); return; } if ((job.kind && job.kind != Job::Sure) || writing) { say("Wait until the synth is done", true); return; }
+        if (!online) { say("The synth is not connected", true); return; } if (!complete || !now_.mem.count(d.blocks[size_t(d.blockByKey.at("com1"))].addr({}))) { say("There is no complete sound here yet. Read one from the synth first.", true); return; } if (busyJob() || writing) { say("Wait until the synth is done", true); return; }
         const auto* there = stored(b + 1, n); const bool same = b == vBank && n == vNo; if (clock >= askedUntil || !same) { vBank = b; vNo = n; noCopy = false; askedUntil = clock + 6000; Perf t(d); if (there) t.mem = *there; say(there ? "This replaces \"" + t.str("name", {}) + "\". Click once more to do it." : "This replaces what is stored there. Click once more to do it."); return; } askedUntil = 0;
         toStore = only(now_.mem); storedTwice = false; if (noCopy) { noCopy = false; doStore(); return; } say("Making a safety copy of what is there..."); start(Job::Old, addr4(kHeader, 1, b, n), 3000);
     }
@@ -323,7 +326,7 @@ private:
     void line(const std::string& t) { chk.text += t + "\n"; }
     static std::string hex(uint32_t a3) { char t[16]; std::snprintf(t, sizeof t, "%02X %02X %02X", a3 >> 14 & 127, a3 >> 7 & 127, a3 & 127); return t; }
     bool checkWanted = false;   // asked for while a sound was being read: starts right after it
-    void startCheck() { if (chk.stage) return; if (writing || job.kind == Job::Bank) { say("Wait until the synth is done", true); return; } if (job.kind && job.kind != Job::Sure) { checkWanted = true; say("The check starts in a moment"); return; } checkWanted = false; chk = {}; chk.stage = 1; chk.since = clock; readAt = 0; line("MODX M Controller " + platInfo("version", 0) + ": check of the synth. Only reading, nothing was changed.\n"); line("Port: " + platInfo("port", 0)); line("Device number: " + std::to_string(device + 1)); out.push(identityRequest(), 0, 5); say("Checking the synth. Please do not touch it for a minute."); }
+    void startCheck() { if (chk.stage) return; if (writing || job.kind == Job::Bank) { say("Wait until the synth is done", true); return; } if (busyJob()) { checkWanted = true; say("The check starts in a moment"); return; } checkWanted = false; chk = {}; chk.stage = 1; chk.since = clock; readAt = 0; line("MODX M Controller " + platInfo("version", 0) + ": check of the synth. Only reading, nothing was changed.\n"); line("Port: " + platInfo("port", 0)); line("Device number: " + std::to_string(device + 1)); out.push(identityRequest(), 0, 5); say("Checking the synth. Please do not touch it for a minute."); }
     void tickCheck()
     {
         if (chk.stage == 1 && clock - chk.since > 1200) { line(chk.model < 0 ? "Identity: no answer" : "Identity: answered, model code " + std::to_string(chk.model)); chk.stage = 2; start(Job::Check, addr4(kHeader, 4, 0, 0), 5000); }
@@ -376,8 +379,25 @@ private:
         const int f = std::max(0, from - 1); if (id >= 100000) { if (size_t(id - 100000) >= list.size()) return; const Sound s = list[size_t(id - 100000)]; if (const auto* m = stored(s.bank, s.no)) { Perf t(d); t.mem = *m; if (t.engine(f) == Engine::None) { say("That sound has no part " + std::to_string(f + 1), true); return; } edit([&] { now_.copyPart(t, f, part); }, part, true); say(s.name + " is on part " + std::to_string(part + 1)); return; } }
         if (!online) { say("The synth is not connected", true); return; } start(Job::Part, addr4(kHeader, 0, id / 128, id % 128), 3000); job.part = part; job.from = f; say("Fetching the sound...");
     }
+public:
+    // ---- which synthesis a sound uses. Yamaha prints no list of it, so each preset is read from the synth once and remembered ----
+    int kindOf(const Mem& m) const { Perf t(d); t.mem = m; int bits = 0, n = 0; for (int p = 0; p < 16; ++p) if (const Engine e = t.engine(p); e != Engine::None) { bits |= 1 << (int(e) - 1); ++n; } return n ? bits | n << 4 : -1; }   // bits 0 to 3: AWM2, drums, FM-X, AN-X, then the number of parts
+    void learnKind(int no, const Mem& m) { const int k = kindOf(m); if (k < 0) { scanSkip.insert(no); return; } int& x = kinds[size_t(no)]; kindsKnown += x < 0; x = k; }
+    void saveKinds() { platform("kinds", 0, 0, {}); }
+    std::string kindText() const { std::string s = "MODX M preset types 1\n"; for (size_t i = 0; i < kinds.size(); ++i) if (kinds[i] >= 0) s += std::to_string(i + 1) + "\t" + std::to_string(kinds[i]) + "\n"; return s; }
+    void kindText(const std::string& s) { const auto l = split(s, '\n'); if (l.empty() || l[0].compare(0, 21, "MODX M preset types 1") != 0) return; for (size_t i = 1; i < l.size(); ++i) { const int no = std::atoi(l[i].c_str()) - 1; const auto t = l[i].find('\t'); if (t == std::string::npos || no < 0 || size_t(no) >= kinds.size()) continue; const int k = std::atoi(l[i].c_str() + t); if ((k & 15) == 0 || k >> 4 < 1 || k >> 4 > 16) continue; kindsKnown += kinds[size_t(no)] < 0; kinds[size_t(no)] = k; } }
+    void scan() { if (scanning) { scanning = false; if (job.kind == Job::Kinds) job = {}; saveKinds(); say("Stopped. What was read is kept."); return; } if (!online) { say("The synth is not connected", true); return; } scanning = true; scanMiss = scanDone = 0; scanSkip.clear(); scanFrom = clock; say("Reading what kind of sound each preset is. You can go on playing."); }
+    void nextKind()
+    {
+        for (size_t i = 0; i < kinds.size(); ++i) if (kinds[i] < 0 && !scanSkip.count(int(i))) { start(Job::Kinds, addr4(kHeader, 0, int(i) / 128, int(i) % 128), 1500); job.no = int(i); return; }
+        scanning = false; saveKinds(); say(kindsKnown == int(kinds.size()) ? "Done: the type of every preset is known" : "Done: " + std::to_string(kindsKnown) + " of " + std::to_string(kinds.size()) + " presets are known");
+    }
+    float scanLeft() const { if (!scanning || scanDone < 8) return -1; return float((clock - scanFrom) / scanDone * double(int(kinds.size()) - kindsKnown - int(scanSkip.size())) / 1000); }
+    bool scanning = false; int scanMiss = 0, scanDone = 0, kindsKnown = 0; double scanFrom = 0; std::set<int> scanSkip; std::vector<int> kinds;
+    int kindAt(int no) override { return no >= 0 && size_t(no) < kinds.size() ? kinds[size_t(no)] : -1; }
+private:
     void favour(const std::string& n) { if (n.empty()) return; if (!favs.erase(n)) favs.insert(n); platform("favs", 0, 0, {}); }
-    void relist() { list.clear(); for (auto& e : lib) { Perf t(d); t.mem = e.second; Sound s; s.name = t.str("name", {}); if (s.name.empty()) { s.name = t.str("pname", {}); if (s.name.empty()) s.name = "Sound " + std::to_string((e.first & 255) + 1); } s.bank = e.first >> 8; s.no = e.first & 255; const Ref a = ref("com2", "Performance Main Category"), b = ref("com2", "Performance Sub Category"); s.main = t.get(a); s.sub = t.get(b); list.push_back(s); } }
+    void relist() { list.clear(); for (auto& e : lib) { Perf t(d); t.mem = e.second; Sound s; s.name = t.str("name", {}); if (s.name.empty()) { s.name = t.str("pname", {}); if (s.name.empty()) s.name = "Sound " + std::to_string((e.first & 255) + 1); } s.bank = e.first >> 8; s.no = e.first & 255; const Ref a = ref("com2", "Performance Main Category"), b = ref("com2", "Performance Sub Category"); s.main = t.get(a); s.sub = t.get(b); s.engines = kindOf(e.second); list.push_back(s); } }
     Bytes rehead(const Mem& m, int b, int c, int e) const { return flat(dumpOf(m, b, c, e)); }
     static void append(Bytes& o, const Bytes& b) { o.insert(o.end(), b.begin(), b.end()); }
     void sendLive(int b, int p) { out.push(bulk(device, addr4(kHeader, 7, 0x10 | b, p), {})); for (auto& m : now_.mem) { const int h = int(m.first >> 14), mid = int(m.first >> 7 & 127); if (h == 3 && mid >= 0x10 && (mid & 15) == p) out.push(bulk(device, m.first << 7, m.second), 0, cpuGap); } out.push(bulk(device, addr4(kFooter, 7, 0x10 | b, p), {})); say("Page sent"); }

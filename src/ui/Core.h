@@ -18,6 +18,7 @@ struct Host
     virtual ~Host() = default;
     virtual Perf& perf() = 0;
     virtual void begin(const Ref&) {} virtual void set(const Ref&, int) = 0; virtual void end(const Ref&) {}
+    virtual int kindAt(int) { return -1; }   // which synthesis a preset uses, -1: not known yet
     virtual void cmd(const std::string&, int = 0, int = 0, const std::string& = {}) = 0;
     virtual std::string info(const std::string&, int = 0) = 0; virtual float num(const std::string&, int = 0) = 0;
     virtual const std::vector<Sound>& sounds() = 0;   // user banks and files; the presets come from Data
@@ -38,6 +39,7 @@ public:
         g = &gg; hot.clear(); g->push({ 0, 0, W, H }); page(); g->pop(); if (!menu.empty()) drawMenus(); if (editing) drawEdit(); if (bubbles && menu.empty() && !editing) drawBubble(); dirty = false; g = nullptr;
     }
     void move(float x, float y) { mx_ = x; my_ = y; if (!menu.empty()) { menuMove(x, y); return; } const int n = at(x, y); if (n != over) { over = n; since = clock; tip.clear(); if (shownTip) dirty = true; shownTip = false; } }
+    friend struct Peek;
     void down(float x, float y, Mods m, int clicks)
     {
         mx_ = x; my_ = y; shownTip = false; over = -1; dirty = true;
@@ -45,8 +47,9 @@ public:
         if (!menu.empty()) { menuDown(x, y); return; }
         const int n = at(x, y); if (n < 0) return; const Hot h = hot[size_t(n)];
         if (m.right) { if (h.right) h.right(); return; }
-        if (h.ref.ok() && m.ctrl) { host.begin(h.ref); host.set(h.ref, def(h.ref)); host.end(h.ref); return; }
-        if (clicks > 1 && h.dbl) { h.dbl(); return; }
+        const bool twice = clicks > 1 && h.dbl, turned = h.ref.ok() && h.dbl && host.num("dblreset") > 0;   // turned round in the options: double click resets, Ctrl click types
+        if (h.ref.ok() && (turned ? twice && !m.ctrl : m.ctrl)) { host.begin(h.ref); host.set(h.ref, def(h.ref)); host.end(h.ref); return; }
+        if (turned ? m.ctrl : twice) { h.dbl(); return; }
         if (h.press) h.press(x, y); if (h.drag) { act = h; sx = lx = x; sy = ly = y; acting = true; fine = m.shift; if (h.ref.ok()) { host.begin(h.ref); start = host.perf().get(h.ref); } }
     }
     void drag(float x, float y, Mods m) { if (!acting) return; mx_ = x; my_ = y; if (m.shift != fine) { fine = m.shift; sx = x; sy = y; if (act.ref.ok()) start = host.perf().get(act.ref); } act.drag(x, y, x - sx, sy - y); lx = x; ly = y; dirty = true; }

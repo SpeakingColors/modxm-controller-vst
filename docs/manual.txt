@@ -8,6 +8,8 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 - Play the track: notes, bend and controllers go to the synth. Its USB sound comes back into the same track.
 - Click the status at the top, then "Check the synth...". It only reads: the sound twice, then every value one by one, and writes a report (about a minute). If anything is different there, send us that file.
 - Click the status at the top for ports, USB sound and options. If nothing answers, that drawer lists what to check.
+- "Port in use" means another program, or a second MODX M Controller, holds the synth's editor port (port 4). Close it and this window connects by itself. "No answer" means the ports are free but the synth is silent: switch it off and on.
+- The MIDI port and the USB sound you choose there are remembered for every new MODX M Controller. A project keeps its own.
 - Before the first store, use Transfer (the two arrows), "Back up everything".
 
 # Working with controls

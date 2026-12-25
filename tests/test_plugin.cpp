@@ -14,6 +14,18 @@ struct Rig
 int main()
 {
     juce::ScopedJuceInitialiser_GUI gui; juce::MemoryBlock saved; std::string name;
+    {   // what the window says when nobody answers
+        mx::PortStory t; ok(!t.shut() && !t.silent(4) && t.note(4).empty(), "nothing is said before the ports were tried");
+        t.seen[4] = mx::PortStory::Shut; t.seen[1] = mx::PortStory::Silent; ok(t.shut() && t.note(4).find("another program") != std::string::npos, "the editor port is taken: " + t.list());
+        t.seen[4] = mx::PortStory::Silent; ok(!t.shut() && !t.silent(4), "still asking the other ports"); t.seen[2] = t.seen[3] = mx::PortStory::Silent; ok(t.silent(4) && t.note(4).find("does not answer") != std::string::npos, "all ports open, no answer");
+        mx::PortStory u; u.seen[1] = mx::PortStory::Shut; ok(u.shut(), "one port only, taken");
+    }
+    {   // the port and the sound input chosen last are the start of the next instance, a project keeps its own
+        const auto f = Processor::setupFile(); f.deleteFile(); { Processor a; ok(a.midiChoice.isEmpty() && a.soundChoice.isEmpty(), "first start: automatic"); a.midiChoice = "MIDIOUT4 (MODX M)"; a.soundChoice = "Digiface: ADAT 5+6"; a.remember(); a.getStateInformation(saved); }
+        { Processor b; ok(b.midiChoice == "MIDIOUT4 (MODX M)" && b.soundChoice == "Digiface: ADAT 5+6", "a new instance starts with the last choice"); b.midiChoice = "off"; b.soundChoice = {}; b.remember(); }
+        { Processor c; ok(c.midiChoice == "off" && c.soundChoice.isEmpty(), "and with the next one"); c.setStateInformation(saved.getData(), int(saved.getSize())); ok(c.midiChoice == "MIDIOUT4 (MODX M)" && c.soundChoice == "Digiface: ADAT 5+6", "a project keeps its own"); } f.deleteFile();
+        Processor d; d.testing = true; d.ports = 4; d.story.seen[4] = mx::PortStory::Shut; ok(d.info("status") == "Port in use" && d.platNum("online", 0) < 0 && !d.info("portnote").empty(), "the status says it"); { std::unique_ptr<juce::AudioProcessorEditor> ed(d.createEditor()); auto* e = dynamic_cast<Editor*>(ed.get()); ed->setSize(1508, 870); e->window().openDrawer(11); const auto im = ed->createComponentSnapshot(ed->getLocalBounds()); juce::FileOutputStream o(juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("mx_portinuse.png")); o.setPosition(0); o.truncate(); juce::PNGImageFormat().writeImageToStream(im, o); } d.cmd("check"); for (int i = 0; i < 40 && d.checking(); ++i) juce::Thread::sleep(1);
+    }
     {
         Rig r; { std::lock_guard<std::mutex> l(r.m); mx::demoSound(theData(), 67, r.syn.buf); } r.run(6000); ok(r.p.online && r.same(), "connects and reads the sound by itself"); name = r.p.info("name"); ok(!name.empty(), "name"); std::cout << "lanes: " << r.p.lanes.size() << "\n";
         auto* vol = r.lane("Part 1 Volume"); ok(vol != nullptr, "lane by name"); const auto ref = vol->target(); ok(vol->rawOf(vol->getValue()) == r.p.perf().get(ref), "the lane shows the value that was read");

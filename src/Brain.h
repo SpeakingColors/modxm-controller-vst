@@ -255,6 +255,7 @@ private:
         if (readLog.size() > 160) readLog.erase(readLog.begin() + 60); if (++logged % 20 == 0 || job.got.empty()) platform("readlog", 0, 0, {});
     }
 public:
+    bool checking() const { return chk.stage != 0; }
     std::string readText() const { std::string t = "MODX M Controller " + const_cast<Brain*>(this)->platInfo("version", 0) + ": how long the synth took to send its sounds. This file stays on your computer.\n"; for (auto& l : readLog) t += l + "\n"; return t; }
 private:
     std::vector<std::string> readLog; int logged = 0; double kindWait = 5000, bulkAt = -1e9; bool inDump = false;
@@ -345,7 +346,7 @@ private:
     void line(const std::string& t) { chk.text += t + "\n"; }
     static std::string hex(uint32_t a3) { char t[16]; std::snprintf(t, sizeof t, "%02X %02X %02X", a3 >> 14 & 127, a3 >> 7 & 127, a3 & 127); return t; }
     bool checkWanted = false;   // asked for while a sound was being read: starts right after it
-    void startCheck() { if (chk.stage) return; if (writing || job.kind == Job::Bank) { say("Wait until the synth is done", true); return; } if (busyJob()) { checkWanted = true; say("The check starts in a moment"); return; } checkWanted = false; chk = {}; chk.stage = 1; chk.since = clock; readAt = 0; line("MODX M Controller " + platInfo("version", 0) + ": check of the synth. Only reading, nothing was changed.\n"); line("Port: " + platInfo("port", 0)); line("Device number: " + std::to_string(device + 1)); out.push(identityRequest(), 0, 5); say("Checking the synth. Please do not touch it for a minute."); }
+    void startCheck() { if (chk.stage) return; if (writing || job.kind == Job::Bank) { say("Wait until the synth is done", true); return; } if (busyJob()) { checkWanted = true; say("The check starts in a moment"); return; } checkWanted = false; chk = {}; chk.stage = 1; chk.since = clock; readAt = 0; line("MODX M Controller " + platInfo("version", 0) + ": check of the synth. Only reading, nothing was changed.\n"); line("Port: " + platInfo("port", 0)); if (!online) line("Not connected. Ports: " + platInfo("portlist", 0)); line("Device number: " + std::to_string(device + 1)); out.push(identityRequest(), 0, 5); say("Checking the synth. Please do not touch it for a minute."); }
     void tickCheck()
     {
         if (chk.stage == 1 && clock - chk.since > 1200) { line(chk.model < 0 ? "Identity: no answer" : "Identity: answered, model code " + std::to_string(chk.model)); chk.stage = 2; start(Job::Check, addr4(kHeader, 4, 0, 0), 5000); }

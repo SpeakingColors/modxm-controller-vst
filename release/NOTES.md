@@ -1,5 +1,9 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.7**
+- When the synth does not connect, the window now says why instead of "Asking the synth..." for ever: another program holds the editor port, or the ports are free and the synth is silent. "Check the synth" writes down what it found at each port.
+- The MIDI port and the USB sound input you choose are remembered for every new instance. Projects keep their own.
+
 **Fixed in 0.3.6**
 - Reading a User bank or "Back up everything" while the preset types were being read ended with "The synth does not send its stored sounds". Questions to the synth now wait their turn.
 - Choosing a sound during that reading could put pieces of another preset into the sound on the screen. That cannot happen any more.

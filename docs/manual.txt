@@ -11,7 +11,7 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 - Before the first store, use Transfer (the two arrows), "Back up everything".
 
 # Working with controls
-- Sound list: the coloured labels show the synthesis of each sound (AWM2 samples, AN-X analog, FM-X, drums), and the Synthesis buttons filter by it. For the presets, press "Read the type of every preset from the synth" once; it is remembered.
+- Sound list: the coloured labels show the synthesis of each sound (AWM2 samples, AN-X analog, FM-X, drums), and the Synthesis buttons filter by it. For the presets, press "Read the type of every preset from the synth" once; it is remembered. The synth needs about two hours to send all 3487, in the background; you can stop and go on later. Two buttons at once show sounds with either one.
 - Window size: drag any edge or corner, or click the % at the top right. "Make this my default size" there is used by every new window, and by a double click on the wood.
 - Drag up and down. Shift is fine. The wheel steps. Double click types a value. Ctrl click goes back to the default. The option "Double click resets a control" (click the status at the top) turns these two round.
 - Right click: type, default, automate this in the DAW, learn a MIDI controller, and on menus the full list.
@@ -62,5 +62,5 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 
 # Honest status
 - The addresses, ranges and names come from Yamaha's public Data List. The logic is tested against a simulated synth made from that list (also one that loses, damages and delays its answers), in pluginval, and in the real window.
-- It has not been tried on a real MODX M yet. Expect surprises, keep a backup, and report what does not work.
+- Tried on one real MODX M6 (Windows, Ableton Live): presets, notes, USB sound, whole parts, editing and reading the preset types work. Storing and the backup are only tested with a simulated synth. Keep a backup, and report what does not work.
 - The synth has no published MIDI messages for loading your own samples or arpeggios, or for starting Learn. Do these on the synth: samples and MIDI files from a USB stick, own arpeggios with User Arp in its MIDI recorder, Learn on its Smart Morph page. Sounds that use them can be edited here as usual.

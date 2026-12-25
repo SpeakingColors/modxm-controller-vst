@@ -1,5 +1,11 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**Fixed in 0.3.6**
+- Reading a User bank or "Back up everything" while the preset types were being read ended with "The synth does not send its stored sounds". Questions to the synth now wait their turn.
+- Choosing a sound during that reading could put pieces of another preset into the sound on the screen. That cannot happen any more.
+- Two synthesis filters at once (for example AWM2 and AN-X) show sounds with either one. Before, only sounds with both.
+- read-log.txt in the plugin's data folder says how long the synth took for every sound. It stays on your computer.
+
 **New in 0.3.5**
 - Clicking a synthesis filter starts the reading of the preset types by itself, and an empty list always says why it is empty.
 

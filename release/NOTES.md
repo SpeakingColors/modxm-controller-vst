@@ -1,5 +1,9 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.8**
+- Linux: one data folder for every DAW. ~/.local/share/Studio 87/MODX M Controller, also a DAW installed as a Flatpak (Bitwig, Reaper and Ardour from Flathub). What an older version kept elsewhere (~/.config/Studio 87, or a Flatpak DAW's own folder under ~/.var/app) is copied there once, the newer file wins, and the old folder stays with a note in it.
+- A MIDI port chosen by hand that cannot be opened is no longer called "the editor port".
+
 **New in 0.3.7**
 - When the synth does not connect, the window now says why instead of "Asking the synth..." for ever: another program holds the editor port, or the ports are free and the synth is silent. "Check the synth" writes down what it found at each port.
 - The MIDI port and the USB sound input you choose are remembered for every new instance. Projects keep their own.

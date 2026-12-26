@@ -18,7 +18,7 @@ int main()
         mx::PortStory t; ok(!t.shut() && !t.silent(4) && t.note(4).empty(), "nothing is said before the ports were tried");
         t.seen[4] = mx::PortStory::Shut; t.seen[1] = mx::PortStory::Silent; ok(t.shut() && t.note(4).find("another program") != std::string::npos, "the editor port is taken: " + t.list());
         t.seen[4] = mx::PortStory::Silent; ok(!t.shut() && !t.silent(4), "still asking the other ports"); t.seen[2] = t.seen[3] = mx::PortStory::Silent; ok(t.silent(4) && t.note(4).find("does not answer") != std::string::npos, "all ports open, no answer");
-        mx::PortStory u; u.seen[1] = mx::PortStory::Shut; ok(u.shut(), "one port only, taken");
+        mx::PortStory u; u.seen[1] = mx::PortStory::Shut; ok(u.shut(), "one port only, taken"); ok(u.note(1, true).find("Automatic") != std::string::npos && u.note(1, true).find("editor") == std::string::npos && u.note(1).find("editor") != std::string::npos, "a port chosen by hand is not called the editor port");
     }
     {   // the port and the sound input chosen last are the start of the next instance, a project keeps its own
         const auto f = Processor::setupFile(); f.deleteFile(); { Processor a; ok(a.midiChoice.isEmpty() && a.soundChoice.isEmpty(), "first start: automatic"); a.midiChoice = "MIDIOUT4 (MODX M)"; a.soundChoice = "Digiface: ADAT 5+6"; a.remember(); a.getStateInformation(saved); }

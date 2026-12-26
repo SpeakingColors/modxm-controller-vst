@@ -36,6 +36,6 @@ First time with the synth
 Your files: the sounds you save and the banks you read are in
   Windows: %APPDATA%\Studio 87\MODX M Controller
   macOS:   ~/Library/Application Support/Studio 87/MODX M Controller
-  Linux:   ~/.config/Studio 87/MODX M Controller   (Flatpak DAW: ~/.var/app/<DAW id>/config/...)
+  Linux:   ~/.local/share/Studio 87/MODX M Controller   (the same folder for every DAW, also Flatpak ones; up to 0.3.7 it was ~/.config/Studio 87)
 Manual: ModxMController-manual.pdf. Checksums: SHA256SUMS.
 Licence: AGPL-3.0-or-later (see LICENSE). Free to use, copy and change.

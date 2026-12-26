@@ -4,6 +4,9 @@
 #include <juce_dsp/juce_dsp.h>
 #include <BinaryData.h>
 #include "SynthLink.h"
+#if JUCE_LINUX
+#include "Studio87Data.h"
+#endif
 #include "Brain.h"
 
 namespace
@@ -15,6 +18,9 @@ const mx::Data& theData()   // shared by every copy of the plugin in the project
 }
 juce::File dataFolder()
 {
+   #if JUCE_LINUX
+    if (const auto p = s87::productDir("MODX M Controller"); !p.empty()) return juce::File(juce::String(juce::CharPointer_UTF8(p.u8string().c_str())));   // one folder for every DAW, also Flatpak ones
+   #endif
     auto d = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory);
    #if JUCE_MAC
     d = d.getChildFile("Application Support");
@@ -175,7 +181,7 @@ public:
     std::string platInfo(const std::string& k, int) override
     {
         if (k == "version") return JucePlugin_VersionString; if (k == "zoom") return std::to_string(juce::roundToInt(100.0 * (editorWidth > 0 ? editorWidth : 1508) / 1508)) + "%"; if (k == "zoomdefault") return std::to_string(sizeWanted()) + "%";
-        if (k == "status") return midiChoice == "off" ? "MIDI is off" : story.shut() ? "Port in use" : story.silent(ports) ? "No answer" : link.connected() ? "Asking the synth..." : busy ? "Port in use" : "Synth not found"; if (k == "portnote") return online ? std::string() : story.note(ports); if (k == "portlist") return story.list(); if (k == "port") return (midiChoice.isEmpty() ? "Automatic" + (link.connected() ? ": " + link.name + (notesPort.connected() ? " and " + notesPort.name : juce::String()) : juce::String()) : midiChoice == "off" ? juce::String("Off") : midiChoice).toStdString();
+        if (k == "status") return midiChoice == "off" ? "MIDI is off" : story.shut() ? "Port in use" : story.silent(ports) ? "No answer" : link.connected() ? "Asking the synth..." : busy ? "Port in use" : "Synth not found"; if (k == "portnote") return online ? std::string() : story.note(ports, midiChoice.isNotEmpty() && midiChoice != "off"); if (k == "portlist") return story.list(); if (k == "port") return (midiChoice.isEmpty() ? "Automatic" + (link.connected() ? ": " + link.name + (notesPort.connected() ? " and " + notesPort.name : juce::String()) : juce::String()) : midiChoice == "off" ? juce::String("Off") : midiChoice).toStdString();
         if (k == "ports") { juce::String s = juce::String(midiChoice.isEmpty() ? "*" : "") + "Automatic"; for (auto& p : mx::SynthPort::pairs()) s << "\n" << (p.out.name == midiChoice ? "*" : "") << p.out.name; return (s + "\n" + (midiChoice == "off" ? "*" : "") + "Off").toStdString(); }
         if (k == "soundname") return (soundChoice == "off" ? juce::String("Off") : sound.isOpen() ? sound.deviceName + ", " + juce::String(juce::roundToInt(sound.delayMs())) + " ms" : sound.error.isNotEmpty() ? sound.error : juce::String("Waiting")).toStdString(); if (k == "sounds") { juce::String s = juce::String(soundChoice.isEmpty() ? "*" : "") + "Automatic"; for (auto& n : mx::UsbSound::inputs()) s << "\n" << (n == soundChoice ? "*" : "") << n; return (s + "\n" + (soundChoice == "off" ? "*" : "") + "Off").toStdString(); }
         if (k == "log") return (juce::String(int(out.size())) + " messages waiting, " + (notesPort.connected() || link.number == 1 ? "notes go to port 1" : "port 1 is not open, notes go to " + (link.connected() ? link.name : juce::String("nothing")))).toStdString(); if (k == "peaktext") return meter.peakHold > -90 ? juce::String(meter.peakHold, 1).toStdString() + " dB" : "-"; if (k == "lufs") { const float v = meter.loudness(); return v > -70 ? juce::String(v, 1).toStdString() + " LUFS" : "-"; } if (k == "width") return std::to_string(juce::roundToInt(meter.width * 100)) + " %"; if (k == "delay") return sound.isOpen() ? std::to_string(juce::roundToInt(sound.delayMs())) + " ms" : "-";
@@ -228,7 +234,7 @@ private:
         if (online || other) { story.seen.clear(); told.clear(); }
         if (link.connected() && !online && !checking() && ++unanswered >= 6) { unanswered = 0; story.seen[link.number] = mx::PortStory::Silent; mustDraw = true; link.close(); notesPort.close(); ++probe; }
         if (!link.connected()) { const auto all = mx::SynthPort::pairs(); ports = midiChoice.isNotEmpty() ? 1 : all.size(); if (all.empty()) { busy = false; return; } bool any = false; for (size_t k = 0; k < all.size() && !any; ++k) { const auto& p = all[(size_t(probe) + k) % all.size()]; if (midiChoice.isNotEmpty() && p.out.name != midiChoice) continue; out.clear(); any = link.open(p); unanswered = 0; if (!any) story.seen[p.number] = mx::PortStory::Shut; else if (story.seen.count(p.number) && story.seen[p.number] == mx::PortStory::Shut) story.seen.erase(p.number); } if (busy == any) mustDraw = true; busy = !any; }
-        if (const auto t = story.note(ports); !online && !t.empty() && t != told) { told = t; say(t, true); mustDraw = true; }
+        if (const auto t = story.note(ports, midiChoice.isNotEmpty() && midiChoice != "off"); !online && !t.empty() && t != told) { told = t; say(t, true); mustDraw = true; }
         if (link.connected() && online && link.number != 1 && !notesPort.connected() && ++noteWait >= 2) { noteWait = 0; for (auto& p : mx::SynthPort::pairs()) if (p.number == 1) { notesPort.open(p); break; } }
     }
     struct Todo { juce::File f; int bank, no; }; std::vector<Todo> todo; std::unique_ptr<juce::FileChooser> chooser; std::unordered_map<uint64_t, int> byKey; std::map<int, mx::Ref> learnedTo; mx::Ref toLearn; std::array<std::atomic<bool>, 2048> learnt {}; std::atomic<bool> learning { false }, anyDirty { false }, anyTell { false }; std::atomic<int> learnedCc { -1 }; std::atomic<double> hostTempo { 0 }; juce::CriticalSection inLock; std::vector<mx::Bytes> inbox; juce::AbstractFifo fromKeys { 1024 }, ccFifo { 512 }; std::array<std::array<juce::uint8, 3>, 1024> played {}; std::array<int, 512> ccs {}; double nextOut = 0, lastTick = juce::Time::getMillisecondCounterHiRes(), slow = 0, rate = 0; bool wasOnline = false, soundTried = false, busy = false, libraryRead = false; int unanswered = 0, probe = 0, noteWait = 0; juce::String midiSig; std::string lastMessage;

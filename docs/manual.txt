@@ -9,6 +9,7 @@ MODX M Controller edits, plays and stores the sounds of a Yamaha MODX M from you
 - Click the status at the top, then "Check the synth...". It only reads: the sound twice, then every value one by one, and writes a report (about a minute). If anything is different there, send us that file.
 - Click the status at the top for ports, USB sound and options. If nothing answers, that drawer lists what to check.
 - "Port in use" means another program, or a second MODX M Controller, holds the synth's editor port (port 4). Close it and this window connects by itself. "No answer" means the ports are free but the synth is silent: switch it off and on.
+- On Linux every DAW uses the same folder, ~/.local/share/Studio 87/MODX M Controller, also a DAW installed as a Flatpak (Bitwig, Reaper and Ardour from Flathub). What an older version kept elsewhere (~/.config/Studio 87, or a Flatpak DAW's own folder under ~/.var/app) is copied there once, the newer file wins, and the old folder stays with a note in it.
 - The MIDI port and the USB sound you choose there are remembered for every new MODX M Controller. A project keeps its own.
 - Before the first store, use Transfer (the two arrows), "Back up everything".
 

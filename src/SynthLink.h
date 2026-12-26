@@ -77,8 +77,9 @@ struct PortStory
     enum { Silent = 1, Shut = 2 }; std::map<int, int> seen;   // port number -> what happened
     bool shut() const { const auto i = seen.find(4); return i != seen.end() ? i->second == Shut : !seen.empty() && std::all_of(seen.begin(), seen.end(), [](const auto& q) { return q.second == Shut; }); }
     bool silent(size_t ports) const { return !shut() && ports > 0 && seen.size() >= ports; }
-    std::string note(size_t ports) const
+    std::string note(size_t ports, bool chosen = false) const
     {
+        if (shut() && chosen) return "The MIDI port chosen here is held by another program. Set MIDI port to Automatic, or close that program.";
         if (shut()) return "The synth's editor port is held by another program or by another MODX M Controller. Close that one: this window then connects by itself.";
         if (silent(ports)) return "The synth is on USB but does not answer. Switch the synth off and on, and look at MIDI Receive Bulk on it."; return {};
     }

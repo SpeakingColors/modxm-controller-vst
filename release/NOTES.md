@@ -1,5 +1,8 @@
 **The whole window is new, and it now controls the whole synth.** The layout follows the workflow MODX M owners know, so you are not lost in it.
 
+**New in 0.3.9**
+- Linux: the DAW keeps the computer keyboard while you use the window. You can play notes and press the space bar right after turning a knob. Only a text field takes the keys while you type in it. Tested in a stand-in window, not yet in every DAW.
+
 **New in 0.3.8**
 - Linux: one data folder for every DAW. ~/.local/share/Studio 87/MODX M Controller, also a DAW installed as a Flatpak (Bitwig, Reaper and Ardour from Flathub). What an older version kept elsewhere (~/.config/Studio 87, or a Flatpak DAW's own folder under ~/.var/app) is copied there once, the newer file wins, and the old folder stays with a note in it.
 - A MIDI port chosen by hand that cannot be opened is no longer called "the editor port".
